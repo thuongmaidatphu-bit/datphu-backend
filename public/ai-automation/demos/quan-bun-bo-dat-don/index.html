@@ -1,0 +1,1321 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bún Bò Gia Truyền Tuy Hòa — Thực Đơn &amp; Đặt Món Trực Tiếp</title>
+  <link rel="icon" type="image/jpeg" href="../../assets/demos/bun-bo-logo.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --espresso: #23150E;
+      --espresso-2: #332016;
+      --chili: #B8321A;
+      --chili-dark: #922410;
+      --chili-soft: #FDEEEB;
+      --gold: #C8841B;
+      --gold-soft: #FDF5E6;
+      --herb: #1A6B42;
+      --herb-soft: #E6F5EC;
+      --zalo: #0068FF;
+      --zalo-soft: #E8F2FF;
+      --bg: #FAF6F0;
+      --surface: #FFFFFF;
+      --border: #E6DEC8;
+      --ink: #23150E;
+      --muted: #66584E;
+      --radius: 16px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: "Be Vietnam Pro", system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      padding-bottom: 84px;
+    }
+    button, input, select { font-family: inherit; font-size: 14px; }
+    button { cursor: pointer; }
+    img { max-width: 100%; display: block; }
+    a { color: inherit; }
+
+    .container { width: min(1200px, calc(100% - 32px)); margin-inline: auto; }
+
+    /* Header / Navbar */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 45;
+      background: rgba(250, 246, 240, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .header-inner {
+      min-height: 74px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding-block: 10px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+    }
+    .brand-logo {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--espresso);
+      background: #FAF6F0;
+      flex-shrink: 0;
+    }
+    .brand-title {
+      font-size: 17px;
+      font-weight: 900;
+      letter-spacing: -0.01em;
+      color: var(--espresso);
+      line-height: 1.15;
+    }
+    .brand-sub {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--chili);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+    .nav-links a { text-decoration: none; }
+    .nav-links a:hover { color: var(--chili); }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .btn-owner-toggle {
+      border: 1px solid #D8CEBF;
+      background: #FFFFFF;
+      color: var(--espresso);
+      font-size: 13px;
+      font-weight: 700;
+      padding: 8px 13px;
+      border-radius: 10px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn-owner-toggle:hover { background: #F4EDE3; }
+    .order-pill {
+      background: var(--chili);
+      color: #FFFFFF;
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 1px 7px;
+      border-radius: 999px;
+    }
+    .btn-cta-sm {
+      text-decoration: none;
+      background: var(--chili);
+      color: #FFFFFF;
+      font-size: 13.5px;
+      font-weight: 700;
+      padding: 9px 16px;
+      border-radius: 10px;
+    }
+    .btn-cta-sm:hover { background: var(--chili-dark); }
+
+    /* Hero Section */
+    .hero {
+      background: var(--espresso);
+      color: #FFFFFF;
+      border-bottom: 4px solid var(--gold);
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.08fr 0.92fr;
+      gap: 36px;
+      align-items: center;
+      padding-block: 44px 48px;
+    }
+    .hero-brand-row {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 16px;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #F3C472;
+    }
+    .hero-brand-row img {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1.5px solid #F3C472;
+    }
+    .hero h1 {
+      font-size: clamp(30px, 4.2vw, 46px);
+      font-weight: 900;
+      line-height: 1.14;
+      letter-spacing: -0.025em;
+      margin-bottom: 16px;
+    }
+    .hero h1 span { color: #F5C36B; }
+    .hero-lead {
+      font-size: 16px;
+      color: #E6DDD4;
+      max-width: 50ch;
+      margin-bottom: 24px;
+    }
+    .hero-cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+    .btn-hero-main {
+      text-decoration: none;
+      background: var(--chili);
+      color: #FFFFFF;
+      font-weight: 800;
+      font-size: 15px;
+      padding: 13px 22px;
+      border-radius: 12px;
+    }
+    .btn-hero-main:hover { background: var(--chili-dark); }
+    .btn-hero-sub {
+      text-decoration: none;
+      background: rgba(255,255,255,0.08);
+      color: #FFFFFF;
+      border: 1px solid rgba(255,255,255,0.24);
+      font-weight: 700;
+      font-size: 15px;
+      padding: 13px 20px;
+      border-radius: 12px;
+    }
+    .btn-hero-sub:hover { background: rgba(255,255,255,0.14); }
+    .hero-info-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px 24px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(255,255,255,0.12);
+      font-size: 13.5px;
+      color: #DED3C9;
+      font-weight: 600;
+    }
+
+    .hero-visual {
+      position: relative;
+      border-radius: 22px;
+      overflow: hidden;
+      border: 3px solid rgba(245,195,107,0.35);
+      aspect-ratio: 4 / 3;
+      background: #170D08;
+      box-shadow: 0 24px 48px rgba(0,0,0,0.35);
+    }
+    .hero-visual img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 62%;
+    }
+    .hero-stamp {
+      position: absolute;
+      left: 16px;
+      bottom: 16px;
+      background: rgba(35, 21, 14, 0.9);
+      backdrop-filter: blur(6px);
+      border: 1px solid rgba(245,195,107,0.45);
+      border-radius: 12px;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .hero-stamp img { width: 42px; height: 42px; border-radius: 50%; object-fit: cover; }
+    .hero-stamp strong { display: block; font-size: 13.5px; color: #F5C36B; }
+    .hero-stamp span { display: block; font-size: 12px; color: #E8DFD6; }
+
+    /* Story / Craft Pillars */
+    .story-section { padding-block: 44px 20px; }
+    .section-title-block { margin-bottom: 22px; }
+    .section-title-block h2 {
+      font-size: clamp(22px, 2.8vw, 30px);
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      margin-bottom: 6px;
+    }
+    .section-title-block p { font-size: 15px; color: var(--muted); max-width: 60ch; }
+
+    .pillars {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .pillar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 22px;
+    }
+    .pillar-num {
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--chili);
+      margin-bottom: 6px;
+    }
+    .pillar h3 { font-size: 17px; font-weight: 800; margin-bottom: 6px; }
+    .pillar p { font-size: 14px; color: var(--muted); }
+
+    /* Order Section */
+    .order-section { padding-block: 32px 44px; }
+    .routing-bar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      margin-bottom: 20px;
+    }
+    .routing-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+    .routing-head h3 { font-size: 16px; font-weight: 800; }
+    .routing-hint { font-size: 13px; color: var(--muted); }
+    .mode-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .mode-btn {
+      text-align: left;
+      background: #FAF7F2;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 13px 15px;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .mode-btn strong { display: block; font-size: 14.5px; font-weight: 800; margin-bottom: 2px; color: var(--ink); }
+    .mode-btn span { display: block; font-size: 12.5px; color: var(--muted); }
+    .mode-btn.active { background: var(--chili-soft); border-color: var(--chili); }
+    .mode-btn.active strong { color: var(--chili-dark); }
+
+    .order-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.32fr) minmax(330px, 0.92fr);
+      gap: 20px;
+      align-items: start;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+    }
+    .card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+    .card-head h3 { font-size: 18px; font-weight: 800; }
+    .cat-pills { display: flex; gap: 6px; flex-wrap: wrap; }
+    .cat-btn {
+      border: 1px solid var(--border);
+      background: #FAF7F2;
+      color: var(--ink);
+      padding: 6px 13px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 600;
+    }
+    .cat-btn.active { background: var(--espresso); border-color: var(--espresso); color: #FFFFFF; }
+
+    .menu-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .dish {
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      background: #FFFDFB;
+    }
+    .dish.in-cart { border-color: var(--chili); background: #FFF8F6; }
+    .dish-top { display: flex; justify-content: space-between; align-items: start; gap: 8px; }
+    .dish-name { font-size: 15px; font-weight: 800; line-height: 1.3; }
+    .dish-tag {
+      font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 6px;
+      background: var(--gold-soft); color: #8A5306; white-space: nowrap;
+    }
+    .dish-desc { font-size: 12.5px; color: var(--muted); }
+    .dish-foot {
+      display: flex; align-items: center; justify-content: space-between;
+      padding-top: 8px; border-top: 1px dashed #EBE3D6;
+    }
+    .dish-price { font-size: 15.5px; font-weight: 800; color: var(--chili); }
+    .qty-ctrl { display: inline-flex; align-items: center; gap: 6px; }
+    .qty-btn {
+      width: 31px; height: 31px; border-radius: 8px;
+      border: 1px solid var(--border); background: #FFFFFF;
+      font-weight: 800; font-size: 16px; color: var(--ink);
+      display: grid; place-items: center;
+    }
+    .qty-btn.add { background: var(--chili); border-color: var(--chili); color: #FFFFFF; }
+    .qty-val { min-width: 20px; text-align: center; font-weight: 800; }
+
+    /* Sticky Cart */
+    .checkout-sticky { position: sticky; top: 90px; }
+    .route-preview {
+      background: var(--herb-soft);
+      border: 1px solid #B5DCC6;
+      color: #134E30;
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+    .cart-items {
+      display: flex; flex-direction: column; gap: 8px;
+      margin-bottom: 14px; max-height: 220px; overflow-y: auto;
+    }
+    .cart-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      font-size: 13.5px; padding-bottom: 8px; border-bottom: 1px solid #F0EAE0;
+    }
+    .cart-row small { color: var(--muted); display: block; font-size: 12px; }
+    .empty-cart {
+      text-align: center; padding: 18px 12px; color: var(--muted); font-size: 13.5px;
+      background: #FAF7F2; border-radius: 10px; border: 1px dashed var(--border);
+    }
+
+    .field-group { margin-bottom: 12px; }
+    .field-group label { display: block; font-size: 12.5px; font-weight: 700; margin-bottom: 5px; }
+    .field-input, .field-select {
+      width: 100%; padding: 9px 11px; border: 1px solid #CFC5B7;
+      border-radius: 9px; background: #FFFFFF; color: var(--ink);
+    }
+    .table-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; }
+    .table-chip {
+      border: 1px solid var(--border); background: #FAF7F2;
+      padding: 7px 4px; border-radius: 8px; font-size: 12.5px; font-weight: 700;
+    }
+    .table-chip.active { background: var(--espresso); border-color: var(--espresso); color: #FFFFFF; }
+
+    .note-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+    .note-chip {
+      border: 1px solid var(--border); background: #FAF7F2;
+      padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; color: var(--muted);
+    }
+    .note-chip.active { background: var(--gold-soft); border-color: var(--gold); color: #7C4B05; }
+
+    .totals {
+      border-top: 1px solid var(--border); padding-top: 12px; margin-bottom: 14px;
+      display: flex; flex-direction: column; gap: 6px;
+    }
+    .tot-row { display: flex; justify-content: space-between; font-size: 13.5px; color: var(--muted); }
+    .tot-row.grand { font-size: 17px; font-weight: 800; color: var(--ink); padding-top: 4px; }
+    .tot-row.grand span:last-child { color: var(--chili); }
+
+    .pay-toggle { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; }
+    .pay-opt {
+      border: 1.5px solid var(--border); background: #FAF7F2;
+      border-radius: 10px; padding: 9px 10px; font-size: 12.5px; font-weight: 700;
+    }
+    .pay-opt.active { border-color: var(--herb); background: var(--herb-soft); color: #124D2E; }
+
+    .vietqr-box {
+      display: none; background: #FAF7F2; border: 1px solid var(--border);
+      border-radius: 12px; padding: 12px; margin-bottom: 12px; text-align: center;
+    }
+    .vietqr-box.show { display: block; }
+    .vietqr-box img { width: 184px; margin: 0 auto 8px; border-radius: 10px; background: #FFFFFF; border: 1px solid #DDD4C7; }
+    .vietqr-box p { font-size: 12px; color: var(--muted); }
+
+    .btn-primary {
+      width: 100%; border: 0; background: var(--chili); color: #FFFFFF;
+      font-weight: 800; font-size: 15px; padding: 13px 16px; border-radius: 11px;
+    }
+    .btn-primary:hover { background: var(--chili-dark); }
+    .btn-primary:disabled { background: #C7BEB3; cursor: not-allowed; }
+    .btn-zalo {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 100%; text-decoration: none; background: var(--zalo); color: #FFFFFF;
+      font-weight: 700; font-size: 14px; padding: 11px 14px; border-radius: 10px; border: 0;
+    }
+    .btn-outline {
+      width: 100%; background: #FFFFFF; color: var(--ink);
+      border: 1px solid #CFC5B7; font-weight: 700; font-size: 13.5px;
+      padding: 10px 14px; border-radius: 10px; text-align: center; text-decoration: none; display: block;
+    }
+
+    /* Table QR Standee Showcase & Contact */
+    .contact-section { padding-block: 10px 56px; }
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 20px;
+      align-items: stretch;
+    }
+    .standee-card {
+      background: var(--espresso);
+      color: #FFFFFF;
+      border-radius: 18px;
+      padding: 26px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      border: 2px solid #4A3122;
+    }
+    .standee-copy h3 { font-size: 21px; font-weight: 800; color: #F5C36B; margin-bottom: 8px; }
+    .standee-copy p { font-size: 14px; color: #E2D7CD; margin-bottom: 14px; }
+    .standee-steps { list-style: none; display: flex; flex-direction: column; gap: 6px; font-size: 13.5px; color: #F7F1EB; }
+    .standee-qr {
+      background: #FAF6F0;
+      color: var(--espresso);
+      border-radius: 14px;
+      padding: 14px;
+      text-align: center;
+      width: 175px;
+      flex-shrink: 0;
+    }
+    .standee-qr img { width: 92px; height: 92px; border-radius: 50%; margin: 0 auto 8px; border: 2px solid var(--espresso); }
+    .standee-qr strong { display: block; font-size: 13px; font-weight: 900; }
+    .standee-qr span { display: block; font-size: 11px; color: var(--chili); font-weight: 700; margin-top: 2px; }
+
+    .info-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .info-list { list-style: none; display: flex; flex-direction: column; gap: 10px; font-size: 14.5px; }
+    .info-list strong { color: var(--espresso); }
+    .info-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+    /* Footer */
+    .site-footer {
+      border-top: 1px solid var(--border);
+      background: #F1EAE0;
+      padding-block: 22px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .footer-credit a { font-weight: 700; color: var(--espresso); text-decoration: none; }
+    .footer-credit a:hover { color: var(--chili); }
+
+    /* Slide-over Drawer: Bếp & Chủ quán (Custom Brand Name + Live Orders + ROI) */
+    .drawer-backdrop {
+      position: fixed; inset: 0; z-index: 60;
+      background: rgba(20, 12, 8, 0.62);
+      display: none;
+      justify-content: flex-end;
+    }
+    .drawer-backdrop.open { display: flex; }
+    .drawer {
+      width: min(620px, 100%);
+      height: 100%;
+      background: var(--bg);
+      overflow-y: auto;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    .drawer-head {
+      display: flex; justify-content: space-between; align-items: center; gap: 12px;
+      padding-bottom: 12px; border-bottom: 1px solid var(--border);
+    }
+    .drawer-head h2 { font-size: 19px; font-weight: 900; }
+    .close-btn {
+      border: 1px solid var(--border); background: #FFFFFF;
+      width: 34px; height: 34px; border-radius: 9px; font-weight: 800; font-size: 18px;
+    }
+    .drawer-tabs { display: flex; gap: 6px; }
+    .dtab-btn {
+      flex: 1; border: 1px solid var(--border); background: #FFFFFF; color: var(--ink);
+      padding: 9px 10px; border-radius: 9px; font-weight: 700; font-size: 13px;
+    }
+    .dtab-btn.active { background: var(--espresso); border-color: var(--espresso); color: #FFFFFF; }
+    .dpanel { display: none; flex-direction: column; gap: 14px; }
+    .dpanel.active { display: flex; }
+
+    .kpi-mini { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .kpi-box { background: #FFFFFF; border: 1px solid var(--border); border-radius: 12px; padding: 12px; }
+    .kpi-box small { display: block; font-size: 11.5px; color: var(--muted); }
+    .kpi-box strong { display: block; font-size: 18px; font-weight: 800; margin-top: 2px; }
+    .kpi-box.green strong { color: var(--herb); }
+
+    .order-ticket {
+      background: #FFFFFF; border: 1px solid var(--border); border-left: 4px solid var(--chili);
+      border-radius: 12px; padding: 13px 15px; display: flex; flex-direction: column; gap: 8px;
+    }
+    .order-ticket.cooking { border-left-color: var(--gold); }
+    .order-ticket.done { border-left-color: var(--herb); opacity: 0.85; }
+    .tk-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .tk-route { font-size: 11.5px; font-weight: 700; padding: 3px 9px; border-radius: 999px; background: var(--chili-soft); color: var(--chili-dark); }
+    .tk-route.delivery { background: var(--zalo-soft); color: #004EC2; }
+    .tk-route.pickup { background: var(--gold-soft); color: #8A5306; }
+    .tk-foot { display: flex; justify-content: space-between; align-items: center; padding-top: 6px; border-top: 1px dashed var(--border); }
+    .status-btn { border: 0; background: var(--espresso); color: #FFFFFF; font-weight: 700; font-size: 12px; padding: 7px 11px; border-radius: 8px; }
+    .status-btn.done { background: var(--herb); }
+
+    /* Confirmation Modal */
+    .modal-backdrop {
+      position: fixed; inset: 0; z-index: 70;
+      background: rgba(20, 12, 8, 0.65);
+      display: none; align-items: center; justify-content: center; padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      width: min(460px, 100%); max-height: 92vh; overflow-y: auto;
+      background: #FFFFFF; border-radius: 18px; padding: 22px;
+      display: flex; flex-direction: column; gap: 13px;
+    }
+    .msg-preview {
+      background: #FAF7F2; border: 1px solid var(--border); border-radius: 10px;
+      padding: 12px; font-size: 13px; white-space: pre-wrap; line-height: 1.48;
+    }
+
+    /* Mobile bottom bar */
+    .mobile-bar {
+      display: none; position: fixed; left: 0; right: 0; bottom: 0; z-index: 40;
+      background: var(--espresso); color: #FFFFFF; padding: 11px 16px;
+      box-shadow: 0 -6px 20px rgba(0,0,0,0.22); align-items: center; justify-content: space-between;
+    }
+    .mobile-bar strong { display: block; font-size: 16px; color: #F5C36B; }
+    .mobile-bar small { font-size: 12px; color: #DFD2C7; }
+    .mobile-bar button { border: 0; background: var(--chili); color: #FFFFFF; font-weight: 800; padding: 10px 16px; border-radius: 10px; }
+
+    @media (max-width: 960px) {
+      .nav-links { display: none; }
+      .hero-grid, .order-layout, .contact-grid { grid-template-columns: 1fr; }
+      .hero-visual { order: -1; }
+      .pillars { grid-template-columns: 1fr; }
+      .checkout-sticky { position: static; }
+    }
+    @media (max-width: 640px) {
+      .site-header { position: static; }
+      .btn-cta-sm { display: none; }
+      .mode-grid, .menu-list, .kpi-mini, .info-actions { grid-template-columns: 1fr; }
+      .standee-card { flex-direction: column; text-align: center; }
+      .mobile-bar { display: flex; }
+      .hero-grid { padding-block: 24px 32px; gap: 22px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top">
+        <img class="brand-logo" src="../../assets/demos/bun-bo-logo.jpg" alt="Logo Quán Bún Bò Tuy Hòa" />
+        <div>
+          <div class="brand-title" id="shopNameHeader">Bún Bò Gia Truyền Tuy Hòa</div>
+          <div class="brand-sub" id="shopTagHeader">Nước dùng ninh xương · Mở cửa 05:30 – 21:00</div>
+        </div>
+      </a>
+
+      <nav class="nav-links" aria-label="Điều hướng chính">
+        <a href="#cau-chuyen">Hương vị</a>
+        <a href="#dat-mon">Thực đơn &amp; Đặt món</a>
+        <a href="#lien-he">Địa chỉ &amp; QR bàn</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="btn-owner-toggle" id="openOwnerDrawerBtn">
+          Bếp / Chủ quán <span class="order-pill" id="navOrderCount">3</span>
+        </button>
+        <a class="btn-cta-sm" href="#dat-mon">Đặt món ngay</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO THƯƠNG HIỆU QUÁN -->
+  <section class="hero" id="top">
+    <div class="container hero-grid">
+      <div>
+        <div class="hero-brand-row">
+          <img src="../../assets/demos/bun-bo-logo.jpg" alt="" />
+          <span id="heroAddrTop">TP. Tuy Hòa, Phú Yên · Phục vụ tại bàn &amp; Giao nóng</span>
+        </div>
+        <h1>Tô bún bò nóng hổi chuẩn vị — <span>đặt trực tiếp trong 15 giây</span></h1>
+        <p class="hero-lead">Nước dùng ninh từ xương ống bò suốt nhiều giờ, thịt bò tái mềm, nạm gân hầm kỹ ăn kèm rau sống tươi mỗi sáng. Đặt trực tiếp trên Web quán — không cần tải App, không chịu phí trung gian.</p>
+        <div class="hero-cta-row">
+          <a class="btn-hero-main" href="#dat-mon">Chọn món &amp; Đặt ngay</a>
+          <a class="btn-hero-sub" id="heroZaloLink" href="https://zalo.me/0979991898" target="_blank" rel="noopener">Nhắn Zalo quán</a>
+        </div>
+        <div class="hero-info-strip">
+          <span>✓ Quét QR gọi món tại bàn</span>
+          <span>✓ Giao nóng nội thành Tuy Hòa</span>
+          <span>✓ Chuyển khoản VietQR tự động</span>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <img src="../../assets/demos/bun-bo-hero.jpg" alt="Tô bún bò đầy đặn thịt tái, nạm, gân, chả cùng rổ rau sống tươi tại quán Tuy Hòa" />
+        <div class="hero-stamp">
+          <img src="../../assets/demos/bun-bo-logo.jpg" alt="Con dấu thương hiệu quán" />
+          <div>
+            <strong id="stampShopName">Bún Bò Gia Truyền Tuy Hòa</strong>
+            <span>Nồi hầm xương nóng cả ngày · 0% phí sàn</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CÂU CHUYỆN HƯƠNG VỊ -->
+  <section class="story-section" id="cau-chuyen">
+    <div class="container">
+      <div class="section-title-block">
+        <h2>Điều giữ chân thực khách mỗi sáng tại Tuy Hòa</h2>
+        <p>Từng tô bún bò được múc nóng hổi ngay khi khách gọi — rõ ràng từng phần thịt, ngọt thanh tự nhiên từ xương.</p>
+      </div>
+      <div class="pillars">
+        <article class="pillar">
+          <div class="pillar-num">01 · NƯỚC DÙNG NGUYÊN CHẤT</div>
+          <h3>Ninh xương bò ống giữ nhiệt chuẩn</h3>
+          <p>Hầm liên tục trong nồi inox công nghiệp giữ độ sôi êm và trong nước, dậy mùi sả gừng thơm dịu mà không gắt.</p>
+        </article>
+        <article class="pillar">
+          <div class="pillar-num">02 · TOPPING TƯƠI MỖI NGÀY</div>
+          <h3>Tái mềm · Nạm gân · Giò · Chả cua</h3>
+          <p>Thịt bò tuyển sáng sớm, thái mỏng vừa ăn, chả cua nhà quết đậm vị ăn cùng rổ rau sống, giá đỗ và tắc tươi.</p>
+        </article>
+        <article class="pillar">
+          <div class="pillar-num">03 · PHỤC VỤ NHANH GỌN</div>
+          <h3>Đặt tại bàn hoặc giao tận nhà 1 chạm</h3>
+          <p>Quét mã QR tại bàn báo thẳng vào bếp hoặc đặt giao tận văn phòng — tính tiền chuẩn xác, quét VietQR xong ngay.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- THỰC ĐƠN & ĐẶT ĐƠN ĐIỀU HƯỚNG -->
+  <section class="order-section" id="dat-mon">
+    <div class="container">
+      <div class="section-title-block">
+        <h2>Thực đơn &amp; Đặt món trực tiếp</h2>
+        <p>Chọn hình thức nhận món — hệ thống tự điều hướng thẳng về màn hình bếp hoặc tạo tin nhắn Zalo giao hàng cho quán.</p>
+      </div>
+
+      <div class="routing-bar">
+        <div class="routing-head">
+          <h3>Bước 1: Chọn hình thức nhận món</h3>
+          <span class="routing-hint" id="routingShortHint">Đơn báo thẳng vào màn hình bếp kèm số bàn</span>
+        </div>
+        <div class="mode-grid">
+          <button type="button" class="mode-btn active" data-mode="dinein">
+            <strong>Ăn tại quán (QR bàn)</strong>
+            <span>Chọn số bàn đang ngồi → Bếp múc nóng mang ra ngay.</span>
+          </button>
+          <button type="button" class="mode-btn" data-mode="pickup">
+            <strong>Ghé quán lấy mang về</strong>
+            <span>Chọn giờ tới lấy → Quán chuẩn bị sẵn, không phải chờ.</span>
+          </button>
+          <button type="button" class="mode-btn" data-mode="delivery">
+            <strong>Giao tận nơi (0% phí sàn)</strong>
+            <span>Gửi đơn + địa chỉ thẳng Zalo quán, miễn ship từ 150K.</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="order-layout">
+        <div class="card">
+          <div class="card-head">
+            <h3>Bước 2: Chọn món ăn &amp; đồ uống</h3>
+            <div class="cat-pills">
+              <button type="button" class="cat-btn active" data-cat="all">Tất cả</button>
+              <button type="button" class="cat-btn" data-cat="main">Tô bún bò</button>
+              <button type="button" class="cat-btn" data-cat="extra">Món thêm</button>
+              <button type="button" class="cat-btn" data-cat="drink">Đồ uống</button>
+            </div>
+          </div>
+          <div class="menu-list" id="menuList"></div>
+        </div>
+
+        <aside class="checkout-sticky" id="checkoutSection">
+          <div class="card">
+            <div class="card-head" style="margin-bottom:10px;">
+              <h3>Bước 3: Xác nhận đơn</h3>
+              <span style="font-size:12.5px;font-weight:800;color:var(--herb);" id="nextCodeLabel">Mã #BB-104</span>
+            </div>
+
+            <div class="route-preview" id="routePreview">Điều hướng thẳng vào Bếp · Bàn 04</div>
+            <div class="cart-items" id="cartItems"></div>
+            <div id="modeFields"></div>
+
+            <div class="field-group">
+              <label>Ghi chú khẩu vị cho bếp</label>
+              <div class="note-chips" id="noteChips">
+                <button type="button" class="note-chip" data-note="Không hành">Không hành</button>
+                <button type="button" class="note-chip" data-note="Ít béo">Ít béo</button>
+                <button type="button" class="note-chip" data-note="Bún ít">Bún ít</button>
+                <button type="button" class="note-chip" data-note="Nước dùng nóng già">Nước nóng già</button>
+                <button type="button" class="note-chip" data-note="Ớt sa tế riêng">Ớt sa tế riêng</button>
+              </div>
+              <input class="field-input" id="customNote" type="text" placeholder="Thêm dặn dò khác cho bếp..." />
+            </div>
+
+            <div class="totals">
+              <div class="tot-row"><span>Tạm tính món</span><span id="subtotalVal">0đ</span></div>
+              <div class="tot-row" id="shipRow" style="display:none;"><span>Phí giao nội thành Tuy Hòa</span><span id="shipVal">0đ</span></div>
+              <div class="tot-row"><span>Phí trung gian</span><span style="color:var(--herb);font-weight:700;">0đ (Đặt trực tiếp)</span></div>
+              <div class="tot-row grand"><span>Tổng thanh toán</span><span id="totalVal">0đ</span></div>
+            </div>
+
+            <div class="pay-toggle">
+              <button type="button" class="pay-opt active" data-pay="vietqr">Chuyển khoản VietQR</button>
+              <button type="button" class="pay-opt" data-pay="cash">Tiền mặt khi nhận</button>
+            </div>
+
+            <div class="vietqr-box show" id="vietqrBox">
+              <img id="vietqrImg" src="" alt="Mã VietQR chuyển khoản đúng số tiền" />
+              <p>Tự điền sẵn <strong id="qrAmountText">0đ</strong> · Nội dung <strong id="qrMemoText">BB104</strong></p>
+            </div>
+
+            <button type="button" class="btn-primary" id="submitOrderBtn">Gửi đơn ngay</button>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- BẢNG QR TẠI BÀN & THÔNG TIN LIÊN HỆ -->
+  <section class="contact-section" id="lien-he">
+    <div class="container contact-grid">
+      <div class="standee-card">
+        <div class="standee-copy">
+          <h3>Đặt món nhanh bằng mã QR trên từng bàn</h3>
+          <p>Giờ cao điểm buổi sáng không cần chờ gọi phục vụ — chỉ cần đưa camera điện thoại quét mã QR trên bàn là gọi thêm món và thanh toán VietQR ngay.</p>
+          <ul class="standee-steps">
+            <li>1. Quét mã QR trên bàn hoặc mở Web quán</li>
+            <li>2. Chọn tô bún bò + ghi chú không hành / ít béo</li>
+            <li>3. Bấm gửi — Bếp nhận đơn &amp; múc nóng mang ra ngay</li>
+          </ul>
+        </div>
+        <div class="standee-qr">
+          <img src="../../assets/demos/bun-bo-logo.jpg" alt="Logo Bún Bò Tuy Hòa" />
+          <strong id="standeeShopName">BÚN BÒ TUY HÒA</strong>
+          <span>QUÉT QR GỌI MÓN · 0% PHÍ SÀN</span>
+        </div>
+      </div>
+
+      <div class="info-card">
+        <div>
+          <h3 style="font-size:20px;font-weight:800;margin-bottom:12px;">Thông tin quán &amp; Liên hệ</h3>
+          <ul class="info-list">
+            <li><strong>Tên quán:</strong> <span id="infoShopName">Bún Bò Gia Truyền Tuy Hòa</span></li>
+            <li><strong>Giờ mở cửa:</strong> 05:30 – 21:00 tất cả các ngày trong tuần</li>
+            <li><strong>Khu vực phục vụ:</strong> <span id="infoAddress">TP. Tuy Hòa, Phú Yên (có giao nóng tận nơi)</span></li>
+            <li><strong>Hotline / Zalo đặt món:</strong> <span id="infoPhone">0979.991.898</span></li>
+          </ul>
+        </div>
+        <div class="info-actions">
+          <a class="btn-zalo" id="footerZaloBtn" href="https://zalo.me/0979991898" target="_blank" rel="noopener">Nhắn Zalo đặt món</a>
+          <a class="btn-outline" id="footerTelBtn" href="tel:0979991898">Gọi trực tiếp quán</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>© 2027 <strong id="footerShopName">Bún Bò Gia Truyền Tuy Hòa</strong> · Phục vụ tận tâm mỗi ngày.</div>
+      <div class="footer-credit">
+        Web Đặt Đơn Điều Hướng Cloud VPS (150K/tháng) · Thiết kế &amp; Bảo trì bởi <a href="../../index.html">Đất Phú 6K (0979.991.898)</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Mobile sticky bar -->
+  <div class="mobile-bar" id="mobileBar">
+    <div>
+      <small id="mobCount">0 món đã chọn</small>
+      <strong id="mobTotal">0đ</strong>
+    </div>
+    <button type="button" id="mobGoCheckout">Xem &amp; Gửi đơn</button>
+  </div>
+
+  <!-- NGĂN TRƯỢT DÀNH CHO BẾP / CHỦ QUÁN (GỒM ĐỔI TÊN QUÁN 3 GIÂY + MÀN HÌNH BẾP + TÍNH LÃI) -->
+  <div class="drawer-backdrop" id="ownerDrawer">
+    <div class="drawer">
+      <div class="drawer-head">
+        <div>
+          <h2>Quản lý Bếp &amp; Chủ quán</h2>
+          <p style="font-size:12.5px;color:var(--muted);">Điều phối đơn trực tiếp · Tùy chỉnh tên quán 3 giây</p>
+        </div>
+        <button type="button" class="close-btn" id="closeDrawerBtn" aria-label="Đóng">×</button>
+      </div>
+
+      <div class="drawer-tabs">
+        <button type="button" class="dtab-btn active" data-dtab="kitchen">Đơn vào bếp</button>
+        <button type="button" class="dtab-btn" data-dtab="brand">Đổi tên quán</button>
+        <button type="button" class="dtab-btn" data-dtab="roi">Lãi 0% phí sàn</button>
+      </div>
+
+      <!-- Drawer Panel 1: Kitchen -->
+      <div class="dpanel active" id="dpanel-kitchen">
+        <div class="kpi-mini">
+          <div class="kpi-box"><small>Đơn hôm nay</small><strong id="kpiOrders">0</strong></div>
+          <div class="kpi-box"><small>Doanh thu trực tiếp</small><strong id="kpiRevenue">0đ</strong></div>
+          <div class="kpi-box green"><small>Tiết kiệm phí 20%</small><strong id="kpiSaved">+0đ</strong></div>
+        </div>
+        <div id="ordersList" style="display:flex;flex-direction:column;gap:10px;"></div>
+      </div>
+
+      <!-- Drawer Panel 2: Instant Brand Customizer -->
+      <div class="dpanel" id="dpanel-brand">
+        <div class="card" style="padding:16px;">
+          <h3 style="font-size:16px;font-weight:800;margin-bottom:6px;">Cài tên quán của bạn (cập nhật tức thì)</h3>
+          <p style="font-size:13px;color:var(--muted);margin-bottom:14px;">Nhập tên quán, địa chỉ và số Zalo — toàn bộ Website, con dấu và nút đặt đơn sẽ đổi sang thông tin quán của bạn ngay lập tức.</p>
+          <div class="field-group">
+            <label>Tên quán hiển thị</label>
+            <input class="field-input" id="cfgShopName" type="text" value="Bún Bò Gia Truyền Tuy Hòa" />
+          </div>
+          <div class="field-group">
+            <label>Địa chỉ quán</label>
+            <input class="field-input" id="cfgShopAddr" type="text" value="TP. Tuy Hòa, Phú Yên (có giao nóng tận nơi)" />
+          </div>
+          <div class="field-group">
+            <label>Số Zalo / Hotline nhận đơn</label>
+            <input class="field-input" id="cfgShopPhone" type="tel" value="0979991898" />
+          </div>
+          <button type="button" class="btn-primary" id="applyBrandBtn">Áp dụng tên quán ngay</button>
+        </div>
+      </div>
+
+      <!-- Drawer Panel 3: ROI + 2-in-1 Đất Phú -->
+      <div class="dpanel" id="dpanel-roi">
+        <div class="card" style="padding:16px;">
+          <h3 style="font-size:16px;font-weight:800;margin-bottom:6px;">So sánh phí App 20% vs Web Cloud VPS Đất Phú</h3>
+          <div style="display:flex;justify-content:space-between;margin:12px 0 6px;font-size:14px;">
+            <span>Đơn giao / mang về mỗi ngày:</span>
+            <strong style="color:var(--chili);" id="sliderOrdersLabel">20 đơn/ngày</strong>
+          </div>
+          <input type="range" id="roiSlider" min="5" max="100" step="5" value="20" style="width:100%;accent-color:var(--chili);margin-bottom:14px;" />
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px;">
+            <div style="background:#FFF5F3;border:1px solid #F3BEB5;border-radius:10px;padding:12px;">
+              <small style="display:block;font-size:11.5px;color:var(--muted);">Phí App (~20%/tháng)</small>
+              <strong style="font-size:19px;color:var(--chili);" id="appFeeMonthly">9.600.000đ</strong>
+            </div>
+            <div style="background:#F0FAF4;border:1px solid #A8DBBE;border-radius:10px;padding:12px;">
+              <small style="display:block;font-size:11.5px;color:var(--muted);">Web Cloud VPS Đất Phú</small>
+              <strong style="font-size:19px;color:var(--herb);">150.000đ</strong>
+            </div>
+          </div>
+          <div style="background:var(--espresso);color:#FFFFFF;border-radius:12px;padding:14px;margin-bottom:14px;">
+            <small style="display:block;font-size:12px;color:#DECFC3;">Tiền quán giữ lại mỗi tháng:</small>
+            <strong style="font-size:22px;color:#F5C36B;" id="netSaveMonthly">+9.450.000đ / tháng</strong>
+          </div>
+          <a class="btn-zalo" href="https://zalo.me/0979991898" target="_blank" rel="noopener" style="margin-bottom:8px;">Mở Web riêng 150K/tháng · Zalo 0979.991.898</a>
+          <a class="btn-outline" href="tel:0979991898">Gọi Đội thợ 6K sửa nồi phở / tủ điện: 0979.991.898</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Confirmation Modal -->
+  <div class="modal-backdrop" id="orderModal" role="dialog" aria-modal="true">
+    <div class="modal">
+      <div style="display:flex;justify-content:space-between;align-items:start;gap:12px;">
+        <div>
+          <h3 style="font-size:19px;font-weight:800;color:var(--herb);">Đã tiếp nhận &amp; gửi đơn vào bếp!</h3>
+          <p style="font-size:13px;color:var(--muted);" id="modalSubtitle"></p>
+        </div>
+        <button type="button" class="close-btn" id="closeModalBtn" aria-label="Đóng">×</button>
+      </div>
+      <div id="modalQrWrap" style="text-align:center;background:#FAF7F2;padding:12px;border-radius:12px;border:1px solid var(--border);">
+        <img id="modalQrImg" src="" alt="VietQR thanh toán" style="width:180px;margin:0 auto 6px;border-radius:10px;background:#fff;" />
+        <p style="font-size:12px;color:var(--muted);">Quét VietQR chuyển khoản đúng số tiền đơn hàng</p>
+      </div>
+      <div class="msg-preview" id="modalMsgPreview"></div>
+      <div style="display:flex;flex-direction:column;gap:8px;">
+        <a class="btn-zalo" id="openZaloBtn" href="https://zalo.me/0979991898" target="_blank" rel="noopener">Mở Zalo gửi đơn cho quán</a>
+        <button type="button" class="btn-outline" id="copyOrderBtn">Sao chép nội dung đơn (1 chạm)</button>
+        <button type="button" class="btn-outline" id="viewKitchenBtn">Xem đơn vừa hiện trên Màn hình Bếp →</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const MENU = [
+      { id: "m1", name: "Bún Bò Đặc Biệt", price: 45000, cat: "main", tag: "Bán chạy", desc: "Đầy đủ bò tái, nạm, gân mềm, giò heo và chả cua kèm rau sống." },
+      { id: "m2", name: "Bún Bò Tái Nạm", price: 38000, cat: "main", tag: "Phổ biến", desc: "Thịt bò tái mềm kết hợp nạm hầm thơm, nước dùng xương ống." },
+      { id: "m3", name: "Bún Bò Giò Heo", price: 40000, cat: "main", tag: "", desc: "Khoanh giò heo hầm vừa chín tới, giòn da, nước dùng đậm đà." },
+      { id: "m4", name: "Bún Bò Chả Cua", price: 38000, cat: "main", tag: "", desc: "Chả cua nhà làm thơm ngọt, ăn kèm rau thơm và tắc tươi." },
+      { id: "m5", name: "Tô Nhỏ / Trẻ Em", price: 28000, cat: "main", tag: "", desc: "Khẩu phần gọn vừa ăn, không hành cay cho bé hoặc ăn nhẹ." },
+      { id: "e1", name: "Chả Cua Thêm", price: 12000, cat: "extra", tag: "", desc: "2 miếng chả cua đậm vị thả thêm vào tô." },
+      { id: "e2", name: "Thịt Bò Tái Thêm", price: 15000, cat: "extra", tag: "", desc: "Chén thịt bò tái trụng riêng nóng hổi." },
+      { id: "e3", name: "Rau Sống & Giá Trụng", price: 5000, cat: "extra", tag: "", desc: "Rổ rau thơm, giá đỗ, bắp chuối bào và tắc tươi." },
+      { id: "d1", name: "Sữa Đậu Nành Tươi", price: 12000, cat: "drink", tag: "Nhà nấu", desc: "Ly sữa đậu nành nóng hoặc đá ít đường." },
+      { id: "d2", name: "Trà Đá Chanh Tắc", price: 5000, cat: "drink", tag: "", desc: "Mát lạnh giải ngấy ăn cùng bún bò." }
+    ];
+
+    const BANK = { bankId: "VCB", accountNo: "0751000025035", accountName: "CONG TY TNHH TM DAT PHU" };
+    const STORAGE_KEY = "datphu_bunbo_brand_orders_v2";
+    const SEED_ORDERS = [
+      { code: "BB-101", mode: "dinein", target: "Bàn 02", customer: "Khách tại bàn", items: [{ name: "Bún Bò Đặc Biệt", qty: 2, price: 45000 }, { name: "Trà Đá Chanh Tắc", qty: 2, price: 5000 }], note: "1 tô không hành", pay: "vietqr", total: 100000, status: "done", time: "06:42" },
+      { code: "BB-102", mode: "delivery", target: "86 Lê Duẩn, P.7, Tuy Hòa", customer: "Chị Lan · 0914 228 510", items: [{ name: "Bún Bò Tái Nạm", qty: 3, price: 38000 }, { name: "Sữa Đậu Nành Tươi", qty: 2, price: 12000 }], note: "Nước dùng để bịch riêng", pay: "vietqr", total: 148000, status: "cooking", time: "07:05" },
+      { code: "BB-103", mode: "pickup", target: "Ghé lấy sau 15 phút", customer: "Anh Minh · 0983 410 922", items: [{ name: "Bún Bò Giò Heo", qty: 2, price: 40000 }, { name: "Chả Cua Thêm", qty: 1, price: 12000 }], note: "Ít béo, nhiều giá trụng", pay: "cash", total: 92000, status: "new", time: "07:18" }
+    ];
+
+    const urlParams = new URLSearchParams(window.location.search);
+    const state = {
+      shopName: urlParams.get("ten") || "Bún Bò Gia Truyền Tuy Hòa",
+      shopAddr: urlParams.get("dc") || "TP. Tuy Hòa, Phú Yên (có giao nóng tận nơi)",
+      shopPhone: (urlParams.get("sdt") || "0979991898").replace(/\D/g, "") || "0979991898",
+      mode: "dinein",
+      cat: "all",
+      tableNo: urlParams.get("ban") || "Bàn 04",
+      pickupTime: "Sau 15 phút",
+      custPhone: "",
+      custAddr: "",
+      pay: "vietqr",
+      selectedNotes: new Set(["Nước dùng nóng già"]),
+      cart: { m1: 1, m2: 1, d2: 2 },
+      orders: (() => {
+        try {
+          const r = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
+          if (Array.isArray(r) && r.length) return r;
+        } catch (e) {}
+        return SEED_ORDERS.slice();
+      })()
+    };
+
+    const vnd = n => Number(n || 0).toLocaleString("vi-VN") + "đ";
+    const fmtPhone = p => p.length === 10 ? `${p.slice(0,4)}.${p.slice(4,7)}.${p.slice(7)}` : p;
+    const nextCode = () => "BB-" + (101 + state.orders.length);
+    const qrUrl = (amt, memo) => `https://img.vietqr.io/image/${BANK.bankId}-${BANK.accountNo}-compact2.png?amount=${amt}&addInfo=${encodeURIComponent(memo)}&accountName=${encodeURIComponent(BANK.accountName)}`;
+
+    function applyBrand() {
+      document.title = `${state.shopName} — Thực Đơn & Đặt Món Trực Tiếp`;
+      document.getElementById("shopNameHeader").textContent = state.shopName;
+      document.getElementById("stampShopName").textContent = state.shopName;
+      document.getElementById("standeeShopName").textContent = state.shopName.toUpperCase();
+      document.getElementById("infoShopName").textContent = state.shopName;
+      document.getElementById("footerShopName").textContent = state.shopName;
+      document.getElementById("infoAddress").textContent = state.shopAddr;
+      document.getElementById("heroAddrTop").textContent = state.shopAddr;
+      document.getElementById("infoPhone").textContent = fmtPhone(state.shopPhone);
+      const zaloHref = `https://zalo.me/${state.shopPhone}`;
+      document.getElementById("heroZaloLink").href = zaloHref;
+      document.getElementById("footerZaloBtn").href = zaloHref;
+      document.getElementById("openZaloBtn").href = zaloHref;
+      document.getElementById("footerTelBtn").href = `tel:${state.shopPhone}`;
+      document.getElementById("cfgShopName").value = state.shopName;
+      document.getElementById("cfgShopAddr").value = state.shopAddr;
+      document.getElementById("cfgShopPhone").value = state.shopPhone;
+    }
+
+    function playTingTing() {
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const t = ctx.currentTime;
+        [880, 1318.5].forEach((f, i) => {
+          const o = ctx.createOscillator(), g = ctx.createGain();
+          o.frequency.setValueAtTime(f, t + i * 0.14);
+          g.gain.setValueAtTime(0.001, t + i * 0.14);
+          g.gain.exponentialRampToValueAtTime(0.2, t + i * 0.14 + 0.02);
+          g.gain.exponentialRampToValueAtTime(0.0001, t + i * 0.14 + 0.34);
+          o.connect(g); g.connect(ctx.destination);
+          o.start(t + i * 0.14); o.stop(t + i * 0.14 + 0.35);
+        });
+      } catch (e) {}
+    }
+
+    function calcTotals() {
+      let subtotal = 0, count = 0;
+      for (const m of MENU) { const q = state.cart[m.id] || 0; subtotal += q * m.price; count += q; }
+      const ship = (state.mode === "delivery" && subtotal > 0) ? (subtotal >= 150000 ? 0 : 10000) : 0;
+      return { subtotal, ship, total: subtotal + ship, count };
+    }
+
+    function renderMenu() {
+      const list = state.cat === "all" ? MENU : MENU.filter(m => m.cat === state.cat);
+      document.getElementById("menuList").innerHTML = list.map(m => {
+        const q = state.cart[m.id] || 0;
+        return `
+          <article class="dish ${q > 0 ? "in-cart" : ""}">
+            <div>
+              <div class="dish-top">
+                <div class="dish-name">${m.name}</div>
+                ${m.tag ? `<span class="dish-tag">${m.tag}</span>` : ""}
+              </div>
+              <p class="dish-desc">${m.desc}</p>
+            </div>
+            <div class="dish-foot">
+              <span class="dish-price">${vnd(m.price)}</span>
+              <div class="qty-ctrl">
+                ${q > 0 ? `<button type="button" class="qty-btn" data-dec="${m.id}">−</button><span class="qty-val">${q}</span>` : ""}
+                <button type="button" class="qty-btn add" data-inc="${m.id}">+</button>
+              </div>
+            </div>
+          </article>`;
+      }).join("");
+    }
+
+    function renderModeFields() {
+      const box = document.getElementById("modeFields");
+      const hint = document.getElementById("routingShortHint");
+      const prev = document.getElementById("routePreview");
+      if (state.mode === "dinein") {
+        hint.textContent = "Đơn báo thẳng vào màn hình bếp kèm số bàn";
+        prev.textContent = `Điều hướng thẳng vào Bếp · ${state.tableNo}`;
+        const tables = Array.from({ length: 10 }, (_, i) => `Bàn ${String(i + 1).padStart(2, "0")}`);
+        box.innerHTML = `<div class="field-group"><label>Chọn số bàn đang ngồi</label><div class="table-grid">${tables.map(t => `<button type="button" class="table-chip ${state.tableNo === t ? "active" : ""}" data-table="${t}">${t}</button>`).join("")}</div></div>`;
+      } else if (state.mode === "pickup") {
+        hint.textContent = "Bếp chuẩn bị múc nóng sẵn đúng giờ bạn ghé";
+        prev.textContent = `Báo bếp chuẩn bị mang về · ${state.pickupTime}`;
+        box.innerHTML = `
+          <div class="field-group"><label>Giờ dự kiến ghé lấy</label><select class="field-select" id="pickupSelect">${["Ngay bây giờ (10 phút)", "Sau 15 phút", "Sau 30 phút", "Giờ trưa 11:30"].map(v => `<option value="${v}" ${state.pickupTime === v ? "selected" : ""}>${v}</option>`).join("")}</select></div>
+          <div class="field-group"><label>Tên &amp; SĐT liên hệ</label><input class="field-input" id="custPhoneInput" type="tel" value="${state.custPhone}" placeholder="VD: Anh Hưng - 0979 xxx xxx" /></div>`;
+      } else {
+        hint.textContent = "Tạo đơn + link bản đồ gửi thẳng Zalo quán (0% phí sàn)";
+        prev.textContent = "Đẩy đơn giao nóng thẳng Zalo quán · Miễn ship từ 150K";
+        box.innerHTML = `
+          <div class="field-group"><label>Tên &amp; SĐT nhận hàng</label><input class="field-input" id="custPhoneInput" type="tel" value="${state.custPhone}" placeholder="VD: Chị Mai - 0914 xxx xxx" /></div>
+          <div class="field-group"><label>Địa chỉ giao tại Tuy Hòa</label><input class="field-input" id="custAddrInput" type="text" value="${state.custAddr}" placeholder="VD: 120 Hùng Vương, P.6, Tuy Hòa" /></div>`;
+      }
+    }
+
+    function renderCart() {
+      const { subtotal, ship, total, count } = calcTotals();
+      const code = nextCode();
+      document.getElementById("nextCodeLabel").textContent = "Mã #" + code;
+      const chosen = MENU.filter(m => (state.cart[m.id] || 0) > 0);
+      document.getElementById("cartItems").innerHTML = chosen.length
+        ? chosen.map(m => `<div class="cart-row"><div><strong>${m.name}</strong><small>${state.cart[m.id]} × ${vnd(m.price)}</small></div><strong>${vnd(state.cart[m.id] * m.price)}</strong></div>`).join("")
+        : `<div class="empty-cart">Chưa có món nào — chạm dấu <strong>+</strong> để chọn món.</div>`;
+
+      document.getElementById("subtotalVal").textContent = vnd(subtotal);
+      document.getElementById("shipRow").style.display = state.mode === "delivery" ? "flex" : "none";
+      document.getElementById("shipVal").textContent = ship === 0 && subtotal > 0 ? "Miễn phí" : vnd(ship);
+      document.getElementById("totalVal").textContent = vnd(total);
+      document.getElementById("submitOrderBtn").disabled = count === 0;
+      document.getElementById("mobCount").textContent = `${count} món đã chọn`;
+      document.getElementById("mobTotal").textContent = vnd(total);
+
+      const qrBox = document.getElementById("vietqrBox");
+      if (state.pay === "vietqr" && total > 0) {
+        qrBox.classList.add("show");
+        const memo = code.replace("-", "") + " BUNBO";
+        document.getElementById("vietqrImg").src = qrUrl(total, memo);
+        document.getElementById("qrAmountText").textContent = vnd(total);
+        document.getElementById("qrMemoText").textContent = memo;
+      } else {
+        qrBox.classList.remove("show");
+      }
+    }
+
+    function renderKitchen() {
+      const rev = state.orders.reduce((s, o) => s + o.total, 0);
+      document.getElementById("navOrderCount").textContent = state.orders.length;
+      document.getElementById("kpiOrders").textContent = state.orders.length;
+      document.getElementById("kpiRevenue").textContent = vnd(rev);
+      document.getElementById("kpiSaved").textContent = "+" + vnd(Math.round(rev * 0.2));
+      const modeLbl = { dinein: "Tại quán", pickup: "Mang về", delivery: "Giao tận nơi" };
+      const stLbl = { new: "Nhận nấu", cooking: "Báo xong", done: "✓ Đã xong" };
+      document.getElementById("ordersList").innerHTML = state.orders.slice().reverse().map(o => `
+        <article class="order-ticket ${o.status}">
+          <div class="tk-head">
+            <strong>#${o.code} · ${o.time}</strong>
+            <span class="tk-route ${o.mode}">${modeLbl[o.mode]} · ${o.target}</span>
+          </div>
+          <div style="font-size:12.5px;color:var(--muted);">${o.customer}</div>
+          <div style="font-size:13px;">${o.items.map(it => `<strong>${it.qty}x</strong> ${it.name}`).join(" · ")}</div>
+          ${o.note ? `<div style="font-size:12px;background:#FAF7F2;padding:6px 8px;border-radius:7px;">Ghi chú: <strong>${o.note}</strong></div>` : ""}
+          <div class="tk-foot">
+            <strong style="color:var(--chili);">${vnd(o.total)} <small style="color:var(--muted);font-weight:600;">(${o.pay === "vietqr" ? "VietQR" : "Tiền mặt"})</small></strong>
+            <button type="button" class="status-btn ${o.status === "done" ? "done" : ""}" data-advance="${o.code}">${stLbl[o.status]}</button>
+          </div>
+        </article>`).join("");
+    }
+
+    function updateRoi() {
+      const n = Number(document.getElementById("roiSlider").value);
+      const fee = Math.round(n * 30 * 80000 * 0.2);
+      document.getElementById("sliderOrdersLabel").textContent = `${n} đơn/ngày`;
+      document.getElementById("appFeeMonthly").textContent = vnd(fee);
+      document.getElementById("netSaveMonthly").textContent = "+" + vnd(Math.max(0, fee - 150000)) + " / tháng";
+    }
+
+    // Bindings
+    document.querySelectorAll(".mode-btn").forEach(b => b.addEventListener("click", () => {
+      state.mode = b.dataset.mode;
+      document.querySelectorAll(".mode-btn").forEach(x => x.classList.remove("active"));
+      b.classList.add("active");
+      renderModeFields(); renderCart();
+    }));
+    document.querySelectorAll(".cat-btn").forEach(b => b.addEventListener("click", () => {
+      state.cat = b.dataset.cat;
+      document.querySelectorAll(".cat-btn").forEach(x => x.classList.remove("active"));
+      b.classList.add("active");
+      renderMenu();
+    }));
+    document.getElementById("menuList").addEventListener("click", e => {
+      const inc = e.target.closest("[data-inc]"), dec = e.target.closest("[data-dec]");
+      if (inc) { state.cart[inc.dataset.inc] = (state.cart[inc.dataset.inc] || 0) + 1; renderMenu(); renderCart(); }
+      if (dec) { const id = dec.dataset.dec; state.cart[id] = Math.max(0, (state.cart[id] || 0) - 1); if (!state.cart[id]) delete state.cart[id]; renderMenu(); renderCart(); }
+    });
+    document.getElementById("modeFields").addEventListener("click", e => {
+      const tb = e.target.closest("[data-table]");
+      if (tb) { state.tableNo = tb.dataset.table; renderModeFields(); }
+    });
+    document.getElementById("modeFields").addEventListener("input", e => {
+      if (e.target.id === "custPhoneInput") state.custPhone = e.target.value;
+      if (e.target.id === "custAddrInput") state.custAddr = e.target.value;
+    });
+    document.getElementById("modeFields").addEventListener("change", e => {
+      if (e.target.id === "pickupSelect") { state.pickupTime = e.target.value; renderModeFields(); }
+    });
+    document.getElementById("noteChips").addEventListener("click", e => {
+      const c = e.target.closest(".note-chip");
+      if (!c) return;
+      if (state.selectedNotes.has(c.dataset.note)) { state.selectedNotes.delete(c.dataset.note); c.classList.remove("active"); }
+      else { state.selectedNotes.add(c.dataset.note); c.classList.add("active"); }
+    });
+    document.querySelectorAll(".pay-opt").forEach(b => b.addEventListener("click", () => {
+      state.pay = b.dataset.pay;
+      document.querySelectorAll(".pay-opt").forEach(x => x.classList.remove("active"));
+      b.classList.add("active"); renderCart();
+    }));
+    document.getElementById("mobGoCheckout").addEventListener("click", () => {
+      document.getElementById("checkoutSection").scrollIntoView({ behavior: "smooth" });
+    });
+
+    // Owner Drawer
+    const drawer = document.getElementById("ownerDrawer");
+    document.getElementById("openOwnerDrawerBtn").addEventListener("click", () => { renderKitchen(); drawer.classList.add("open"); });
+    document.getElementById("closeDrawerBtn").addEventListener("click", () => drawer.classList.remove("open"));
+    drawer.addEventListener("click", e => { if (e.target === drawer) drawer.classList.remove("open"); });
+    document.querySelectorAll(".dtab-btn").forEach(b => b.addEventListener("click", () => {
+      document.querySelectorAll(".dtab-btn").forEach(x => x.classList.remove("active"));
+      document.querySelectorAll(".dpanel").forEach(x => x.classList.remove("active"));
+      b.classList.add("active");
+      document.getElementById("dpanel-" + b.dataset.dtab).classList.add("active");
+    }));
+    document.getElementById("applyBrandBtn").addEventListener("click", () => {
+      state.shopName = document.getElementById("cfgShopName").value.trim() || state.shopName;
+      state.shopAddr = document.getElementById("cfgShopAddr").value.trim() || state.shopAddr;
+      state.shopPhone = document.getElementById("cfgShopPhone").value.replace(/\D/g, "") || state.shopPhone;
+      applyBrand();
+      drawer.classList.remove("open");
+    });
+    document.getElementById("ordersList").addEventListener("click", e => {
+      const btn = e.target.closest("[data-advance]");
+      if (!btn) return;
+      const o = state.orders.find(x => x.code === btn.dataset.advance);
+      if (o) { o.status = o.status === "new" ? "cooking" : "done"; localStorage.setItem(STORAGE_KEY, JSON.stringify(state.orders)); renderKitchen(); }
+    });
+    document.getElementById("roiSlider").addEventListener("input", updateRoi);
+
+    // Submit Order
+    let lastMsg = "";
+    document.getElementById("submitOrderBtn").addEventListener("click", () => {
+      const { total, ship } = calcTotals();
+      const chosen = MENU.filter(m => (state.cart[m.id] || 0) > 0);
+      if (!chosen.length) return;
+      const phoneVal = (document.getElementById("custPhoneInput")?.value || "").trim();
+      const addrVal = (document.getElementById("custAddrInput")?.value || "").trim();
+      if (state.mode === "delivery" && (!phoneVal || !addrVal)) {
+        alert("Vui lòng nhập SĐT và địa chỉ giao hàng."); return;
+      }
+      const code = nextCode();
+      const now = new Date();
+      const hhmm = `${String(now.getHours()).padStart(2,"0")}:${String(now.getMinutes()).padStart(2,"0")}`;
+      const note = [...state.selectedNotes, document.getElementById("customNote").value.trim()].filter(Boolean).join(", ");
+      const target = state.mode === "dinein" ? state.tableNo : (state.mode === "pickup" ? state.pickupTime : addrVal);
+
+      const newOrder = {
+        code, mode: state.mode, target,
+        customer: state.mode === "dinein" ? "Khách tại bàn" : (phoneVal || "Khách đặt online"),
+        items: chosen.map(m => ({ name: m.name, qty: state.cart[m.id], price: m.price })),
+        note, pay: state.pay, total, status: "new", time: hhmm
+      };
+      state.orders.push(newOrder);
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state.orders)); } catch (e) {}
+      playTingTing();
+      renderKitchen();
+
+      const modeText = state.mode === "dinein" ? `ĂN TẠI QUÁN (${target})` : (state.mode === "pickup" ? `GHÉ LẤY (${target})` : `GIAO TẬN NƠI (${target})`);
+      lastMsg = [
+        `ĐƠN ${state.shopName.toUpperCase()} #${code} (${hhmm})`,
+        `Hình thức: ${modeText}`,
+        phoneVal ? `Khách: ${phoneVal}` : "",
+        ...newOrder.items.map(it => `- ${it.qty}x ${it.name}: ${vnd(it.qty * it.price)}`),
+        ship > 0 ? `- Phí giao: ${vnd(ship)}` : "",
+        note ? `Ghi chú bếp: ${note}` : "",
+        `Tổng tiền: ${vnd(total)} (${state.pay === "vietqr" ? "VietQR" : "Tiền mặt"})`,
+        state.mode === "delivery" ? `Bản đồ: https://maps.google.com/?q=${encodeURIComponent(addrVal + ", Tuy Hoa, Phu Yen")}` : ""
+      ].filter(Boolean).join("\n");
+
+      document.getElementById("modalSubtitle").textContent = `Mã #${code} · ${modeText}`;
+      document.getElementById("modalMsgPreview").textContent = lastMsg;
+      const qrW = document.getElementById("modalQrWrap");
+      if (state.pay === "vietqr") { qrW.style.display = "block"; document.getElementById("modalQrImg").src = qrUrl(total, code.replace("-","") + " BUNBO"); }
+      else { qrW.style.display = "none"; }
+
+      document.getElementById("orderModal").classList.add("open");
+      state.cart = {};
+      renderMenu(); renderCart();
+    });
+
+    document.getElementById("closeModalBtn").addEventListener("click", () => document.getElementById("orderModal").classList.remove("open"));
+    document.getElementById("copyOrderBtn").addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(lastMsg);
+        const b = document.getElementById("copyOrderBtn");
+        b.textContent = "✓ Đã sao chép — dán thẳng vào Zalo!";
+        setTimeout(() => { b.textContent = "Sao chép nội dung đơn (1 chạm)"; }, 2200);
+      } catch (e) {}
+    });
+    document.getElementById("viewKitchenBtn").addEventListener("click", () => {
+      document.getElementById("orderModal").classList.remove("open");
+      drawer.classList.add("open");
+    });
+
+    document.querySelector('.note-chip[data-note="Nước dùng nóng già"]')?.classList.add("active");
+    applyBrand(); renderMenu(); renderModeFields(); renderCart(); renderKitchen(); updateRoi();
+  </script>
+</body>
+</html>
