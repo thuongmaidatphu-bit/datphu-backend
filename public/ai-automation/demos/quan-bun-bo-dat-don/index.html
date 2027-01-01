@@ -599,6 +599,22 @@
     .status-btn { border: 0; background: var(--espresso); color: #FFFFFF; font-weight: 700; font-size: 12px; padding: 7px 11px; border-radius: 8px; }
     .status-btn.done { background: var(--herb); }
 
+    .dish.sold-out { opacity: 0.56; background: #F5F1EB; }
+    .sold-badge { font-size: 12px; font-weight: 800; color: var(--chili); background: var(--chili-soft); padding: 5px 10px; border-radius: 8px; }
+    .menu-ed-row {
+      background: #FFFFFF; border: 1px solid var(--border); border-radius: 12px;
+      padding: 11px 12px; display: flex; flex-direction: column; gap: 8px;
+    }
+    .menu-ed-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .menu-ed-ctrls { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .ed-price { width: 110px; padding: 6px 8px; border: 1px solid #CFC5B7; border-radius: 8px; font-weight: 700; }
+    .btn-mini { border: 1px solid var(--border); background: #FAF7F2; color: var(--ink); font-size: 12px; font-weight: 700; padding: 6px 10px; border-radius: 8px; }
+    .btn-mini.save { background: var(--herb); border-color: var(--herb); color: #FFFFFF; }
+    .btn-mini.off { background: var(--chili-soft); border-color: #F0B6AC; color: var(--chili-dark); }
+    .btn-mini.del { color: #991B1B; }
+    .drawer-tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+    .dtab-btn { padding: 8px 6px; font-size: 12px; }
+
     /* Confirmation Modal */
     .modal-backdrop {
       position: fixed; inset: 0; z-index: 70;
@@ -888,9 +904,10 @@
       </div>
 
       <div class="drawer-tabs">
-        <button type="button" class="dtab-btn active" data-dtab="kitchen">Đơn vào bếp</button>
-        <button type="button" class="dtab-btn" data-dtab="brand">Đổi tên quán</button>
-        <button type="button" class="dtab-btn" data-dtab="roi">Lãi 0% phí sàn</button>
+        <button type="button" class="dtab-btn active" data-dtab="kitchen">Đơn bếp</button>
+        <button type="button" class="dtab-btn" data-dtab="menu">Sửa món</button>
+        <button type="button" class="dtab-btn" data-dtab="brand">Sửa quán</button>
+        <button type="button" class="dtab-btn" data-dtab="roi">Tính lãi</button>
       </div>
 
       <!-- Drawer Panel 1: Kitchen -->
@@ -903,11 +920,37 @@
         <div id="ordersList" style="display:flex;flex-direction:column;gap:10px;"></div>
       </div>
 
-      <!-- Drawer Panel 2: Instant Brand Customizer -->
+      <!-- Drawer Panel 2: Live Menu Editor -->
+      <div class="dpanel" id="dpanel-menu">
+        <div class="card" style="padding:15px;">
+          <h3 style="font-size:15.5px;font-weight:800;margin-bottom:8px;">Thêm món mới vào thực đơn (hiện ngay trên web)</h3>
+          <div style="display:grid;grid-template-columns:1.3fr 0.7fr;gap:8px;margin-bottom:8px;">
+            <input class="field-input" id="newDishName" type="text" placeholder="Tên món (VD: Bún Bò Gân Sụn)" />
+            <input class="field-input" id="newDishPrice" type="number" step="1000" placeholder="Giá (42000)" />
+          </div>
+          <div style="display:grid;grid-template-columns:0.8fr 1.2fr;gap:8px;margin-bottom:10px;">
+            <select class="field-select" id="newDishCat">
+              <option value="main">Tô bún bò</option>
+              <option value="extra">Món thêm</option>
+              <option value="drink">Đồ uống</option>
+            </select>
+            <input class="field-input" id="newDishDesc" type="text" placeholder="Mô tả ngắn (tùy chọn)..." />
+          </div>
+          <button type="button" class="btn-primary" id="addDishBtn" style="padding:10px 14px;font-size:14px;">+ Thêm món lên thực đơn ngay</button>
+        </div>
+
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <strong style="font-size:14px;">Danh sách món đang bán (đổi giá / tắt món hết hàng)</strong>
+          <button type="button" class="btn-mini" id="resetMenuBtn">Khôi phục mặc định</button>
+        </div>
+        <div id="menuEditorList" style="display:flex;flex-direction:column;gap:8px;"></div>
+      </div>
+
+      <!-- Drawer Panel 3: Instant Brand & Bank VietQR Customizer -->
       <div class="dpanel" id="dpanel-brand">
         <div class="card" style="padding:16px;">
-          <h3 style="font-size:16px;font-weight:800;margin-bottom:6px;">Cài tên quán của bạn (cập nhật tức thì)</h3>
-          <p style="font-size:13px;color:var(--muted);margin-bottom:14px;">Nhập tên quán, địa chỉ và số Zalo — toàn bộ Website, con dấu và nút đặt đơn sẽ đổi sang thông tin quán của bạn ngay lập tức.</p>
+          <h3 style="font-size:16px;font-weight:800;margin-bottom:6px;">Chỉnh sửa thông tin quán &amp; VietQR nhận tiền</h3>
+          <p style="font-size:13px;color:var(--muted);margin-bottom:14px;">Đổi tên quán, số Zalo và tài khoản ngân hàng — toàn bộ Website &amp; mã VietQR chuyển khoản sẽ cập nhật tức thì.</p>
           <div class="field-group">
             <label>Tên quán hiển thị</label>
             <input class="field-input" id="cfgShopName" type="text" value="Bún Bò Gia Truyền Tuy Hòa" />
@@ -920,7 +963,30 @@
             <label>Số Zalo / Hotline nhận đơn</label>
             <input class="field-input" id="cfgShopPhone" type="tel" value="0979991898" />
           </div>
-          <button type="button" class="btn-primary" id="applyBrandBtn">Áp dụng tên quán ngay</button>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+            <div class="field-group">
+              <label>Ngân hàng nhận VietQR</label>
+              <select class="field-select" id="cfgBankId">
+                <option value="VCB">Vietcombank (VCB)</option>
+                <option value="ICB">VietinBank (ICB)</option>
+                <option value="MB">MB Bank</option>
+                <option value="BIDV">BIDV</option>
+                <option value="TCB">Techcombank (TCB)</option>
+                <option value="ACB">ACB</option>
+                <option value="VPB">VPBank</option>
+                <option value="VBA">Agribank (VBA)</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label>Số tài khoản nhận tiền</label>
+              <input class="field-input" id="cfgBankAcc" type="text" value="0751000025035" />
+            </div>
+          </div>
+          <div class="field-group">
+            <label>Tên chủ tài khoản (không dấu)</label>
+            <input class="field-input" id="cfgBankName" type="text" value="CONG TY TNHH TM DAT PHU" />
+          </div>
+          <button type="button" class="btn-primary" id="applyBrandBtn">Lưu &amp; cập nhật cửa hàng ngay</button>
         </div>
       </div>
 
@@ -978,32 +1044,47 @@
   </div>
 
   <script>
-    const MENU = [
-      { id: "m1", name: "Bún Bò Đặc Biệt", price: 45000, cat: "main", tag: "Bán chạy", desc: "Đầy đủ bò tái, nạm, gân mềm, giò heo và chả cua kèm rau sống." },
-      { id: "m2", name: "Bún Bò Tái Nạm", price: 38000, cat: "main", tag: "Phổ biến", desc: "Thịt bò tái mềm kết hợp nạm hầm thơm, nước dùng xương ống." },
-      { id: "m3", name: "Bún Bò Giò Heo", price: 40000, cat: "main", tag: "", desc: "Khoanh giò heo hầm vừa chín tới, giòn da, nước dùng đậm đà." },
-      { id: "m4", name: "Bún Bò Chả Cua", price: 38000, cat: "main", tag: "", desc: "Chả cua nhà làm thơm ngọt, ăn kèm rau thơm và tắc tươi." },
-      { id: "m5", name: "Tô Nhỏ / Trẻ Em", price: 28000, cat: "main", tag: "", desc: "Khẩu phần gọn vừa ăn, không hành cay cho bé hoặc ăn nhẹ." },
-      { id: "e1", name: "Chả Cua Thêm", price: 12000, cat: "extra", tag: "", desc: "2 miếng chả cua đậm vị thả thêm vào tô." },
-      { id: "e2", name: "Thịt Bò Tái Thêm", price: 15000, cat: "extra", tag: "", desc: "Chén thịt bò tái trụng riêng nóng hổi." },
-      { id: "e3", name: "Rau Sống & Giá Trụng", price: 5000, cat: "extra", tag: "", desc: "Rổ rau thơm, giá đỗ, bắp chuối bào và tắc tươi." },
-      { id: "d1", name: "Sữa Đậu Nành Tươi", price: 12000, cat: "drink", tag: "Nhà nấu", desc: "Ly sữa đậu nành nóng hoặc đá ít đường." },
-      { id: "d2", name: "Trà Đá Chanh Tắc", price: 5000, cat: "drink", tag: "", desc: "Mát lạnh giải ngấy ăn cùng bún bò." }
+    const DEFAULT_MENU = [
+      { id: "m1", name: "Bún Bò Đặc Biệt", price: 45000, cat: "main", tag: "Bán chạy", soldOut: false, desc: "Đầy đủ bò tái, nạm, gân mềm, giò heo và chả cua kèm rau sống." },
+      { id: "m2", name: "Bún Bò Tái Nạm", price: 38000, cat: "main", tag: "Phổ biến", soldOut: false, desc: "Thịt bò tái mềm kết hợp nạm hầm thơm, nước dùng xương ống." },
+      { id: "m3", name: "Bún Bò Giò Heo", price: 40000, cat: "main", tag: "", soldOut: false, desc: "Khoanh giò heo hầm vừa chín tới, giòn da, nước dùng đậm đà." },
+      { id: "m4", name: "Bún Bò Chả Cua", price: 38000, cat: "main", tag: "", soldOut: false, desc: "Chả cua nhà làm thơm ngọt, ăn kèm rau thơm và tắc tươi." },
+      { id: "m5", name: "Tô Nhỏ / Trẻ Em", price: 28000, cat: "main", tag: "", soldOut: false, desc: "Khẩu phần gọn vừa ăn, không hành cay cho bé hoặc ăn nhẹ." },
+      { id: "e1", name: "Chả Cua Thêm", price: 12000, cat: "extra", tag: "", soldOut: false, desc: "2 miếng chả cua đậm vị thả thêm vào tô." },
+      { id: "e2", name: "Thịt Bò Tái Thêm", price: 15000, cat: "extra", tag: "", soldOut: false, desc: "Chén thịt bò tái trụng riêng nóng hổi." },
+      { id: "e3", name: "Rau Sống & Giá Trụng", price: 5000, cat: "extra", tag: "", soldOut: false, desc: "Rổ rau thơm, giá đỗ, bắp chuối bào và tắc tươi." },
+      { id: "d1", name: "Sữa Đậu Nành Tươi", price: 12000, cat: "drink", tag: "Nhà nấu", soldOut: false, desc: "Ly sữa đậu nành nóng hoặc đá ít đường." },
+      { id: "d2", name: "Trà Đá Chanh Tắc", price: 5000, cat: "drink", tag: "", soldOut: false, desc: "Mát lạnh giải ngấy ăn cùng bún bò." }
     ];
 
-    const BANK = { bankId: "VCB", accountNo: "0751000025035", accountName: "CONG TY TNHH TM DAT PHU" };
     const STORAGE_KEY = "datphu_bunbo_brand_orders_v2";
+    const MENU_KEY = "datphu_bunbo_menu_v2";
+    const CFG_KEY = "datphu_bunbo_cfg_v2";
     const SEED_ORDERS = [
       { code: "BB-101", mode: "dinein", target: "Bàn 02", customer: "Khách tại bàn", items: [{ name: "Bún Bò Đặc Biệt", qty: 2, price: 45000 }, { name: "Trà Đá Chanh Tắc", qty: 2, price: 5000 }], note: "1 tô không hành", pay: "vietqr", total: 100000, status: "done", time: "06:42" },
       { code: "BB-102", mode: "delivery", target: "86 Lê Duẩn, P.7, Tuy Hòa", customer: "Chị Lan · 0914 228 510", items: [{ name: "Bún Bò Tái Nạm", qty: 3, price: 38000 }, { name: "Sữa Đậu Nành Tươi", qty: 2, price: 12000 }], note: "Nước dùng để bịch riêng", pay: "vietqr", total: 148000, status: "cooking", time: "07:05" },
       { code: "BB-103", mode: "pickup", target: "Ghé lấy sau 15 phút", customer: "Anh Minh · 0983 410 922", items: [{ name: "Bún Bò Giò Heo", qty: 2, price: 40000 }, { name: "Chả Cua Thêm", qty: 1, price: 12000 }], note: "Ít béo, nhiều giá trụng", pay: "cash", total: 92000, status: "new", time: "07:18" }
     ];
 
+    const savedCfg = (() => {
+      try { return JSON.parse(localStorage.getItem(CFG_KEY) || "null") || {}; } catch (e) { return {}; }
+    })();
+    let MENU = (() => {
+      try {
+        const m = JSON.parse(localStorage.getItem(MENU_KEY) || "null");
+        if (Array.isArray(m) && m.length) return m;
+      } catch (e) {}
+      return DEFAULT_MENU.map(x => ({ ...x }));
+    })();
+
     const urlParams = new URLSearchParams(window.location.search);
     const state = {
-      shopName: urlParams.get("ten") || "Bún Bò Gia Truyền Tuy Hòa",
-      shopAddr: urlParams.get("dc") || "TP. Tuy Hòa, Phú Yên (có giao nóng tận nơi)",
-      shopPhone: (urlParams.get("sdt") || "0979991898").replace(/\D/g, "") || "0979991898",
+      shopName: urlParams.get("ten") || savedCfg.shopName || "Bún Bò Gia Truyền Tuy Hòa",
+      shopAddr: urlParams.get("dc") || savedCfg.shopAddr || "TP. Tuy Hòa, Phú Yên (có giao nóng tận nơi)",
+      shopPhone: (urlParams.get("sdt") || savedCfg.shopPhone || "0979991898").replace(/\D/g, "") || "0979991898",
+      bankId: savedCfg.bankId || "VCB",
+      bankAcc: savedCfg.bankAcc || "0751000025035",
+      bankName: savedCfg.bankName || "CONG TY TNHH TM DAT PHU",
       mode: "dinein",
       cat: "all",
       tableNo: urlParams.get("ban") || "Bàn 04",
@@ -1022,10 +1103,20 @@
       })()
     };
 
+    const saveMenu = () => { try { localStorage.setItem(MENU_KEY, JSON.stringify(MENU)); } catch (e) {} };
+    const saveCfg = () => {
+      try {
+        localStorage.setItem(CFG_KEY, JSON.stringify({
+          shopName: state.shopName, shopAddr: state.shopAddr, shopPhone: state.shopPhone,
+          bankId: state.bankId, bankAcc: state.bankAcc, bankName: state.bankName
+        }));
+      } catch (e) {}
+    };
+
     const vnd = n => Number(n || 0).toLocaleString("vi-VN") + "đ";
     const fmtPhone = p => p.length === 10 ? `${p.slice(0,4)}.${p.slice(4,7)}.${p.slice(7)}` : p;
     const nextCode = () => "BB-" + (101 + state.orders.length);
-    const qrUrl = (amt, memo) => `https://img.vietqr.io/image/${BANK.bankId}-${BANK.accountNo}-compact2.png?amount=${amt}&addInfo=${encodeURIComponent(memo)}&accountName=${encodeURIComponent(BANK.accountName)}`;
+    const qrUrl = (amt, memo) => `https://img.vietqr.io/image/${state.bankId}-${state.bankAcc}-compact2.png?amount=${amt}&addInfo=${encodeURIComponent(memo)}&accountName=${encodeURIComponent(state.bankName)}`;
 
     function applyBrand() {
       document.title = `${state.shopName} — Thực Đơn & Đặt Món Trực Tiếp`;
@@ -1045,6 +1136,9 @@
       document.getElementById("cfgShopName").value = state.shopName;
       document.getElementById("cfgShopAddr").value = state.shopAddr;
       document.getElementById("cfgShopPhone").value = state.shopPhone;
+      document.getElementById("cfgBankId").value = state.bankId;
+      document.getElementById("cfgBankAcc").value = state.bankAcc;
+      document.getElementById("cfgBankName").value = state.bankName;
     }
 
     function playTingTing() {
@@ -1073,25 +1167,47 @@
     function renderMenu() {
       const list = state.cat === "all" ? MENU : MENU.filter(m => m.cat === state.cat);
       document.getElementById("menuList").innerHTML = list.map(m => {
-        const q = state.cart[m.id] || 0;
+        const q = m.soldOut ? 0 : (state.cart[m.id] || 0);
         return `
-          <article class="dish ${q > 0 ? "in-cart" : ""}">
+          <article class="dish ${q > 0 ? "in-cart" : ""} ${m.soldOut ? "sold-out" : ""}">
             <div>
               <div class="dish-top">
                 <div class="dish-name">${m.name}</div>
-                ${m.tag ? `<span class="dish-tag">${m.tag}</span>` : ""}
+                ${m.tag && !m.soldOut ? `<span class="dish-tag">${m.tag}</span>` : ""}
               </div>
-              <p class="dish-desc">${m.desc}</p>
+              <p class="dish-desc">${m.desc || ""}</p>
             </div>
             <div class="dish-foot">
               <span class="dish-price">${vnd(m.price)}</span>
-              <div class="qty-ctrl">
-                ${q > 0 ? `<button type="button" class="qty-btn" data-dec="${m.id}">−</button><span class="qty-val">${q}</span>` : ""}
-                <button type="button" class="qty-btn add" data-inc="${m.id}">+</button>
-              </div>
+              ${m.soldOut
+                ? `<span class="sold-badge">Tạm hết hôm nay</span>`
+                : `<div class="qty-ctrl">
+                    ${q > 0 ? `<button type="button" class="qty-btn" data-dec="${m.id}">−</button><span class="qty-val">${q}</span>` : ""}
+                    <button type="button" class="qty-btn add" data-inc="${m.id}">+</button>
+                  </div>`}
             </div>
           </article>`;
       }).join("");
+    }
+
+    function renderMenuEditor() {
+      const catNames = { main: "Tô bún bò", extra: "Món thêm", drink: "Đồ uống" };
+      document.getElementById("menuEditorList").innerHTML = MENU.map(m => `
+        <div class="menu-ed-row">
+          <div class="menu-ed-top">
+            <div>
+              <strong style="font-size:14px;">${m.name}</strong>
+              <span style="font-size:11.5px;color:var(--muted);margin-left:6px;">(${catNames[m.cat] || m.cat})</span>
+            </div>
+            <button type="button" class="btn-mini del" data-del-dish="${m.id}">Xóa</button>
+          </div>
+          <div class="menu-ed-ctrls">
+            <input type="number" step="1000" class="ed-price" data-price-input="${m.id}" value="${m.price}" />
+            <button type="button" class="btn-mini save" data-save-price="${m.id}">Lưu giá</button>
+            <button type="button" class="btn-mini ${m.soldOut ? "off" : ""}" data-toggle-sold="${m.id}">${m.soldOut ? "Đang hết món → Mở lại" : "Đang bán → Tắt hết món"}</button>
+          </div>
+        </div>
+      `).join("");
     }
 
     function renderModeFields() {
@@ -1225,7 +1341,7 @@
 
     // Owner Drawer
     const drawer = document.getElementById("ownerDrawer");
-    document.getElementById("openOwnerDrawerBtn").addEventListener("click", () => { renderKitchen(); drawer.classList.add("open"); });
+    document.getElementById("openOwnerDrawerBtn").addEventListener("click", () => { renderKitchen(); renderMenuEditor(); drawer.classList.add("open"); });
     document.getElementById("closeDrawerBtn").addEventListener("click", () => drawer.classList.remove("open"));
     drawer.addEventListener("click", e => { if (e.target === drawer) drawer.classList.remove("open"); });
     document.querySelectorAll(".dtab-btn").forEach(b => b.addEventListener("click", () => {
@@ -1233,12 +1349,67 @@
       document.querySelectorAll(".dpanel").forEach(x => x.classList.remove("active"));
       b.classList.add("active");
       document.getElementById("dpanel-" + b.dataset.dtab).classList.add("active");
+      if (b.dataset.dtab === "menu") renderMenuEditor();
     }));
+
+    document.getElementById("addDishBtn").addEventListener("click", () => {
+      const name = document.getElementById("newDishName").value.trim();
+      const price = Number(document.getElementById("newDishPrice").value);
+      const cat = document.getElementById("newDishCat").value;
+      const desc = document.getElementById("newDishDesc").value.trim() || "Món mới thêm vào thực đơn hôm nay.";
+      if (!name || !price || price < 1000) { alert("Vui lòng nhập tên món và giá hợp lệ (VD: 42000)."); return; }
+      MENU.unshift({ id: "c" + Date.now(), name, price, cat, tag: "Món mới", soldOut: false, desc });
+      saveMenu();
+      document.getElementById("newDishName").value = "";
+      document.getElementById("newDishPrice").value = "";
+      document.getElementById("newDishDesc").value = "";
+      renderMenu(); renderMenuEditor();
+    });
+
+    document.getElementById("menuEditorList").addEventListener("click", e => {
+      const sv = e.target.closest("[data-save-price]");
+      const tg = e.target.closest("[data-toggle-sold]");
+      const dl = e.target.closest("[data-del-dish]");
+      if (sv) {
+        const id = sv.dataset.savePrice;
+        const inp = document.querySelector(`[data-price-input="${id}"]`);
+        const val = Number(inp?.value);
+        const item = MENU.find(x => x.id === id);
+        if (item && val >= 1000) {
+          item.price = val; saveMenu(); renderMenu(); renderCart();
+          sv.textContent = "✓ Đã lưu";
+          setTimeout(() => { sv.textContent = "Lưu giá"; }, 1200);
+        }
+      } else if (tg) {
+        const item = MENU.find(x => x.id === tg.dataset.toggleSold);
+        if (item) {
+          item.soldOut = !item.soldOut;
+          if (item.soldOut) delete state.cart[item.id];
+          saveMenu(); renderMenu(); renderCart(); renderMenuEditor();
+        }
+      } else if (dl) {
+        const id = dl.dataset.delDish;
+        MENU = MENU.filter(x => x.id !== id);
+        delete state.cart[id];
+        saveMenu(); renderMenu(); renderCart(); renderMenuEditor();
+      }
+    });
+
+    document.getElementById("resetMenuBtn").addEventListener("click", () => {
+      MENU = DEFAULT_MENU.map(x => ({ ...x }));
+      saveMenu(); renderMenu(); renderCart(); renderMenuEditor();
+    });
+
     document.getElementById("applyBrandBtn").addEventListener("click", () => {
       state.shopName = document.getElementById("cfgShopName").value.trim() || state.shopName;
       state.shopAddr = document.getElementById("cfgShopAddr").value.trim() || state.shopAddr;
       state.shopPhone = document.getElementById("cfgShopPhone").value.replace(/\D/g, "") || state.shopPhone;
+      state.bankId = document.getElementById("cfgBankId").value || state.bankId;
+      state.bankAcc = document.getElementById("cfgBankAcc").value.trim() || state.bankAcc;
+      state.bankName = document.getElementById("cfgBankName").value.trim().toUpperCase() || state.bankName;
+      saveCfg();
       applyBrand();
+      renderCart();
       drawer.classList.remove("open");
     });
     document.getElementById("ordersList").addEventListener("click", e => {
