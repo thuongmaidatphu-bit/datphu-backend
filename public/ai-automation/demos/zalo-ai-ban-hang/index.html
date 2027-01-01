@@ -165,7 +165,37 @@
     .send-btn:hover { background: var(--zalo-dark); }
 
     /* Right: Live Inventory + Orders + n8n Trace */
-    .right-col { display: flex; flex-direction: column; gap: 16px; }
+    .right-col { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+    .store-showcase {
+      display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      background: linear-gradient(135deg, #10243E 0%, #193B68 100%);
+      color: #ffffff; border-radius: 16px; overflow: hidden;
+      border: 1px solid #1C3F6D;
+      box-shadow: 0 10px 26px rgba(16, 36, 62, 0.12);
+    }
+    .store-showcase-copy {
+      padding: 20px 22px; display: flex; flex-direction: column; justify-content: center; gap: 8px;
+    }
+    .store-kicker {
+      font-size: 11px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase;
+      color: #78B8FF;
+    }
+    .store-showcase-copy h1 {
+      font-size: 20px; font-weight: 800; line-height: 1.25; color: #ffffff;
+    }
+    .store-showcase-copy p { font-size: 13px; color: #CBE0FA; }
+    .store-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+    .store-tag {
+      font-size: 11.5px; font-weight: 700; color: #ffffff;
+      background: rgba(255, 255, 255, 0.14); border: 1px solid rgba(255, 255, 255, 0.2);
+      padding: 3px 9px; border-radius: 999px;
+    }
+    .store-showcase-media {
+      position: relative; min-height: 168px; background: #ffffff;
+    }
+    .store-showcase-media img {
+      width: 100%; height: 100%; object-fit: cover; display: block;
+    }
     .kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
     .kpi {
       background: #ffffff; border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px;
@@ -177,6 +207,7 @@
 
     .card {
       background: #ffffff; border: 1px solid var(--border); border-radius: 14px; padding: 18px;
+      min-width: 0;
     }
     .card-head {
       display: flex; justify-content: space-between; align-items: center; gap: 12px;
@@ -224,9 +255,13 @@
     }
 
     @media (max-width: 1024px) {
-      .split { grid-template-columns: 1fr; }
+      .split { grid-template-columns: minmax(0, 1fr); }
       .zalo-phone { position: static; height: 600px; }
-      .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 680px) {
+      .store-showcase { grid-template-columns: 1fr; }
+      .store-showcase-media { aspect-ratio: 16 / 9; min-height: 0; }
     }
   </style>
 </head>
@@ -284,6 +319,23 @@
 
       <!-- RIGHT: LIVE INVENTORY, ORDERS & N8N TRACE -->
       <section class="right-col">
+        <div class="store-showcase">
+          <div class="store-showcase-copy">
+            <span class="store-kicker">Gian hàng Vật tư &amp; Điện máy Đất Phú · Live Sync</span>
+            <h1>Chốt đơn Zalo tự động — Trừ kho SQL &amp; Gọi Viettel Post</h1>
+            <p>Khách nhắn mua ở khung Zalo bên trái, AI tự đối chiếu 4 mã hàng đang có sẵn trong kho và đẩy vận đơn chỉ trong 3 giây.</p>
+            <div class="store-tags">
+              <span class="store-tag">Máy bơm Panasonic</span>
+              <span class="store-tag">Camera Wi-Fi 4MP</span>
+              <span class="store-tag">Đèn NLMT 300W</span>
+              <span class="store-tag">Bộ lõi lọc RO</span>
+            </div>
+          </div>
+          <div class="store-showcase-media">
+            <img src="/ai-automation/assets/demos/zalo-store-hero.jpg" alt="4 nhóm sản phẩm trưng bày của Đất Phú Store: máy bơm, camera, đèn năng lượng mặt trời, lõi lọc nước" />
+          </div>
+        </div>
+
         <div class="kpi-grid">
           <div class="kpi"><span>Đơn tự động hôm nay</span><strong id="k-orders">0</strong></div>
           <div class="kpi warn"><span>SKU sắp hết / hết</span><strong id="k-low">0</strong></div>

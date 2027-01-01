@@ -288,6 +288,79 @@ button {
   flex-wrap: wrap;
 }
 
+.hero-strip.hero-visual {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  align-items: stretch;
+  gap: 26px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 24px 26px;
+  box-shadow: var(--shadow-md);
+}
+
+.hero-copy-col {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.hero-copy-col .clinic-trust-facts {
+  margin-top: 18px;
+}
+
+.hero-photo-card {
+  position: relative;
+  border-radius: 14px;
+  overflow: hidden;
+  min-height: 220px;
+  background: var(--primary);
+  border: 1px solid rgba(20, 90, 74, 0.16);
+}
+
+.hero-photo-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.hero-photo-caption {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 12px;
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(20, 90, 74, 0.14);
+  border-radius: 10px;
+  padding: 9px 13px;
+  box-shadow: 0 6px 18px rgba(15, 39, 34, 0.14);
+}
+
+.hero-photo-caption strong {
+  display: block;
+  font-size: 13px;
+  color: var(--primary);
+}
+
+.hero-photo-caption span {
+  font-size: 11.5px;
+  color: var(--muted);
+}
+
+@media (max-width: 900px) {
+  .hero-strip.hero-visual {
+    grid-template-columns: 1fr;
+    padding: 18px;
+  }
+  .hero-photo-card {
+    aspect-ratio: 16 / 9;
+    min-height: 0;
+  }
+}
+
 .clinic-trust-facts {
   display: flex;
   gap: 12px;

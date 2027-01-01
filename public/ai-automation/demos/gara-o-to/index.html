@@ -70,6 +70,38 @@
     .panel.active { display: block; }
 
     .hero { margin-bottom: 20px; }
+    .hero-garage {
+      position: relative;
+      border-radius: 16px;
+      overflow: hidden;
+      padding: 28px 30px;
+      margin-bottom: 22px;
+      min-height: 220px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      background: var(--steel);
+      box-shadow: 0 14px 30px rgba(24, 28, 34, 0.16);
+    }
+    .hero-garage-bg {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      object-fit: cover; object-position: center 55%;
+    }
+    .hero-garage::after {
+      content: ""; position: absolute; inset: 0;
+      background: linear-gradient(96deg, rgba(20, 24, 30, 0.95) 0%, rgba(24, 28, 34, 0.8) 54%, rgba(24, 28, 34, 0.22) 100%);
+    }
+    .hero-garage-content { position: relative; z-index: 2; max-width: 660px; }
+    .hero-garage .eyebrow { color: #FF8756; }
+    .hero-garage h1 { color: #ffffff; }
+    .hero-garage .lead { color: #CFD8E3; }
+    .garage-badges { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+    .garage-badge {
+      font-size: 12px; font-weight: 700; color: #ffffff;
+      background: rgba(255, 255, 255, 0.12); border: 1px solid rgba(255, 255, 255, 0.22);
+      backdrop-filter: blur(6px); padding: 5px 11px; border-radius: 7px;
+    }
+    .garage-badge b { color: #FF8756; }
     .eyebrow { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--orange); margin-bottom: 4px; }
     h1 { font-size: clamp(22px, 2.8vw, 31px); font-weight: 800; letter-spacing: -0.02em; }
     .lead { font-size: 14.5px; color: var(--muted); margin-top: 5px; }
@@ -192,10 +224,18 @@
 
   <main class="container">
     <section class="panel active" id="panel-book">
-      <div class="hero">
-        <div class="eyebrow">Đặt lịch bảo dưỡng không phải chờ cầu nâng</div>
-        <h1>Đặt lịch theo Biển số xe &amp; Gói bảo dưỡng công khai</h1>
-        <p class="lead">Tự động lưu lịch sử ODO từng xe và cài lịch nhắc thay nhớt chu kỳ 5.000km qua Zalo tự động bằng n8n.</p>
+      <div class="hero-garage">
+        <img class="hero-garage-bg" src="/ai-automation/assets/demos/gara-hero.jpg" alt="Xưởng bảo dưỡng và detailing ô tô hiện đại Hưng Phát Auto Care" />
+        <div class="hero-garage-content">
+          <div class="eyebrow">Đặt lịch bảo dưỡng không phải chờ cầu nâng</div>
+          <h1>Đặt lịch theo Biển số xe &amp; Gói bảo dưỡng công khai</h1>
+          <p class="lead">Tự động lưu lịch sử ODO từng xe và cài lịch nhắc thay nhớt chu kỳ 5.000km qua Zalo tự động bằng n8n.</p>
+          <div class="garage-badges">
+            <span class="garage-badge"><b>4</b> Khoang cầu nâng tiêu chuẩn</span>
+            <span class="garage-badge"><b>+5.000km</b> Tự động nhắc thay nhớt</span>
+            <span class="garage-badge"><b>Zalo ZNS</b> Mời nhận xe đúng hẹn</span>
+          </div>
+        </div>
       </div>
 
       <div class="auto-grid">

@@ -65,14 +65,26 @@
     }
     .demo-card {
       background: var(--surface); border: 1px solid var(--border);
-      border-radius: 16px; padding: 24px;
-      display: flex; flex-direction: column; justify-content: space-between; gap: 16px;
+      border-radius: 16px; overflow: hidden;
+      display: flex; flex-direction: column;
       transition: border-color 160ms ease, transform 160ms ease, box-shadow 160ms ease;
     }
     .demo-card:hover {
       border-color: var(--navy);
-      transform: translateY(-2px);
-      box-shadow: 0 12px 28px rgba(30, 43, 107, 0.08);
+      transform: translateY(-3px);
+      box-shadow: 0 14px 30px rgba(30, 43, 107, 0.1);
+    }
+    .demo-cover {
+      position: relative; display: block; aspect-ratio: 16 / 9; overflow: hidden; background: #131B45;
+    }
+    .demo-cover img {
+      width: 100%; height: 100%; object-fit: cover; display: block;
+      transition: transform 360ms ease;
+    }
+    .demo-card:hover .demo-cover img { transform: scale(1.04); }
+    .demo-body {
+      padding: 20px 22px 22px; flex: 1;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 14px;
     }
     .demo-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
     .niche-chip {
@@ -134,121 +146,151 @@
     <div class="grid">
       <!-- 1. Pickleball -->
       <article class="demo-card">
-        <div>
-          <div class="demo-top">
-            <span class="niche-chip chip-green">1. Thể thao · Đang rất hot</span>
-            <div class="palette-dots"><i style="background:#0F2744"></i><i style="background:#168053"></i><i style="background:#FEF4E6"></i></div>
+        <a class="demo-cover" href="./san-pickleball/index.html">
+          <img src="/ai-automation/assets/demos/pickleball-hero.jpg" alt="Cụm sân Pickleball mái che hiện đại Apex Court" loading="lazy" />
+        </a>
+        <div class="demo-body">
+          <div>
+            <div class="demo-top">
+              <span class="niche-chip chip-green">1. Thể thao · Đang rất hot</span>
+              <div class="palette-dots"><i style="background:#0F2744"></i><i style="background:#168053"></i><i style="background:#FEF4E6"></i></div>
+            </div>
+            <h2 style="margin-top:12px;">Apex Court — Đặt sân Pickleball &amp; Cầu lông</h2>
+            <p class="demo-desc">Lưới ma trận Sân × Giờ trống cực trực quan, tự tách giá giờ thường &amp; giờ vàng (17h–21h), tạo mã cọc VietQR và bảng doanh thu chủ sân.</p>
           </div>
-          <h2 style="margin-top:12px;">Apex Court — Đặt sân Pickleball &amp; Cầu lông</h2>
-          <p class="demo-desc">Lưới ma trận Sân × Giờ trống cực trực quan, tự tách giá giờ thường &amp; giờ vàng (17h–21h), tạo mã cọc VietQR và bảng doanh thu chủ sân.</p>
-        </div>
-        <div class="video-angle">
-          <strong>Góc quay video 30s hút chủ sân nhất</strong>
-          "Mở lưới 6 sân, chạm liên tiếp 2 ô giờ vàng 18h–19h → hiện tổng tiền + mã cọc VietQR → chuyển Tab Chủ sân thấy tỷ lệ lấp đầy &amp; doanh thu nhảy ngay."
-        </div>
-        <div class="demo-actions">
-          <span class="stack-note">Lưới Ma trận · VietQR · n8n báo Zalo</span>
-          <a class="open-btn" href="./san-pickleball/index.html">Mở Web Mẫu →</a>
+          <div class="video-angle">
+            <strong>Góc quay video 30s hút chủ sân nhất</strong>
+            "Mở lưới 6 sân, chạm liên tiếp 2 ô giờ vàng 18h–19h → hiện tổng tiền + mã cọc VietQR → chuyển Tab Chủ sân thấy tỷ lệ lấp đầy &amp; doanh thu nhảy ngay."
+          </div>
+          <div class="demo-actions">
+            <span class="stack-note">Lưới Ma trận · VietQR · n8n báo Zalo</span>
+            <a class="open-btn" href="./san-pickleball/index.html">Mở Web Mẫu →</a>
+          </div>
         </div>
       </article>
 
       <!-- 2. Spa -->
       <article class="demo-card">
-        <div>
-          <div class="demo-top">
-            <span class="niche-chip chip-rose">2. Làm đẹp · Biên lợi nhuận cao</span>
-            <div class="palette-dots"><i style="background:#FAF6F1"></i><i style="background:#8F4E3F"></i><i style="background:#2B211B"></i></div>
+        <a class="demo-cover" href="./spa-tham-my/index.html">
+          <img src="/ai-automation/assets/demos/spa-hero.jpg" alt="Phòng chăm sóc da cao cấp tông kem ấm Lụa Spa" loading="lazy" />
+        </a>
+        <div class="demo-body">
+          <div>
+            <div class="demo-top">
+              <span class="niche-chip chip-rose">2. Làm đẹp · Biên lợi nhuận cao</span>
+              <div class="palette-dots"><i style="background:#FAF6F1"></i><i style="background:#8F4E3F"></i><i style="background:#2B211B"></i></div>
+            </div>
+            <h2 style="margin-top:12px;">Lụa Spa &amp; Skincare — Đặt lịch &amp; Trừ buổi liệu trình</h2>
+            <p class="demo-desc">Tông sang trọng nhẹ nhàng, chọn dịch vụ + chuyên viên quen tay + giữ phòng VIP; lễ tân bấm 1 chạm trừ buổi liệu trình (3/5 → 4/5) kèm gửi tin Zalo.</p>
           </div>
-          <h2 style="margin-top:12px;">Lụa Spa &amp; Skincare — Đặt lịch &amp; Trừ buổi liệu trình</h2>
-          <p class="demo-desc">Tông sang trọng nhẹ nhàng, chọn dịch vụ + chuyên viên quen tay + giữ phòng VIP; lễ tân bấm 1 chạm trừ buổi liệu trình (3/5 → 4/5) kèm gửi tin Zalo.</p>
-        </div>
-        <div class="video-angle">
-          <strong>Góc quay video 30s hút chủ Spa nhất</strong>
-          "Khách chọn gói 5 buổi &amp; KTV Ngọc Ánh → chuyển Tab Phòng VIP bấm 'Check-in &amp; Trừ 1 buổi' → thanh tiến độ nhảy từ 3/5 lên 4/5, hết cảnh ghi sổ giấy."
-        </div>
-        <div class="demo-actions">
-          <span class="stack-note">Chọn KTV · Thẻ liệu trình · Nhắc Zalo</span>
-          <a class="open-btn" href="./spa-tham-my/index.html">Mở Web Mẫu →</a>
+          <div class="video-angle">
+            <strong>Góc quay video 30s hút chủ Spa nhất</strong>
+            "Khách chọn gói 5 buổi &amp; KTV Ngọc Ánh → chuyển Tab Phòng VIP bấm 'Check-in &amp; Trừ 1 buổi' → thanh tiến độ nhảy từ 3/5 lên 4/5, hết cảnh ghi sổ giấy."
+          </div>
+          <div class="demo-actions">
+            <span class="stack-note">Chọn KTV · Thẻ liệu trình · Nhắc Zalo</span>
+            <a class="open-btn" href="./spa-tham-my/index.html">Mở Web Mẫu →</a>
+          </div>
         </div>
       </article>
 
       <!-- 3. Gara Ô tô -->
       <article class="demo-card">
-        <div>
-          <div class="demo-top">
-            <span class="niche-chip chip-orange">3. Ô tô · Giá trị đơn hàng lớn</span>
-            <div class="palette-dots"><i style="background:#181C22"></i><i style="background:#D9531E"></i><i style="background:#F3F5F7"></i></div>
+        <a class="demo-cover" href="./gara-o-to/index.html">
+          <img src="/ai-automation/assets/demos/gara-hero.jpg" alt="Xưởng bảo dưỡng ô tô tiêu chuẩn với đèn tổ ong Hưng Phát Auto Care" loading="lazy" />
+        </a>
+        <div class="demo-body">
+          <div>
+            <div class="demo-top">
+              <span class="niche-chip chip-orange">3. Ô tô · Giá trị đơn hàng lớn</span>
+              <div class="palette-dots"><i style="background:#181C22"></i><i style="background:#D9531E"></i><i style="background:#F3F5F7"></i></div>
+            </div>
+            <h2 style="margin-top:12px;">Hưng Phát Auto Care — Đặt lịch &amp; Khoang cầu nâng</h2>
+            <p class="demo-desc">Đặt lịch theo Biển số xe &amp; số ODO, điều phối 4 khoang cầu nâng trực tiếp (Tiếp nhận → Đang làm → Rửa &amp; KT → Giao xe) và nhắc thay nhớt 5.000km.</p>
           </div>
-          <h2 style="margin-top:12px;">Hưng Phát Auto Care — Đặt lịch &amp; Khoang cầu nâng</h2>
-          <p class="demo-desc">Đặt lịch theo Biển số xe &amp; số ODO, điều phối 4 khoang cầu nâng trực tiếp (Tiếp nhận → Đang làm → Rửa &amp; KT → Giao xe) và nhắc thay nhớt 5.000km.</p>
-        </div>
-        <div class="video-angle">
-          <strong>Góc quay video 30s hút chủ Gara nhất</strong>
-          "Gõ biển số 78A-128.68 hiện ngay trên bảng biển số → sang Tab Khoang cầu nâng bấm chuyển xe sang 'Giao xe' → tự báo Zalo mời khách tới nhận."
-        </div>
-        <div class="demo-actions">
-          <span class="stack-note">Theo dõi Cầu nâng · Nhắc ODO 5.000km</span>
-          <a class="open-btn" href="./gara-o-to/index.html">Mở Web Mẫu →</a>
+          <div class="video-angle">
+            <strong>Góc quay video 30s hút chủ Gara nhất</strong>
+            "Gõ biển số 78A-128.68 hiện ngay trên bảng biển số → sang Tab Khoang cầu nâng bấm chuyển xe sang 'Giao xe' → tự báo Zalo mời khách tới nhận."
+          </div>
+          <div class="demo-actions">
+            <span class="stack-note">Theo dõi Cầu nâng · Nhắc ODO 5.000km</span>
+            <a class="open-btn" href="./gara-o-to/index.html">Mở Web Mẫu →</a>
+          </div>
         </div>
       </article>
 
       <!-- 4. Phòng khám -->
       <article class="demo-card">
-        <div>
-          <div class="demo-top">
-            <span class="niche-chip chip-teal">4. Y tế · Có sẵn Supabase + n8n</span>
-            <div class="palette-dots"><i style="background:#145A4A"></i><i style="background:#F6F8F7"></i><i style="background:#C75D34"></i></div>
+        <a class="demo-cover" href="./phong-kham-dat-lich/index.html">
+          <img src="/ai-automation/assets/demos/clinic-hero.jpg" alt="Không gian sảnh tiếp đón Phòng khám Đa khoa An Tâm" loading="lazy" />
+        </a>
+        <div class="demo-body">
+          <div>
+            <div class="demo-top">
+              <span class="niche-chip chip-teal">4. Y tế · Có sẵn Supabase + n8n</span>
+              <div class="palette-dots"><i style="background:#145A4A"></i><i style="background:#F6F8F7"></i><i style="background:#C75D34"></i></div>
+            </div>
+            <h2 style="margin-top:12px;">Phòng khám Đa khoa An Tâm — Đặt lịch &amp; Hàng chờ</h2>
+            <p class="demo-desc">6 chuyên khoa công khai giá, chống trùng giờ khám cấp PostgreSQL (Supabase Realtime), cấp mã QR check-in và bắn Webhook n8n cho lễ tân.</p>
           </div>
-          <h2 style="margin-top:12px;">Phòng khám Đa khoa An Tâm — Đặt lịch &amp; Hàng chờ</h2>
-          <p class="demo-desc">6 chuyên khoa công khai giá, chống trùng giờ khám cấp PostgreSQL (Supabase Realtime), cấp mã QR check-in và bắn Webhook n8n cho lễ tân.</p>
-        </div>
-        <div class="video-angle">
-          <strong>Góc quay video 30s hút chủ Phòng khám nhất</strong>
-          "Bệnh nhân chọn giờ 10:00 → nhận ngay phiếu QR check-in → giờ 10:00 tự gạch chéo khóa trùng → chuyển Tab Lễ tân xem đơn &amp; JSON Webhook n8n."
-        </div>
-        <div class="demo-actions">
-          <span class="stack-note">Supabase Realtime · QR Check-in · n8n</span>
-          <a class="open-btn" href="./phong-kham-dat-lich/index.html">Mở Web Mẫu →</a>
+          <div class="video-angle">
+            <strong>Góc quay video 30s hút chủ Phòng khám nhất</strong>
+            "Bệnh nhân chọn giờ 10:00 → nhận ngay phiếu QR check-in → giờ 10:00 tự gạch chéo khóa trùng → chuyển Tab Lễ tân xem đơn &amp; JSON Webhook n8n."
+          </div>
+          <div class="demo-actions">
+            <span class="stack-note">Supabase Realtime · QR Check-in · n8n</span>
+            <a class="open-btn" href="./phong-kham-dat-lich/index.html">Mở Web Mẫu →</a>
+          </div>
         </div>
       </article>
 
       <!-- 5. Đội thợ 6K -->
       <article class="demo-card">
-        <div>
-          <div class="demo-top">
-            <span class="niche-chip chip-navy">5. Dịch vụ tại nhà · Đã có Video Demo</span>
-            <div class="palette-dots"><i style="background:#1E2B6B"></i><i style="background:#C82027"></i><i style="background:#FFFFFF"></i></div>
+        <a class="demo-cover" href="./datphu-6k-dispatch/index.html">
+          <img src="/ai-automation/assets/demos/tho6k-hero.jpg" alt="Kỹ thuật viên Đội thợ 6K Đất Phú bảo dưỡng máy lạnh tại nhà" loading="lazy" />
+        </a>
+        <div class="demo-body">
+          <div>
+            <div class="demo-top">
+              <span class="niche-chip chip-navy">5. Dịch vụ tại nhà · Đã có Video Demo</span>
+              <div class="palette-dots"><i style="background:#1E2B6B"></i><i style="background:#C82027"></i><i style="background:#FFFFFF"></i></div>
+            </div>
+            <h2 style="margin-top:12px;">Đất Phú 6K — Đặt thợ tại nhà &amp; Điều phối tổ đội</h2>
+            <p class="demo-desc">Khách chọn thợ Điện nước, Điện lạnh, Chống thấm, Mở khóa xem giá vật tư công khai; điều phối viên giao thợ 1 chạm kèm đối soát doanh thu.</p>
           </div>
-          <h2 style="margin-top:12px;">Đất Phú 6K — Đặt thợ tại nhà &amp; Điều phối tổ đội</h2>
-          <p class="demo-desc">Khách chọn thợ Điện nước, Điện lạnh, Chống thấm, Mở khóa xem giá vật tư công khai; điều phối viên giao thợ 1 chạm kèm đối soát doanh thu.</p>
-        </div>
-        <div class="video-angle">
-          <strong>Góc quay video 30s hút đơn vị Dịch vụ tại nhà</strong>
-          "Khách đặt thợ trong 30 giây → quản lý nhìn thợ rảnh bấm giao việc 1 chạm → n8n tự báo nhóm Zalo thợ đi làm ngay."
-        </div>
-        <div class="demo-actions">
-          <span class="stack-note">Đặt thợ 30s · Giao việc 1 chạm · n8n</span>
-          <a class="open-btn" href="./datphu-6k-dispatch/index.html">Mở Web Mẫu →</a>
+          <div class="video-angle">
+            <strong>Góc quay video 30s hút đơn vị Dịch vụ tại nhà</strong>
+            "Khách đặt thợ trong 30 giây → quản lý nhìn thợ rảnh bấm giao việc 1 chạm → n8n tự báo nhóm Zalo thợ đi làm ngay."
+          </div>
+          <div class="demo-actions">
+            <span class="stack-note">Đặt thợ 30s · Giao việc 1 chạm · n8n</span>
+            <a class="open-btn" href="./datphu-6k-dispatch/index.html">Mở Web Mẫu →</a>
+          </div>
         </div>
       </article>
 
       <!-- 6. Trợ lý AI Bán hàng Zalo khép kín -->
       <article class="demo-card">
-        <div>
-          <div class="demo-top">
-            <span class="niche-chip chip-navy" style="background:#EAF3FF;color:#0050C8;">6. Thương mại · Chu trình khép kín</span>
-            <div class="palette-dots"><i style="background:#0068FF"></i><i style="background:#127B4B"></i><i style="background:#10243E"></i></div>
+        <a class="demo-cover" href="./zalo-ai-ban-hang/index.html">
+          <img src="/ai-automation/assets/demos/zalo-store-hero.jpg" alt="Trưng bày sản phẩm máy bơm, camera, đèn năng lượng mặt trời Đất Phú Store" loading="lazy" />
+        </a>
+        <div class="demo-body">
+          <div>
+            <div class="demo-top">
+              <span class="niche-chip chip-navy" style="background:#EAF3FF;color:#0050C8;">6. Thương mại · Chu trình khép kín</span>
+              <div class="palette-dots"><i style="background:#0068FF"></i><i style="background:#127B4B"></i><i style="background:#10243E"></i></div>
+            </div>
+            <h2 style="margin-top:12px;">Trợ lý AI Bán hàng Zalo — Check tồn · Chốt đơn · Viettel Post</h2>
+            <p class="demo-desc">Khách nhắn Zalo OA → AI check tồn kho thực tế PostgreSQL → chốt đơn trừ kho nguyên tử (0% âm kho) → tự tạo vận đơn Viettel Post &amp; hoàn kho khi hủy.</p>
           </div>
-          <h2 style="margin-top:12px;">Trợ lý AI Bán hàng Zalo — Check tồn · Chốt đơn · Viettel Post</h2>
-          <p class="demo-desc">Khách nhắn Zalo OA → AI check tồn kho thực tế PostgreSQL → chốt đơn trừ kho nguyên tử (0% âm kho) → tự tạo vận đơn Viettel Post &amp; hoàn kho khi hủy.</p>
-        </div>
-        <div class="video-angle">
-          <strong>Góc quay video 30s hút chủ shop &amp; cửa hàng vật tư</strong>
-          "Nhắn Zalo hỏi mua 2 máy bơm → bấm 'Chốt đơn' → nhìn cột Tồn kho tụt ngay từ 12 xuống 10, hiện mã vận đơn Viettel Post &amp; tin nhắn Zalo ZNS tự động!"
-        </div>
-        <div class="demo-actions">
-          <span class="stack-note">Zalo OA · Trừ kho SQL · Viettel Post API</span>
-          <a class="open-btn" href="./zalo-ai-ban-hang/index.html">Mở Web Mẫu →</a>
+          <div class="video-angle">
+            <strong>Góc quay video 30s hút chủ shop &amp; cửa hàng vật tư</strong>
+            "Nhắn Zalo hỏi mua 2 máy bơm → bấm 'Chốt đơn' → nhìn cột Tồn kho tụt ngay từ 12 xuống 10, hiện mã vận đơn Viettel Post &amp; tin nhắn Zalo ZNS tự động!"
+          </div>
+          <div class="demo-actions">
+            <span class="stack-note">Zalo OA · Trừ kho SQL · Viettel Post API</span>
+            <a class="open-btn" href="./zalo-ai-ban-hang/index.html">Mở Web Mẫu →</a>
+          </div>
         </div>
       </article>
     </div>

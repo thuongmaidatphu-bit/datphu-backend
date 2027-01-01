@@ -73,6 +73,39 @@
       display: flex; justify-content: space-between; align-items: flex-end;
       gap: 16px; margin-bottom: 20px; flex-wrap: wrap;
     }
+    .hero-banner {
+      position: relative;
+      border-radius: 18px;
+      overflow: hidden;
+      padding: 28px 28px 24px;
+      margin-bottom: 22px;
+      background: var(--navy);
+      min-height: 220px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 20px;
+      flex-wrap: wrap;
+      box-shadow: 0 14px 32px rgba(15, 39, 68, 0.16);
+    }
+    .hero-banner-bg {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      object-fit: cover; object-position: center 45%;
+    }
+    .hero-banner::after {
+      content: ""; position: absolute; inset: 0;
+      background: linear-gradient(96deg, rgba(11, 29, 52, 0.94) 0%, rgba(15, 39, 68, 0.78) 54%, rgba(15, 39, 68, 0.28) 100%);
+    }
+    .hero-banner > *:not(.hero-banner-bg) { position: relative; z-index: 2; }
+    .hero-banner .eyebrow { color: #5CF2B0; }
+    .hero-banner h1 { color: #ffffff; }
+    .hero-banner .lead { color: #D7E4F3; max-width: 56ch; }
+    .hero-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+    .hero-chip {
+      font-size: 12px; font-weight: 700; color: #ffffff;
+      background: rgba(255, 255, 255, 0.14); border: 1px solid rgba(255, 255, 255, 0.24);
+      backdrop-filter: blur(6px); padding: 5px 11px; border-radius: 999px;
+    }
     .eyebrow {
       font-size: 12px; font-weight: 700; text-transform: uppercase;
       letter-spacing: 0.06em; color: var(--green); margin-bottom: 4px;
@@ -82,7 +115,9 @@
 
     .date-controls {
       display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
-      background: #ffffff; border: 1px solid var(--border); padding: 8px 12px; border-radius: 10px;
+      background: rgba(255, 255, 255, 0.96); border: 1px solid var(--border);
+      padding: 10px 14px; border-radius: 12px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.18);
     }
     .date-controls label { font-size: 13px; font-weight: 600; color: var(--muted); }
     .date-controls input, .date-controls select {
@@ -96,6 +131,7 @@
     .card {
       background: var(--surface); border: 1px solid var(--border);
       border-radius: 14px; padding: 18px; box-shadow: 0 2px 8px rgba(15, 39, 68, 0.04);
+      min-width: 0;
     }
 
     .legend {
@@ -204,9 +240,9 @@
     .toast.show { opacity: 1; transform: translateY(0); }
 
     @media (max-width: 980px) {
-      .court-layout { grid-template-columns: 1fr; }
+      .court-layout { grid-template-columns: minmax(0, 1fr); }
       .sidebar { position: static; }
-      .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
   </style>
 </head>
@@ -231,11 +267,17 @@
   <main class="container">
     <!-- TAB 1: MATRIX BOOKING -->
     <section class="panel active" id="panel-grid">
-      <div class="hero">
+      <div class="hero-banner">
+        <img class="hero-banner-bg" src="/ai-automation/assets/demos/pickleball-hero.jpg" alt="Cụm sân Pickleball mái che hiện đại Apex Court" />
         <div>
           <div class="eyebrow">Chạm trực tiếp vào ô giờ trống để giữ sân</div>
           <h1>Lịch sân Pickleball &amp; Cầu lông hôm nay</h1>
           <p class="lead">Tự động tính giá giờ thường &amp; giờ vàng (17h–21h), khóa sân tức thì và gửi thông báo Zalo cho chủ sân.</p>
+          <div class="hero-chips">
+            <span class="hero-chip">4 Sân Pickleball mái che</span>
+            <span class="hero-chip">2 Sân Cầu lông thảm chuẩn</span>
+            <span class="hero-chip">Tự động tạo VietQR cọc 50%</span>
+          </div>
         </div>
         <div class="date-controls">
           <label for="play-date">Ngày chơi</label>
