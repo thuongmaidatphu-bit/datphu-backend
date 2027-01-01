@@ -1,0 +1,513 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Apex Court — Đặt sân Pickleball &amp; Cầu lông trực tuyến</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230F2744'/%3E%3Ccircle cx='16' cy='16' r='8' fill='%2322B573'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --navy: #0F2744;
+      --navy-soft: #1B3B63;
+      --green: #168053;
+      --green-soft: #E5F6EE;
+      --amber: #C46B0B;
+      --amber-soft: #FEF4E6;
+      --bg: #F4F7F9;
+      --surface: #FFFFFF;
+      --border: #D9E2EC;
+      --ink: #122133;
+      --muted: #52657A;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Be Vietnam Pro", system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+    button, input, select { font-family: inherit; font-size: 14px; }
+    button { cursor: pointer; }
+    .container { width: min(1280px, calc(100% - 32px)); margin-inline: auto; }
+
+    /* Topbar */
+    .topbar {
+      position: sticky; top: 0; z-index: 30;
+      background: #ffffff; border-bottom: 1px solid var(--border);
+    }
+    .topbar-inner {
+      min-height: 68px; display: flex; align-items: center; justify-content: space-between;
+      gap: 16px; padding-block: 10px; flex-wrap: wrap;
+    }
+    .brand { display: flex; align-items: center; gap: 11px; }
+    .brand-icon {
+      width: 40px; height: 40px; border-radius: 10px;
+      background: var(--navy); color: #3BE196;
+      display: grid; place-items: center; font-weight: 800; font-size: 17px;
+    }
+    .brand-name { font-weight: 800; font-size: 16px; color: var(--navy); }
+    .brand-sub { font-size: 12px; color: var(--muted); }
+    .tabs {
+      display: inline-flex; background: #EDF2F7; border: 1px solid var(--border);
+      padding: 4px; border-radius: 10px; gap: 4px;
+    }
+    .tab-btn {
+      border: 0; background: transparent; padding: 8px 14px; border-radius: 7px;
+      font-weight: 600; font-size: 13.5px; color: var(--muted);
+    }
+    .tab-btn.active { background: var(--navy); color: #ffffff; }
+    .back-link {
+      text-decoration: none; font-size: 13px; font-weight: 600;
+      color: var(--navy); background: #EDF2F7; padding: 7px 12px; border-radius: 8px;
+    }
+
+    main { padding-block: 24px 48px; }
+    .panel { display: none; }
+    .panel.active { display: block; }
+
+    .hero {
+      display: flex; justify-content: space-between; align-items: flex-end;
+      gap: 16px; margin-bottom: 20px; flex-wrap: wrap;
+    }
+    .eyebrow {
+      font-size: 12px; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 0.06em; color: var(--green); margin-bottom: 4px;
+    }
+    h1 { font-size: clamp(22px, 2.6vw, 30px); font-weight: 800; color: var(--navy); letter-spacing: -0.02em; }
+    .lead { font-size: 14.5px; color: var(--muted); margin-top: 4px; }
+
+    .date-controls {
+      display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+      background: #ffffff; border: 1px solid var(--border); padding: 8px 12px; border-radius: 10px;
+    }
+    .date-controls label { font-size: 13px; font-weight: 600; color: var(--muted); }
+    .date-controls input, .date-controls select {
+      border: 1px solid var(--border); border-radius: 7px; padding: 6px 10px; font-weight: 600;
+    }
+
+    /* Layout */
+    .court-layout {
+      display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 20px; align-items: start;
+    }
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 14px; padding: 18px; box-shadow: 0 2px 8px rgba(15, 39, 68, 0.04);
+    }
+
+    .legend {
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 12px; margin-bottom: 14px;
+    }
+    .legend-items { display: flex; gap: 14px; flex-wrap: wrap; font-size: 12.5px; color: var(--muted); }
+    .legend-items span { display: inline-flex; align-items: center; gap: 6px; }
+    .sw { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
+    .sw.free { background: #ffffff; border: 1.5px solid #B7C7D8; }
+    .sw.peak { background: var(--amber-soft); border: 1.5px solid #E5B475; }
+    .sw.sel { background: var(--green); }
+    .sw.booked { background: #E2E8F0; }
+
+    /* Matrix Grid */
+    .matrix-wrap { overflow-x: auto; }
+    .matrix-table {
+      width: 100%; border-collapse: separate; border-spacing: 5px; min-width: 720px;
+    }
+    .matrix-table th {
+      font-size: 12px; font-weight: 700; color: var(--muted); padding: 6px 4px; text-align: center;
+    }
+    .matrix-table th.court-col { text-align: left; min-width: 145px; padding-left: 6px; }
+    .court-label strong { display: block; font-size: 13.5px; color: var(--navy); }
+    .court-label span { font-size: 11.5px; color: var(--muted); }
+    .slot-cell {
+      width: 58px; height: 42px; border-radius: 7px; border: 1.5px solid var(--border);
+      background: #ffffff; font-size: 11.5px; font-weight: 700; color: var(--navy);
+      transition: transform 100ms ease, background 120ms ease, border-color 120ms ease;
+    }
+    .slot-cell.peak { background: var(--amber-soft); border-color: #ECC28B; color: #8F4C05; }
+    .slot-cell:hover:not(:disabled) { border-color: var(--green); transform: translateY(-1px); }
+    .slot-cell.selected { background: var(--green); border-color: var(--green); color: #ffffff; }
+    .slot-cell:disabled {
+      background: #E7EDF3; border-color: #DCE4EC; color: #94A3B8; cursor: not-allowed;
+    }
+
+    /* Sidebar Checkout */
+    .sidebar { position: sticky; top: 88px; display: flex; flex-direction: column; gap: 14px; }
+    .sum-title { font-size: 16px; font-weight: 800; color: var(--navy); margin-bottom: 12px; }
+    .picked-list {
+      display: flex; flex-direction: column; gap: 7px; margin-bottom: 14px;
+      min-height: 48px; max-height: 180px; overflow-y: auto;
+    }
+    .picked-item {
+      display: flex; justify-content: space-between; align-items: center;
+      background: var(--green-soft); border: 1px solid #B7E4CE;
+      padding: 7px 10px; border-radius: 8px; font-size: 12.5px; font-weight: 600; color: var(--navy);
+    }
+    .empty-pick { font-size: 13px; color: var(--muted); padding: 10px; background: #F8FAFC; border-radius: 8px; }
+    .total-row {
+      display: flex; justify-content: space-between; align-items: baseline;
+      padding-top: 12px; margin-bottom: 14px; border-top: 1px dashed var(--border);
+    }
+    .total-row strong { font-size: 22px; font-weight: 800; color: var(--green); }
+    .field { display: flex; flex-direction: column; gap: 5px; margin-bottom: 10px; }
+    .field label { font-size: 12.5px; font-weight: 600; color: var(--ink); }
+    .field input {
+      border: 1.5px solid var(--border); border-radius: 8px; padding: 9px 11px;
+    }
+    .field input:focus { outline: none; border-color: var(--green); }
+    .btn-main {
+      width: 100%; border: 0; background: var(--green); color: #ffffff;
+      font-weight: 700; padding: 12px; border-radius: 9px; font-size: 14.5px;
+    }
+    .btn-main:hover { background: #116943; }
+    .qr-box {
+      margin-top: 12px; padding: 12px; border-radius: 10px;
+      background: #F4F9F6; border: 1.5px solid var(--green);
+      display: none; flex-direction: column; gap: 6px; font-size: 12.5px;
+    }
+    .qr-box.show { display: flex; }
+    .qr-head { display: flex; justify-content: space-between; font-weight: 800; color: var(--green); }
+
+    /* Owner Dashboard */
+    .kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 16px; }
+    .kpi { background: #ffffff; border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; }
+    .kpi span { display: block; font-size: 12.5px; color: var(--muted); }
+    .kpi strong { font-size: 22px; font-weight: 800; color: var(--navy); }
+    .kpi.accent strong { color: var(--green); }
+
+    .orders-table { width: 100%; border-collapse: collapse; min-width: 720px; }
+    .orders-table th {
+      text-align: left; font-size: 12px; text-transform: uppercase; color: var(--muted);
+      background: #F4F7FA; padding: 11px 14px; border-bottom: 1px solid var(--border);
+    }
+    .orders-table td {
+      padding: 13px 14px; border-bottom: 1px solid var(--border); font-size: 13.5px;
+    }
+    .badge {
+      display: inline-block; padding: 3px 9px; border-radius: 999px; font-size: 11.5px; font-weight: 700;
+    }
+    .badge.paid { background: var(--green-soft); color: var(--green); }
+    .badge.hold { background: var(--amber-soft); color: var(--amber); }
+    .mini {
+      border: 1px solid var(--border); background: #ffffff; border-radius: 6px;
+      padding: 5px 9px; font-size: 12px; font-weight: 600;
+    }
+    .mini.ok { background: var(--navy); color: #ffffff; border-color: var(--navy); }
+
+    .toast {
+      position: fixed; right: 20px; bottom: 20px; background: var(--navy); color: #ffffff;
+      padding: 11px 16px; border-radius: 9px; font-size: 13px; font-weight: 600;
+      opacity: 0; transform: translateY(10px); pointer-events: none; transition: all 200ms ease; z-index: 50;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 980px) {
+      .court-layout { grid-template-columns: 1fr; }
+      .sidebar { position: static; }
+      .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <div class="brand-icon">AC</div>
+        <div>
+          <div class="brand-name">Apex Court Club</div>
+          <div class="brand-sub">Đặt sân Pickleball &amp; Cầu lông · Giữ sân tức thì</div>
+        </div>
+      </div>
+      <div class="tabs">
+        <button class="tab-btn active" data-tab="grid">Lịch sân trực quan</button>
+        <button class="tab-btn" data-tab="owner">Quản lý chủ sân &amp; Doanh thu</button>
+      </div>
+      <a class="back-link" href="../index.html">← Bộ Web Mẫu</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- TAB 1: MATRIX BOOKING -->
+    <section class="panel active" id="panel-grid">
+      <div class="hero">
+        <div>
+          <div class="eyebrow">Chạm trực tiếp vào ô giờ trống để giữ sân</div>
+          <h1>Lịch sân Pickleball &amp; Cầu lông hôm nay</h1>
+          <p class="lead">Tự động tính giá giờ thường &amp; giờ vàng (17h–21h), khóa sân tức thì và gửi thông báo Zalo cho chủ sân.</p>
+        </div>
+        <div class="date-controls">
+          <label for="play-date">Ngày chơi</label>
+          <input type="date" id="play-date" />
+          <select id="sport-filter">
+            <option value="all">Tất cả 6 sân</option>
+            <option value="pickleball">Sân Pickleball (4 sân)</option>
+            <option value="badminton">Sân Cầu lông (2 sân)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="court-layout">
+        <div class="card">
+          <div class="legend">
+            <div class="legend-items">
+              <span><i class="sw free"></i>Trống (Giờ thường)</span>
+              <span><i class="sw peak"></i>Trống (Giờ vàng 17h–21h)</span>
+              <span><i class="sw sel"></i>Đang chọn</span>
+              <span><i class="sw booked"></i>Đã có đội đặt</span>
+            </div>
+            <strong style="font-size:12.5px; color: var(--navy);">Pickleball: 140k–220k/giờ · Cầu lông: 90k–130k/giờ</strong>
+          </div>
+          <div class="matrix-wrap">
+            <table class="matrix-table" id="court-matrix"></table>
+          </div>
+        </div>
+
+        <aside class="sidebar">
+          <div class="card">
+            <div class="sum-title">Giỏ giữ sân của bạn</div>
+            <div class="picked-list" id="picked-list"></div>
+            <div class="total-row">
+              <span>Tổng tiền sân</span>
+              <strong id="total-price">0đ</strong>
+            </div>
+            <form id="court-form">
+              <div class="field">
+                <label for="player-name">Tên người đại diện / Đội</label>
+                <input type="text" id="player-name" placeholder="Ví dụ: Anh Khoa — Nhóm Pickleball" required />
+              </div>
+              <div class="field">
+                <label for="player-phone">Số điện thoại (nhận mã sân)</label>
+                <input type="tel" id="player-phone" placeholder="0914 552 889" required />
+              </div>
+              <button type="submit" class="btn-main">Chốt lịch &amp; Tạo mã cọc VietQR</button>
+            </form>
+            <div class="qr-box" id="qr-box">
+              <div class="qr-head">
+                <span id="qr-code-id">SAN-2027-01</span>
+                <span>Cọc 50% giữ sân</span>
+              </div>
+              <div id="qr-detail"></div>
+              <div style="color: var(--muted);">Webhook n8n đã tự động gửi thông báo tới nhóm quản lý sân.</div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- TAB 2: OWNER DASHBOARD -->
+    <section class="panel" id="panel-owner">
+      <div class="hero">
+        <div>
+          <div class="eyebrow">Quản trị vận hành cụm sân</div>
+          <h1>Bảng đơn đặt sân &amp; doanh thu trong ngày</h1>
+          <p class="lead">Tự động cập nhật tỷ lệ lấp đầy giờ vàng, xác nhận cọc VietQR và xuất báo cáo 22h00 qua n8n.</p>
+        </div>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi"><span>Tổng lượt đặt sân</span><strong id="o-count">0</strong></div>
+        <div class="kpi"><span>Tổng giờ đã bán</span><strong id="o-hours">0 giờ</strong></div>
+        <div class="kpi"><span>Tỷ lệ lấp đầy sân</span><strong id="o-occ">0%</strong></div>
+        <div class="kpi accent"><span>Doanh thu dự kiến</span><strong id="o-rev">0đ</strong></div>
+      </div>
+
+      <div class="card">
+        <div class="matrix-wrap">
+          <table class="orders-table">
+            <thead>
+              <tr>
+                <th>Mã đặt sân</th>
+                <th>Khách / Đội chơi</th>
+                <th>Sân &amp; Khung giờ</th>
+                <th>Tổng tiền</th>
+                <th>Trạng thái cọc</th>
+                <th>Thao tác</th>
+              </tr>
+            </thead>
+            <tbody id="owner-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    (function () {
+      const COURTS = [
+        { id: "PB1", name: "Pickleball Sân 1", sub: "Mái che · Chuẩn thi đấu", sport: "pickleball", normal: 140000, peak: 220000 },
+        { id: "PB2", name: "Pickleball Sân 2", sub: "Mái che · Đèn LED chống chói", sport: "pickleball", normal: 140000, peak: 220000 },
+        { id: "PB3", name: "Pickleball Sân 3", sub: "Ngoài trời · Thoáng gió", sport: "pickleball", normal: 120000, peak: 190000 },
+        { id: "PB4", name: "Pickleball Sân 4", sub: "Sân VIP · Có ghế chờ", sport: "pickleball", normal: 160000, peak: 240000 },
+        { id: "CL1", name: "Cầu lông Sân A", sub: "Thảm PVC Yonex", sport: "badminton", normal: 90000, peak: 130000 },
+        { id: "CL2", name: "Cầu lông Sân B", sub: "Thảm PVC Yonex", sport: "badminton", normal: 90000, peak: 130000 }
+      ];
+      const HOURS = [6, 7, 8, 9, 10, 15, 16, 17, 18, 19, 20];
+      const isPeak = (h) => h >= 17;
+      const fmt = (n) => new Intl.NumberFormat("vi-VN").format(n) + "đ";
+
+      const today = new Date().toISOString().slice(0, 10);
+      const dateInput = document.getElementById("play-date");
+      dateInput.value = today;
+
+      const state = {
+        sportFilter: "all",
+        picked: [], // { courtId, hour, price }
+        orders: [
+          { id: "SAN-801", player: "CLB Pickleball Phú Yên", phone: "0914 221 908", slots: ["PB1 · 18:00", "PB1 · 19:00"], total: 440000, paid: true },
+          { id: "SAN-802", player: "Anh Hoàng Nam", phone: "0905 667 312", slots: ["PB2 · 17:00", "PB2 · 18:00"], total: 440000, paid: true },
+          { id: "SAN-803", player: "Nhóm Chị Mai", phone: "0988 124 776", slots: ["CL1 · 19:00", "CL1 · 20:00"], total: 260000, paid: false },
+          { id: "SAN-804", player: "Team Văn Phòng Viettel", phone: "0935 884 102", slots: ["PB4 · 18:00", "PB4 · 19:00"], total: 480000, paid: true }
+        ],
+        bookedKeys: new Set(["PB1-18", "PB1-19", "PB2-17", "PB2-18", "CL1-19", "CL1-20", "PB4-18", "PB4-19", "PB3-7", "CL2-17"])
+      };
+
+      function toast(msg) {
+        const el = document.getElementById("toast");
+        el.textContent = msg;
+        el.classList.add("show");
+        setTimeout(() => el.classList.remove("show"), 3000);
+      }
+
+      function renderMatrix() {
+        const table = document.getElementById("court-matrix");
+        const visibleCourts = COURTS.filter((c) => state.sportFilter === "all" || c.sport === state.sportFilter);
+        const head = `<thead><tr><th class="court-col">Sân thi đấu</th>${HOURS.map((h) => `<th>${String(h).padStart(2, "0")}:00</th>`).join("")}</tr></thead>`;
+        const rows = visibleCourts
+          .map((c) => {
+            const cells = HOURS.map((h) => {
+              const key = `${c.id}-${h}`;
+              const taken = state.bookedKeys.has(key);
+              const selected = state.picked.some((p) => p.key === key);
+              const price = isPeak(h) ? c.peak : c.normal;
+              const cls = ["slot-cell", isPeak(h) ? "peak" : "", selected ? "selected" : ""].join(" ");
+              return `<td><button type="button" class="${cls}" data-court="${c.id}" data-hour="${h}" data-price="${price}" ${taken ? "disabled" : ""}>${taken ? "Hết" : Math.round(price / 1000) + "k"}</button></td>`;
+            }).join("");
+            return `<tr><td class="court-label"><strong>${c.name}</strong><span>${c.sub}</span></td>${cells}</tr>`;
+          })
+          .join("");
+
+        table.innerHTML = head + `<tbody>${rows}</tbody>`;
+        table.querySelectorAll(".slot-cell:not(:disabled)").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const key = `${btn.dataset.court}-${btn.dataset.hour}`;
+            const idx = state.picked.findIndex((p) => p.key === key);
+            if (idx >= 0) {
+              state.picked.splice(idx, 1);
+            } else {
+              state.picked.push({
+                key,
+                courtId: btn.dataset.court,
+                hour: Number(btn.dataset.hour),
+                price: Number(btn.dataset.price)
+              });
+            }
+            renderMatrix();
+            renderCart();
+          });
+        });
+      }
+
+      function renderCart() {
+        const list = document.getElementById("picked-list");
+        const totalEl = document.getElementById("total-price");
+        if (!state.picked.length) {
+          list.innerHTML = `<div class="empty-pick">Chưa chọn khung giờ nào. Bấm vào các ô giá tiền trên bảng sân để chọn nhiều giờ liên tiếp.</div>`;
+          totalEl.textContent = "0đ";
+          return;
+        }
+        const sorted = [...state.picked].sort((a, b) => a.courtId.localeCompare(b.courtId) || a.hour - b.hour);
+        list.innerHTML = sorted
+          .map((p) => `<div class="picked-item"><span>${p.courtId} · ${String(p.hour).padStart(2, "0")}:00–${String(p.hour + 1).padStart(2, "0")}:00</span><span>${fmt(p.price)}</span></div>`)
+          .join("");
+        const sum = sorted.reduce((acc, x) => acc + x.price, 0);
+        totalEl.textContent = fmt(sum);
+      }
+
+      function renderOwner() {
+        const totalHours = state.orders.reduce((s, o) => s + o.slots.length, 0);
+        const totalRev = state.orders.reduce((s, o) => s + o.total, 0);
+        const maxSlots = COURTS.length * HOURS.length;
+        const occ = Math.round((state.bookedKeys.size / maxSlots) * 100);
+
+        document.getElementById("o-count").textContent = String(state.orders.length);
+        document.getElementById("o-hours").textContent = `${totalHours} giờ`;
+        document.getElementById("o-occ").textContent = `${occ}%`;
+        document.getElementById("o-rev").textContent = fmt(totalRev);
+
+        const tbody = document.getElementById("owner-tbody");
+        tbody.innerHTML = state.orders
+          .map(
+            (o) => `
+          <tr>
+            <td><strong>${o.id}</strong></td>
+            <td><strong>${o.player}</strong><div style="font-size:12px;color:var(--muted)">${o.phone}</div></td>
+            <td>${o.slots.join(", ")}</td>
+            <td><strong>${fmt(o.total)}</strong></td>
+            <td><span class="badge ${o.paid ? "paid" : "hold"}">${o.paid ? "Đã cọc / Thanh toán" : "Chờ cọc VietQR"}</span></td>
+            <td>${o.paid ? `<span style="font-size:12px;color:var(--muted)">Đã khóa sân</span>` : `<button class="mini ok" data-confirm="${o.id}">Xác nhận đã cọc</button>`}</td>
+          </tr>
+        `
+          )
+          .join("");
+
+        tbody.querySelectorAll("[data-confirm]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const ord = state.orders.find((x) => x.id === btn.dataset.confirm);
+            if (!ord) return;
+            ord.paid = true;
+            renderOwner();
+            toast(`Đã xác nhận cọc ${ord.id} — gửi tin Zalo xác nhận sân`);
+          });
+        });
+      }
+
+      document.getElementById("sport-filter").addEventListener("change", (e) => {
+        state.sportFilter = e.target.value;
+        renderMatrix();
+      });
+
+      document.getElementById("court-form").addEventListener("submit", (e) => {
+        e.preventDefault();
+        if (!state.picked.length) {
+          toast("Vui lòng chạm chọn ít nhất 1 khung giờ trống trên lưới sân.");
+          return;
+        }
+        const player = document.getElementById("player-name").value.trim();
+        const phone = document.getElementById("player-phone").value.trim();
+        const total = state.picked.reduce((s, x) => s + x.price, 0);
+        const slots = state.picked.map((p) => `${p.courtId} · ${String(p.hour).padStart(2, "0")}:00`);
+        state.picked.forEach((p) => state.bookedKeys.add(p.key));
+
+        const code = `SAN-${801 + state.orders.length}`;
+        state.orders.unshift({ id: code, player, phone, slots, total, paid: false });
+
+        document.getElementById("qr-code-id").textContent = code;
+        document.getElementById("qr-detail").innerHTML = `<strong>${player}</strong> · ${slots.join(", ")}<br/>Cần cọc giữ sân: <strong>${fmt(Math.round(total / 2))}</strong> (MB Bank · 0914 888 999)`;
+        document.getElementById("qr-box").classList.add("show");
+
+        state.picked = [];
+        e.target.reset();
+        renderMatrix();
+        renderCart();
+        renderOwner();
+        toast(`Đã giữ sân thành công · Mã ${code}`);
+      });
+
+      document.querySelectorAll(".tab-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll(".tab-btn").forEach((b) => b.classList.toggle("active", b === btn));
+          document.querySelectorAll(".panel").forEach((p) => p.classList.toggle("active", p.id === `panel-${btn.dataset.tab}`));
+        });
+      });
+
+      renderMatrix();
+      renderCart();
+      renderOwner();
+    })();
+  </script>
+</body>
+</html>

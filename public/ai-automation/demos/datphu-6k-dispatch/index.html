@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Công ty TNHH Thương mại Đất Phú — Đặt thợ 6K & Điều phối Phú Yên</title>
+    <link rel="icon" type="image/jpeg" href="./assets/datphu-emblem.jpg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Chuyển tới nội dung chính</a>
+
+    <header class="topbar">
+      <div class="container topbar-inner">
+        <div class="brand-block">
+          <a href="#view-booking" class="brand-link" data-view-link="booking" aria-label="Công ty TNHH Thương mại Đất Phú — Trang đặt thợ 6K">
+            <img
+              src="./assets/datphu-logo.jpg"
+              alt="Logo Công ty TNHH Thương mại Đất Phú"
+              class="brand-logo"
+              width="148"
+              height="44"
+            />
+          </a>
+          <span class="brand-meta">Đội thợ 6K Phú Yên · Bản mẫu cục bộ</span>
+        </div>
+
+        <nav class="view-nav" aria-label="Chuyển đổi góc nhìn">
+          <button
+            type="button"
+            class="nav-tab"
+            data-view="booking"
+            aria-pressed="true"
+          >
+            Khách đặt thợ
+          </button>
+          <button
+            type="button"
+            class="nav-tab"
+            data-view="dispatch"
+            aria-pressed="false"
+          >
+            Bảng điều phối
+            <span class="tab-count" id="nav-pending-count">0</span>
+          </button>
+          <button
+            type="button"
+            class="nav-tab"
+            data-view="workers"
+            aria-pressed="false"
+          >
+            Đội thợ 6K
+          </button>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main-content" class="container main-shell">
+      <div id="live-notice" class="notice-banner" role="status" aria-live="polite" hidden></div>
+
+      <!-- VIEW 1: CUSTOMER BOOKING -->
+      <section id="view-booking" class="view-panel" aria-labelledby="booking-heading">
+        <div class="section-intro">
+          <div>
+            <h1 id="booking-heading">Đặt thợ 6K tại nhà ở Phú Yên</h1>
+            <p class="lead">
+              Chọn đúng nhóm việc để xem phí kiểm tra, thời gian thợ có mặt và bảng giá vật tư chính hãng trước khi gửi yêu cầu.
+            </p>
+          </div>
+          <div class="intro-action">
+            <button type="button" class="link-btn" id="jump-to-dispatch">
+              Xem đơn vừa đặt ở Bảng điều phối
+            </button>
+          </div>
+        </div>
+
+        <div class="booking-layout">
+          <form id="booking-form" class="surface booking-form" novalidate>
+            <fieldset class="form-group">
+              <legend class="group-label">Chọn dịch vụ cần hỗ trợ</legend>
+              <div id="trade-options" class="trade-grid" role="radiogroup" aria-label="Nhóm dịch vụ"></div>
+            </fieldset>
+
+            <div class="form-row">
+              <div class="field">
+                <label for="customer-name">Họ và tên khách hàng</label>
+                <input
+                  id="customer-name"
+                  name="customerName"
+                  type="text"
+                  autocomplete="name"
+                  placeholder="Ví dụ: Anh Minh hoặc Cô Lan"
+                  required
+                />
+                <span class="field-error" id="err-customer-name"></span>
+              </div>
+
+              <div class="field">
+                <label for="customer-phone">Số điện thoại liên hệ</label>
+                <input
+                  id="customer-phone"
+                  name="customerPhone"
+                  type="tel"
+                  inputmode="tel"
+                  autocomplete="tel"
+                  placeholder="Ví dụ: 0914 223 445"
+                  required
+                />
+                <span class="field-error" id="err-customer-phone"></span>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="field">
+                <label for="customer-district">Khu vực tại Phú Yên</label>
+                <select id="customer-district" name="district">
+                  <option value="TP. Tuy Hòa">TP. Tuy Hòa</option>
+                  <option value="TX. Đông Hòa">TX. Đông Hòa</option>
+                  <option value="Tây Hòa">Huyện Tây Hòa</option>
+                  <option value="Phú Hòa">Huyện Phú Hòa</option>
+                  <option value="Tuy An">Huyện Tuy An</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label for="time-slot">Thời gian mong muốn</label>
+                <select id="time-slot" name="timeSlot">
+                  <option value="Gấp trong 30 phút">Gấp ngay hôm nay (trong 30 phút)</option>
+                  <option value="Chiều nay (14:00 - 17:00)">Chiều nay (14:00 – 17:00)</option>
+                  <option value="Sáng mai (08:00 - 11:00)">Sáng mai (08:00 – 11:00)</option>
+                  <option value="Chiều mai (14:00 - 17:00)">Chiều mai (14:00 – 17:00)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="customer-address">Địa chỉ chi tiết</label>
+              <input
+                id="customer-address"
+                name="address"
+                type="text"
+                autocomplete="street-address"
+                placeholder="Số nhà, đường, phường/xã (ví dụ: 42 Hùng Vương, Phường 5)"
+                required
+              />
+              <span class="field-error" id="err-customer-address"></span>
+            </div>
+
+            <div class="field">
+              <label for="issue-note">Mô tả ngắn sự cố hoặc yêu cầu</label>
+              <textarea
+                id="issue-note"
+                name="note"
+                rows="3"
+                placeholder="Ví dụ: Aptomat tổng hay nhảy khi bật máy bơm, cần kiểm tra đường dây và thay mới nếu hỏng."
+              ></textarea>
+            </div>
+
+            <fieldset class="form-group">
+              <legend class="group-label">Vật tư dự kiến mang theo (tùy chọn — giá niêm yết gian hàng Đất Phú)</legend>
+              <div id="material-options" class="material-list"></div>
+            </fieldset>
+
+            <div class="form-footer">
+              <div class="estimate-summary">
+                <span class="estimate-label">Tạm tính ban đầu</span>
+                <strong class="estimate-value" id="booking-estimate">100.000đ</strong>
+                <span class="estimate-note">Gồm phí kiểm tra và vật tư đã chọn; báo giá chốt trước khi sửa.</span>
+              </div>
+              <button type="submit" class="primary-btn">Gửi yêu cầu đặt thợ</button>
+            </div>
+          </form>
+
+          <aside class="booking-aside" aria-label="Thông tin thợ gợi ý và theo dõi đơn">
+            <div class="surface worker-preview" id="selected-worker-card"></div>
+
+            <div class="surface recent-tracking">
+              <h2 class="subhead">Đơn vừa đặt trên thiết bị này</h2>
+              <div id="customer-recent-orders" class="recent-orders-list"></div>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- VIEW 2: DISPATCH BOARD -->
+      <section id="view-dispatch" class="view-panel" aria-labelledby="dispatch-heading" hidden>
+        <div class="section-intro">
+          <div>
+            <h1 id="dispatch-heading">Bảng điều phối đơn thợ 6K</h1>
+            <p class="lead">
+              Tiếp nhận yêu cầu từ khách, chọn thợ đang rảnh, cập nhật tiến độ thi công và kiểm tra dữ liệu đẩy sang n8n.
+            </p>
+          </div>
+          <div class="intro-action">
+            <button type="button" class="secondary-btn" id="reset-demo-btn">Khôi phục dữ liệu mẫu</button>
+          </div>
+        </div>
+
+        <div class="metrics-strip" id="dispatch-metrics" aria-label="Tổng hợp đơn hàng theo bộ lọc hiện tại"></div>
+
+        <div class="toolbar surface">
+          <div class="filter-tabs" role="group" aria-label="Lọc đơn theo trạng thái">
+            <button type="button" class="filter-btn" data-status="all" aria-pressed="true">Tất cả</button>
+            <button type="button" class="filter-btn" data-status="pending" aria-pressed="false">Chờ điều phối</button>
+            <button type="button" class="filter-btn" data-status="assigned" aria-pressed="false">Đã giao thợ</button>
+            <button type="button" class="filter-btn" data-status="in_progress" aria-pressed="false">Đang thi công</button>
+            <button type="button" class="filter-btn" data-status="completed" aria-pressed="false">Hoàn thành</button>
+          </div>
+
+          <div class="search-box">
+            <label for="order-search" class="sr-only">Tìm mã đơn, tên khách, số điện thoại hoặc địa chỉ</label>
+            <input
+              id="order-search"
+              type="search"
+              placeholder="Tìm mã đơn, tên khách, SĐT, khu vực…"
+            />
+          </div>
+        </div>
+
+        <div class="dispatch-grid">
+          <div class="surface orders-panel">
+            <div class="panel-header">
+              <h2 class="subhead">Danh sách yêu cầu</h2>
+              <span class="muted-text" id="filtered-count-label"></span>
+            </div>
+            <div id="orders-list" class="orders-list"></div>
+          </div>
+
+          <aside class="surface webhook-panel" aria-labelledby="webhook-heading">
+            <div class="panel-header">
+              <h2 id="webhook-heading" class="subhead">Kết nối Webhook sang n8n</h2>
+              <button type="button" class="link-btn" id="copy-webhook-btn">Sao chép JSON</button>
+            </div>
+            <p class="muted-text webhook-desc">
+              Dán đường dẫn Webhook từ n8n của bạn để Web App tự động gửi dữ liệu mỗi khi có đơn mới hoặc đổi trạng thái.
+            </p>
+            <div class="webhook-config">
+              <div class="field">
+                <label for="webhook-url-input">URL Webhook n8n (POST)</label>
+                <input
+                  id="webhook-url-input"
+                  type="url"
+                  placeholder="https://n8n.tenmiencuaban.vn/webhook/datphu-dispatch"
+                />
+              </div>
+              <label class="webhook-toggle">
+                <input id="webhook-auto-send" type="checkbox" />
+                <span>Tự động bắn sang n8n khi tạo đơn / giao thợ</span>
+              </label>
+              <div class="webhook-actions">
+                <button type="button" class="secondary-btn" id="test-webhook-btn">Bắn thử sự kiện này</button>
+                <span class="muted-text" id="webhook-delivery-status" aria-live="polite">Chưa cấu hình URL</span>
+              </div>
+            </div>
+            <pre id="webhook-preview" class="code-block" tabindex="0"></pre>
+          </aside>
+        </div>
+      </section>
+
+      <!-- VIEW 3: WORKERS ROSTER -->
+      <section id="view-workers" class="view-panel" aria-labelledby="workers-heading" hidden>
+        <div class="section-intro">
+          <div>
+            <h1 id="workers-heading">Đội thợ 6K & vật tư mang theo</h1>
+            <p class="lead">
+              Bật hoặc tắt trạng thái sẵn sàng nhận việc của từng thợ để Bảng điều phối gợi ý đúng người đang rảnh.
+            </p>
+          </div>
+        </div>
+
+        <div id="workers-roster" class="roster-list"></div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <p>Công ty TNHH Thương mại Đất Phú · Hệ sinh thái sinh kế Phú Yên — Bản chạy thử cục bộ.</p>
+        <p>Thử đặt một đơn ở tab Khách đặt thợ rồi chuyển sang Bảng điều phối để xem đơn cập nhật ngay lập tức.</p>
+      </div>
+    </footer>
+
+    <script src="./app.js" defer></script>
+  </body>
+</html>

@@ -1,0 +1,121 @@
+{
+  "name": "Dat Phu - Zalo OA AI Ban Hang Khep Kin (Check Ton -> Chot Don -> Viettel Post)",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "zalo-oa-sales-webhook",
+        "responseMode": "onReceived",
+        "options": {}
+      },
+      "id": "zalo-oa-trigger",
+      "name": "Webhook Tin Nhan Zalo OA",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [200, 300]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://THAY_PROJECT.supabase.co/rest/v1/rpc/confirm_order_atomic",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            { "name": "apikey", "value": "={{ $env.SUPABASE_SERVICE_KEY }}" },
+            { "name": "Authorization", "value": "=Bearer {{ $env.SUPABASE_SERVICE_KEY }}" }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"p_order_id\": \"DH-2027-{{ $now.toFormat('HHmmss') }}\",\n  \"p_customer_name\": \"{{ $json.body.customerName || 'Khách Zalo OA' }}\",\n  \"p_phone\": \"{{ $json.body.phone }}\",\n  \"p_address\": \"{{ $json.body.address }}\",\n  \"p_sku\": \"{{ $json.body.sku }}\",\n  \"p_qty\": {{ $json.body.qty || 1 }},\n  \"p_payment_method\": \"{{ $json.body.paymentMethod || 'COD' }}\"\n}"
+      },
+      "id": "supabase-atomic-deduct",
+      "name": "Supabase Tru Ton Kho Nguyen Tu",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [480, 300]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "boolean": [
+            {
+              "value1": "={{ $json.ok }}",
+              "value2": true
+            }
+          ]
+        }
+      },
+      "id": "check-stock-ok",
+      "name": "Kho Du Hang?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [720, 300]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://partner.viettelpost.vn/v2/order/createOrder",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            { "name": "Token", "value": "={{ $env.VIETTEL_POST_TOKEN }}" }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"ORDER_NUMBER\": \"{{ $json.order_id }}\",\n  \"RECEIVER_FULLNAME\": \"{{ $('Webhook Tin Nhan Zalo OA').item.json.body.customerName }}\",\n  \"RECEIVER_PHONE\": \"{{ $('Webhook Tin Nhan Zalo OA').item.json.body.phone }}\",\n  \"RECEIVER_ADDRESS\": \"{{ $('Webhook Tin Nhan Zalo OA').item.json.body.address }}\",\n  \"PRODUCT_NAME\": \"{{ $json.sku }}\",\n  \"PRODUCT_QUANTITY\": {{ $('Webhook Tin Nhan Zalo OA').item.json.body.qty || 1 }},\n  \"MONEY_COLLECTION\": {{ $json.total_amount }}\n}"
+      },
+      "id": "vtp-create-order",
+      "name": "Tao Van Don Viettel Post API",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [980, 220]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://business.openapi.zalo.me/message/template",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"phone\": \"{{ $('Webhook Tin Nhan Zalo OA').item.json.body.phone }}\",\n  \"template_id\": \"THAY_ZNS_XAC_NHAN_DON\",\n  \"template_data\": {\n    \"order_id\": \"{{ $('Supabase Tru Ton Kho Nguyen Tu').item.json.order_id }}\",\n    \"waybill\": \"{{ $json.data.ORDER_NUMBER || 'VTP_PENDING' }}\",\n    \"total\": \"{{ $('Supabase Tru Ton Kho Nguyen Tu').item.json.total_amount }}\"\n  }\n}"
+      },
+      "id": "zalo-zns-confirm",
+      "name": "Gui Zalo ZNS Bao Ma Van Don",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [1240, 140]
+    },
+    {
+      "parameters": {
+        "chatId": "THAY_TELEGRAM_NHOM_KHO",
+        "text": "=📦 LỆNH ĐÓNG GÓI MỚI (Zalo AI)\n• Mã đơn: {{ $('Supabase Tru Ton Kho Nguyen Tu').item.json.order_id }}\n• SKU: {{ $('Supabase Tru Ton Kho Nguyen Tu').item.json.sku }} (Tồn còn: {{ $('Supabase Tru Ton Kho Nguyen Tu').item.json.remaining_stock }})\n• Tổng thu: {{ $('Supabase Tru Ton Kho Nguyen Tu').item.json.total_amount }}đ\n• Đã đẩy Viettel Post lấy hàng!"
+      },
+      "id": "telegram-warehouse",
+      "name": "Bao Nhom Kho Dong Goi & In Tem",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [1240, 320]
+    }
+  ],
+  "connections": {
+    "Webhook Tin Nhan Zalo OA": {
+      "main": [[{ "node": "Supabase Tru Ton Kho Nguyen Tu", "type": "main", "index": 0 }]]
+    },
+    "Supabase Tru Ton Kho Nguyen Tu": {
+      "main": [[{ "node": "Kho Du Hang?", "type": "main", "index": 0 }]]
+    },
+    "Kho Du Hang?": {
+      "main": [[{ "node": "Tao Van Don Viettel Post API", "type": "main", "index": 0 }]]
+    },
+    "Tao Van Don Viettel Post API": {
+      "main": [
+        [
+          { "node": "Gui Zalo ZNS Bao Ma Van Don", "type": "main", "index": 0 },
+          { "node": "Bao Nhom Kho Dong Goi & In Tem", "type": "main", "index": 0 }
+        ]
+      ]
+    }
+  },
+  "settings": { "executionOrder": "v1" }
+}

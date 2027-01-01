@@ -1,0 +1,414 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Phòng khám Đa khoa An Tâm — Đặt lịch khám &amp; Điều phối lễ tân</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23145A4A'/%3E%3Crect x='13' y='6' width='6' height='20' rx='1.5' fill='white'/%3E%3Crect x='6' y='13' width='20' height='6' rx='1.5' fill='white'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+            <rect x="9.5" y="3" width="5" height="18" rx="1.5" fill="currentColor" />
+            <rect x="3" y="9.5" width="18" height="5" rx="1.5" fill="currentColor" />
+          </svg>
+        </div>
+        <div>
+          <div class="brand-name">Phòng khám Đa khoa An Tâm</div>
+          <div class="brand-sub">Đặt lịch trực tuyến · Khám đúng giờ · Kết nối n8n</div>
+        </div>
+      </div>
+
+      <nav class="nav-tabs" role="tablist" aria-label="Chuyển đổi giao diện">
+        <button class="nav-tab active" data-tab="booking" role="tab" aria-selected="true">
+          Đặt lịch khám
+        </button>
+        <button class="nav-tab" data-tab="reception" role="tab" aria-selected="false">
+          Lễ tân &amp; Hàng chờ
+          <span class="tab-badge" id="pending-count-badge">0</span>
+        </button>
+        <button class="nav-tab" data-tab="doctors" role="tab" aria-selected="false">
+          Bác sĩ &amp; Lịch trực
+        </button>
+      </nav>
+
+      <div class="topbar-meta">
+        <span class="db-pill" id="db-status-pill"><i class="db-dot"></i>Cục bộ (Demo)</span>
+        <span class="clinic-hours">07:30 – 19:30 · T2–CN</span>
+        <a href="tel:02573888999" class="hotline-link">0257 3888 999</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-stage">
+    <!-- TAB 1: PATIENT BOOKING -->
+    <section class="tab-panel active" id="tab-booking" role="tabpanel">
+      <div class="hero-strip">
+        <div>
+          <p class="eyebrow">Đặt lịch trước · Không phải chờ lấy số</p>
+          <h1 class="page-title">Chọn chuyên khoa và khung giờ khám phù hợp</h1>
+          <p class="page-lead">
+            Xem rõ phí khám công khai, lịch trống thực tế của từng bác sĩ và nhận mã check-in ngay sau khi xác nhận.
+          </p>
+        </div>
+        <div class="clinic-trust-facts">
+          <div class="trust-item">
+            <strong>Giữ giờ khám</strong>
+            <span>Vào phòng đúng khung giờ đã đặt</span>
+          </div>
+          <div class="trust-item">
+            <strong>Nhắc lịch tự động</strong>
+            <span>Gửi xác nhận &amp; nhắc hẹn qua Zalo / SMS</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="booking-layout">
+        <!-- Left: Booking Form -->
+        <div class="booking-flow">
+          <!-- Step 1: Specialty -->
+          <div class="panel-card">
+            <div class="step-head">
+              <span class="step-num">1</span>
+              <div>
+                <h2>Chọn chuyên khoa / dịch vụ khám</h2>
+                <p>Phí khám niêm yết rõ ràng trước khi đặt lịch.</p>
+              </div>
+            </div>
+            <div class="service-grid" id="service-grid"></div>
+          </div>
+
+          <!-- Step 2: Doctor + Date + Time Slot -->
+          <div class="panel-card">
+            <div class="step-head">
+              <span class="step-num">2</span>
+              <div>
+                <h2>Chọn bác sĩ &amp; khung giờ trống</h2>
+                <p>Các khung giờ đã có người đặt sẽ tự động khóa để tránh trùng lịch.</p>
+              </div>
+            </div>
+
+            <div class="doctor-picker" id="doctor-picker"></div>
+
+            <div class="schedule-controls">
+              <div class="field-group">
+                <label for="booking-date">Ngày khám</label>
+                <input type="date" id="booking-date" />
+              </div>
+              <div class="slot-legend">
+                <span><i class="dot free"></i>Còn trống</span>
+                <span><i class="dot selected"></i>Đang chọn</span>
+                <span><i class="dot taken"></i>Đã có hẹn</span>
+              </div>
+            </div>
+
+            <div class="slot-section-label">Buổi sáng (08:00 – 11:30)</div>
+            <div class="slot-grid" id="slots-morning"></div>
+
+            <div class="slot-section-label">Buổi chiều (13:30 – 17:30)</div>
+            <div class="slot-grid" id="slots-afternoon"></div>
+          </div>
+
+          <!-- Step 3: Patient Info -->
+          <form class="panel-card" id="booking-form" novalidate>
+            <div class="step-head">
+              <span class="step-num">3</span>
+              <div>
+                <h2>Thông tin người đến khám</h2>
+                <p>Lễ tân sẽ dùng số điện thoại này để đối chiếu khi check-in tại quầy.</p>
+              </div>
+            </div>
+
+            <div class="form-grid">
+              <div class="field-group">
+                <label for="patient-name">Họ và tên bệnh nhân <span class="req">*</span></label>
+                <input type="text" id="patient-name" placeholder="Ví dụ: Nguyễn Minh Anh" required />
+              </div>
+              <div class="field-group">
+                <label for="patient-phone">Số điện thoại (Zalo) <span class="req">*</span></label>
+                <input type="tel" id="patient-phone" placeholder="Ví dụ: 0914 225 688" required />
+              </div>
+              <div class="field-group">
+                <label for="patient-yob">Năm sinh</label>
+                <input type="number" id="patient-yob" placeholder="Ví dụ: 1992" min="1920" max="2026" />
+              </div>
+              <div class="field-group">
+                <label for="visit-type">Hình thức khám</label>
+                <select id="visit-type">
+                  <option value="Khám lần đầu">Khám lần đầu</option>
+                  <option value="Tái khám theo hẹn">Tái khám theo hẹn</option>
+                  <option value="Khám dịch vụ / BHYT">Khám có bảo hiểm tư nhân</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="field-group full-width">
+              <label for="patient-note">Triệu chứng chính hoặc ghi chú cho bác sĩ</label>
+              <textarea id="patient-note" rows="3" placeholder="Ví dụ: Đau họng 3 ngày, ho khan về đêm, dị ứng thuốc kháng sinh nhóm Penicillin..."></textarea>
+            </div>
+
+            <div class="form-error" id="form-error" role="alert"></div>
+
+            <div class="form-actions">
+              <button type="submit" class="btn-primary" id="submit-booking-btn">
+                Xác nhận đặt lịch khám
+              </button>
+              <span class="form-hint">Không cần thanh toán trước · Có thể đổi giờ miễn phí trước 2 tiếng</span>
+            </div>
+          </form>
+        </div>
+
+        <!-- Right: Sticky Summary + Recent Ticket -->
+        <aside class="booking-sidebar">
+          <div class="summary-card">
+            <div class="summary-header">
+              <span>Phiếu đặt lịch dự kiến</span>
+              <span class="pill-live" id="summary-slot-status">Chọn giờ khám</span>
+            </div>
+
+            <dl class="summary-list">
+              <div>
+                <dt>Chuyên khoa</dt>
+                <dd id="sum-service">—</dd>
+              </div>
+              <div>
+                <dt>Bác sĩ phụ trách</dt>
+                <dd id="sum-doctor">—</dd>
+              </div>
+              <div>
+                <dt>Phòng khám</dt>
+                <dd id="sum-room">—</dd>
+              </div>
+              <div>
+                <dt>Thời gian hẹn</dt>
+                <dd id="sum-datetime">Chưa chọn khung giờ</dd>
+              </div>
+              <div>
+                <dt>Thời lượng dự kiến</dt>
+                <dd id="sum-duration">—</dd>
+              </div>
+            </dl>
+
+            <div class="summary-fee-row">
+              <span>Phí khám niêm yết</span>
+              <strong id="sum-fee">0đ</strong>
+            </div>
+
+            <div class="prep-box">
+              <strong>Lưu ý trước khi đến khám</strong>
+              <ul id="sum-prep-list">
+                <li>Có mặt trước giờ hẹn 10 phút để đối chiếu hồ sơ tại quầy lễ tân.</li>
+                <li>Mang theo CCCD / thẻ BHYT hoặc kết quả khám gần nhất (nếu có).</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="ticket-card hidden" id="confirmed-ticket">
+            <div class="ticket-badge">Đặt lịch thành công</div>
+            <div class="ticket-code-row">
+              <div>
+                <div class="ticket-label">Mã lịch hẹn check-in</div>
+                <div class="ticket-code" id="ticket-code">PK-2027-001</div>
+              </div>
+              <div class="ticket-qr" id="ticket-qr" aria-label="Mã QR check-in"></div>
+            </div>
+            <div class="ticket-meta" id="ticket-meta"></div>
+            <div class="ticket-actions">
+              <button type="button" class="btn-secondary" id="goto-reception-btn">
+                Xem trên Bảng lễ tân
+              </button>
+              <button type="button" class="btn-ghost" id="book-another-btn">
+                Đặt thêm lịch khác
+              </button>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- TAB 2: RECEPTION & DISPATCH QUEUE -->
+    <section class="tab-panel" id="tab-reception" role="tabpanel">
+      <div class="section-head-row">
+        <div>
+          <p class="eyebrow">Vận hành phòng khám · Cập nhật tức thì</p>
+          <h1 class="page-title">Bảng điều phối lễ tân &amp; hàng chờ khám</h1>
+        </div>
+        <div class="head-actions">
+          <button type="button" class="btn-primary" id="toggle-supabase-btn">
+            Kết nối Supabase (PostgreSQL)
+          </button>
+          <button type="button" class="btn-secondary" id="toggle-webhook-btn">
+            Webhook n8n
+          </button>
+          <button type="button" class="btn-ghost" id="download-n8n-btn">
+            Tải mẫu n8n JSON
+          </button>
+        </div>
+      </div>
+
+      <!-- Collapsible Supabase Database Configuration -->
+      <div class="webhook-drawer hidden" id="supabase-drawer">
+        <div class="webhook-drawer-grid">
+          <div>
+            <h3>Cơ sở dữ liệu thật Supabase (PostgreSQL + Realtime)</h3>
+            <p class="muted-text">
+              Kết nối trực tiếp tới PostgreSQL trên Supabase để đồng bộ lịch hẹn đa thiết bị theo thời gian thực và chống trùng giờ khám tuyệt đối ở cấp database (Unique Index).
+            </p>
+            <div class="supabase-form-stack">
+              <div class="field-group">
+                <label for="sb-url-input">Supabase Project URL</label>
+                <input type="url" id="sb-url-input" placeholder="https://xxxxxxxxxxxx.supabase.co" />
+              </div>
+              <div class="field-group">
+                <label for="sb-key-input">Supabase Publishable / Anon Key</label>
+                <input type="text" id="sb-key-input" placeholder="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..." />
+              </div>
+            </div>
+            <div class="webhook-input-row">
+              <button type="button" class="btn-primary" id="save-supabase-btn">Lưu &amp; Kết nối</button>
+              <button type="button" class="btn-secondary" id="seed-supabase-btn">Nạp lịch mẫu lên DB</button>
+              <button type="button" class="btn-ghost" id="download-sql-btn">Tải file SQL</button>
+              <button type="button" class="btn-ghost" id="disconnect-supabase-btn">Về chế độ cục bộ</button>
+            </div>
+            <div class="webhook-status" id="supabase-status-text">
+              Chế độ hiện tại: Dữ liệu cục bộ (localStorage). Dán Project URL &amp; Anon Key để dùng Supabase thật.
+            </div>
+          </div>
+
+          <div class="supabase-steps">
+            <strong>Thiết lập nhanh trong 3 phút (miễn phí):</strong>
+            <ol>
+              <li>Tạo dự án miễn phí tại <strong>supabase.com</strong> (chọn region Singapore).</li>
+              <li>Bấm <strong>Tải file SQL</strong>, dán toàn bộ nội dung <code>supabase-schema.sql</code> vào mục <strong>SQL Editor</strong> rồi bấm <strong>Run</strong>.</li>
+              <li>Vào <strong>Project Settings → API</strong>, chép <code>Project URL</code> và <code>anon public key</code> dán vào ô bên trái (hoặc điền sẵn vào file <code>supabase-config.js</code> khi đưa lên hosting).</li>
+              <li>Lịch khám đặt trên điện thoại sẽ tự nhảy lên Bảng Lễ tân qua <strong>Supabase Realtime</strong> không cần F5.</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+
+      <!-- KPI Strip -->
+      <div class="kpi-strip" id="kpi-strip">
+        <div class="kpi-card">
+          <span>Tổng lịch hẹn</span>
+          <strong id="kpi-total">0</strong>
+        </div>
+        <div class="kpi-card warn">
+          <span>Chờ xác nhận</span>
+          <strong id="kpi-pending">0</strong>
+        </div>
+        <div class="kpi-card info">
+          <span>Đã xác nhận / Đang khám</span>
+          <strong id="kpi-active">0</strong>
+        </div>
+        <div class="kpi-card ok">
+          <span>Đã hoàn tất</span>
+          <strong id="kpi-done">0</strong>
+        </div>
+        <div class="kpi-card">
+          <span>Dự thu phí khám</span>
+          <strong id="kpi-revenue">0đ</strong>
+        </div>
+      </div>
+
+      <!-- Collapsible n8n Webhook Configuration -->
+      <div class="webhook-drawer hidden" id="webhook-drawer">
+        <div class="webhook-drawer-grid">
+          <div>
+            <h3>Kết nối tự động hóa n8n (Zalo OA / Google Sheets / Nhắc lịch)</h3>
+            <p class="muted-text">
+              Dán đường dẫn Production Webhook của n8n vào bên dưới. Mỗi khi có bệnh nhân đặt lịch mới, lễ tân xác nhận hoặc gọi vào phòng khám, hệ thống sẽ tự gửi dữ liệu JSON sang n8n. Để trống để chạy chế độ mô phỏng cục bộ.
+            </p>
+            <div class="webhook-input-row">
+              <input type="url" id="n8n-webhook-url" placeholder="https://n8n.tenmien.vn/webhook/phong-kham-dat-lich" />
+              <button type="button" class="btn-primary" id="save-webhook-btn">Lưu cấu hình</button>
+              <button type="button" class="btn-secondary" id="test-webhook-btn">Gửi test ngay</button>
+            </div>
+            <div class="webhook-status" id="webhook-status">Chế độ hiện tại: Mô phỏng cục bộ (hiển thị payload JSON trực tiếp).</div>
+          </div>
+          <div class="webhook-log-box">
+            <div class="log-head">
+              <strong>Nhật ký sự kiện Webhook gần nhất</strong>
+              <span id="log-count">0 sự kiện</span>
+            </div>
+            <pre id="webhook-log-preview">Chưa có sự kiện nào trong phiên này.</pre>
+          </div>
+        </div>
+      </div>
+
+      <!-- Filters -->
+      <div class="toolbar-card">
+        <div class="status-pills" id="status-filter-pills">
+          <button class="filter-pill active" data-status="all">Tất cả</button>
+          <button class="filter-pill" data-status="pending">Chờ xác nhận</button>
+          <button class="filter-pill" data-status="confirmed">Đã xác nhận</button>
+          <button class="filter-pill" data-status="in_room">Đang khám</button>
+          <button class="filter-pill" data-status="completed">Hoàn tất</button>
+          <button class="filter-pill" data-status="cancelled">Đã hủy</button>
+        </div>
+        <div class="search-box">
+          <input type="search" id="reception-search" placeholder="Tìm tên bệnh nhân, SĐT hoặc mã PK-..." />
+        </div>
+      </div>
+
+      <!-- Appointments Table -->
+      <div class="table-card">
+        <div class="table-scroll">
+          <table class="appointments-table">
+            <thead>
+              <tr>
+                <th>Mã hẹn &amp; Giờ</th>
+                <th>Bệnh nhân</th>
+                <th>Chuyên khoa &amp; Bác sĩ</th>
+                <th>Phòng &amp; Trạng thái</th>
+                <th>Phí khám</th>
+                <th class="col-actions">Thao tác lễ tân</th>
+              </tr>
+            </thead>
+            <tbody id="appointments-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: DOCTORS & SCHEDULE -->
+    <section class="tab-panel" id="tab-doctors" role="tabpanel">
+      <div class="section-head-row">
+        <div>
+          <p class="eyebrow">Quản lý năng lực tiếp nhận</p>
+          <h1 class="page-title">Đội ngũ bác sĩ &amp; trạng thái nhận lịch</h1>
+          <p class="page-lead">
+            Bật hoặc tạm khóa nhận lịch của từng bác sĩ. Thay đổi sẽ đồng bộ ngay lập tức sang màn hình đặt lịch của bệnh nhân.
+          </p>
+        </div>
+      </div>
+
+      <div class="doctors-roster-grid" id="doctors-roster-grid"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>Phòng khám Đa khoa An Tâm</strong> · 128 Đại lộ Hùng Vương, TP. Tuy Hòa, Phú Yên
+      </div>
+      <div>
+        Bản mẫu Web App Đặt lịch Phòng khám + Supabase PostgreSQL + Webhook n8n
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="./supabase-config.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

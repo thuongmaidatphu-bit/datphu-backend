@@ -1,0 +1,402 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lụa Spa &amp; Skincare — Đặt lịch Chăm sóc da &amp; Quản lý Liệu trình</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='16' fill='%238F4E3F'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%23FBF7F2'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Cormorant+Garamond:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #FAF6F1;
+      --surface: #FFFFFF;
+      --sand: #F2EAE1;
+      --border: #E5D9CC;
+      --ink: #2B211B;
+      --muted: #6E5D53;
+      --rose: #8F4E3F;
+      --rose-dark: #743C2F;
+      --rose-soft: #F9ECE8;
+      --sage: #3D6B59;
+      --sage-soft: #E9F3EE;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Be Vietnam Pro", system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    button, input, select { font-family: inherit; font-size: 14px; }
+    button { cursor: pointer; }
+    .container { width: min(1240px, calc(100% - 32px)); margin-inline: auto; }
+
+    .topbar {
+      position: sticky; top: 0; z-index: 30;
+      background: rgba(250, 246, 241, 0.94); backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar-inner {
+      min-height: 70px; display: flex; align-items: center; justify-content: space-between;
+      gap: 16px; padding-block: 10px; flex-wrap: wrap;
+    }
+    .brand-title {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 26px; font-weight: 700; color: var(--ink); line-height: 1;
+    }
+    .brand-sub { font-size: 11.5px; color: var(--muted); letter-spacing: 0.04em; text-transform: uppercase; }
+    .tabs {
+      display: inline-flex; background: var(--sand); border: 1px solid var(--border);
+      padding: 4px; border-radius: 999px; gap: 4px;
+    }
+    .tab-btn {
+      border: 0; background: transparent; padding: 8px 16px; border-radius: 999px;
+      font-size: 13px; font-weight: 600; color: var(--muted);
+    }
+    .tab-btn.active { background: var(--rose); color: #ffffff; }
+    .back-link {
+      text-decoration: none; font-size: 13px; font-weight: 600;
+      color: var(--ink); border: 1px solid var(--border); padding: 7px 13px; border-radius: 999px; background: #ffffff;
+    }
+
+    main { padding-block: 28px 56px; }
+    .panel { display: none; }
+    .panel.active { display: block; }
+
+    .hero { margin-bottom: 24px; }
+    .kicker { font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--rose); margin-bottom: 6px; }
+    h1 {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: clamp(30px, 3.8vw, 42px); font-weight: 700; line-height: 1.12; color: var(--ink);
+    }
+    .lead { font-size: 14.5px; color: var(--muted); margin-top: 8px; max-width: 62ch; }
+
+    .spa-grid { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 24px; align-items: start; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 16px; padding: 22px; margin-bottom: 18px;
+    }
+    .card h2 { font-size: 16.5px; font-weight: 700; margin-bottom: 14px; color: var(--ink); }
+
+    .menu-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    .menu-item {
+      text-align: left; border: 1.5px solid var(--border); background: #ffffff;
+      border-radius: 12px; padding: 14px 16px; display: flex; flex-direction: column; gap: 5px;
+      transition: border-color 140ms ease, background 140ms ease;
+    }
+    .menu-item:hover { border-color: var(--rose); }
+    .menu-item.active { border-color: var(--rose); background: var(--rose-soft); }
+    .menu-top { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; }
+    .menu-top strong { font-size: 14px; color: var(--ink); }
+    .menu-price { font-weight: 700; color: var(--rose); font-size: 13.5px; }
+    .menu-meta { font-size: 12px; color: var(--muted); }
+
+    .staff-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 16px; }
+    .staff-btn {
+      border: 1.5px solid var(--border); background: #ffffff; border-radius: 12px;
+      padding: 12px; text-align: left;
+    }
+    .staff-btn.active { border-color: var(--rose); background: var(--rose-soft); }
+    .staff-btn strong { display: block; font-size: 13.5px; color: var(--ink); }
+    .staff-btn span { font-size: 12px; color: var(--muted); }
+
+    .slots { display: flex; flex-wrap: wrap; gap: 8px; }
+    .slot {
+      border: 1.5px solid var(--border); background: #ffffff; border-radius: 999px;
+      padding: 8px 16px; font-weight: 600; font-size: 13px; color: var(--ink);
+    }
+    .slot.active { background: var(--rose); border-color: var(--rose); color: #ffffff; }
+    .slot:disabled { opacity: 0.45; cursor: not-allowed; text-decoration: line-through; }
+
+    .sidebar { position: sticky; top: 90px; }
+    .sum-row {
+      display: flex; justify-content: space-between; font-size: 13.5px;
+      padding-block: 8px; border-bottom: 1px solid #F1E8DF;
+    }
+    .sum-row span { color: var(--muted); }
+    .sum-total {
+      display: flex; justify-content: space-between; align-items: baseline;
+      padding-block: 14px; font-size: 14px;
+    }
+    .sum-total strong { font-size: 22px; color: var(--rose); }
+    .field { display: flex; flex-direction: column; gap: 5px; margin-bottom: 11px; }
+    .field label { font-size: 12.5px; font-weight: 600; }
+    .field input {
+      border: 1.5px solid var(--border); border-radius: 10px; padding: 10px 12px; background: #ffffff;
+    }
+    .field input:focus { outline: none; border-color: var(--rose); }
+    .btn-rose {
+      width: 100%; border: 0; background: var(--rose); color: #ffffff;
+      padding: 12px; border-radius: 999px; font-weight: 700; font-size: 14px;
+    }
+    .btn-rose:hover { background: var(--rose-dark); }
+
+    /* CRM & Packages Table */
+    .rooms-strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 18px; }
+    .room-box {
+      background: #ffffff; border: 1px solid var(--border); border-radius: 14px; padding: 16px;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .room-box strong { display: block; font-size: 15px; }
+    .room-box span { font-size: 12.5px; color: var(--muted); }
+    .pill { padding: 4px 10px; border-radius: 999px; font-size: 11.5px; font-weight: 700; }
+    .pill.busy { background: var(--rose-soft); color: var(--rose); }
+    .pill.free { background: var(--sage-soft); color: var(--sage); }
+
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; min-width: 720px; }
+    th {
+      text-align: left; font-size: 12px; text-transform: uppercase; color: var(--muted);
+      background: var(--sand); padding: 11px 14px;
+    }
+    td { padding: 14px; border-bottom: 1px solid var(--border); font-size: 13.5px; }
+    .progress-bar {
+      width: 110px; height: 7px; border-radius: 99px; background: var(--sand); overflow: hidden; margin-top: 5px;
+    }
+    .progress-bar i { display: block; height: 100%; background: var(--rose); }
+    .mini-btn {
+      border: 1px solid var(--rose); background: var(--rose-soft); color: var(--rose);
+      padding: 6px 11px; border-radius: 999px; font-size: 12px; font-weight: 700;
+    }
+    .mini-btn:hover { background: var(--rose); color: #ffffff; }
+
+    .toast {
+      position: fixed; right: 20px; bottom: 20px; background: var(--ink); color: #ffffff;
+      padding: 11px 16px; border-radius: 10px; font-size: 13px; opacity: 0;
+      transform: translateY(10px); pointer-events: none; transition: all 200ms ease; z-index: 50;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 920px) {
+      .spa-grid { grid-template-columns: 1fr; }
+      .sidebar { position: static; }
+      .menu-grid, .staff-row, .rooms-strip { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div>
+        <div class="brand-title">Lụa Spa &amp; Skincare</div>
+        <div class="brand-sub">Đặt lịch liệu trình · Nhắc hẹn Zalo tự động</div>
+      </div>
+      <div class="tabs">
+        <button class="tab-btn active" data-tab="book">Đặt lịch làm đẹp</button>
+        <button class="tab-btn" data-tab="crm">Phòng VIP &amp; Thẻ liệu trình</button>
+      </div>
+      <a class="back-link" href="../index.html">← Bộ Web Mẫu</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="panel active" id="panel-book">
+      <div class="hero">
+        <div class="kicker">Trải nghiệm thư giãn không chờ đợi</div>
+        <h1>Đặt lịch liệu trình &amp; chọn chuyên viên yêu thích</h1>
+        <p class="lead">Chọn đúng dịch vụ, chuyên viên quen tay và giờ phù hợp. Hệ thống tự động giữ phòng riêng và nhắc lịch trước 2 giờ.</p>
+      </div>
+
+      <div class="spa-grid">
+        <div>
+          <div class="card">
+            <h2>1. Chọn dịch vụ chăm sóc</h2>
+            <div class="menu-grid" id="spa-menu"></div>
+          </div>
+
+          <div class="card">
+            <h2>2. Chọn chuyên viên &amp; khung giờ</h2>
+            <div class="staff-row" id="spa-staff"></div>
+            <div class="slots" id="spa-slots"></div>
+          </div>
+        </div>
+
+        <aside class="sidebar">
+          <div class="card">
+            <h2>Phiếu đặt lịch của bạn</h2>
+            <div class="sum-row"><span>Dịch vụ</span><strong id="s-service">—</strong></div>
+            <div class="sum-row"><span>Chuyên viên</span><strong id="s-staff">—</strong></div>
+            <div class="sum-row"><span>Khung giờ</span><strong id="s-time">Chưa chọn</strong></div>
+            <div class="sum-total"><span>Chi phí dự kiến</span><strong id="s-price">0đ</strong></div>
+            <form id="spa-form">
+              <div class="field">
+                <label for="c-name">Họ tên khách hàng</label>
+                <input type="text" id="c-name" placeholder="Ví dụ: Chị Thảo Nguyên" required />
+              </div>
+              <div class="field">
+                <label for="c-phone">Số điện thoại (Zalo nhận nhắc hẹn)</label>
+                <input type="tel" id="c-phone" placeholder="0935 441 228" required />
+              </div>
+              <button type="submit" class="btn-rose">Giữ lịch hẹn ngay</button>
+            </form>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="panel" id="panel-crm">
+      <div class="hero">
+        <div class="kicker">Vận hành Spa · Chống thất thoát thẻ liệu trình</div>
+        <h1>Trạng thái phòng VIP &amp; lịch trừ buổi khách hàng</h1>
+        <p class="lead">Mỗi khi bấm "Check-in &amp; Trừ 1 buổi", hệ thống tự gửi tin nhắn cảm ơn kèm số buổi còn lại cho khách qua n8n + Zalo OA.</p>
+      </div>
+
+      <div class="rooms-strip">
+        <div class="room-box"><div><strong>Phòng Hoa Sen</strong><span>Chăm sóc da · KTV Ngọc Ánh</span></div><span class="pill busy">Đang phục vụ</span></div>
+        <div class="room-box"><div><strong>Phòng Tràm Trà</strong><span>Gội dưỡng sinh · KTV Bảo Trân</span></div><span class="pill free">Sẵn sàng</span></div>
+        <div class="room-box"><div><strong>Phòng VIP Ánh Dương</strong><span>Công nghệ cao · KTV Minh Thư</span></div><span class="pill busy">Đang phục vụ</span></div>
+      </div>
+
+      <div class="card">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Giờ hẹn</th>
+                <th>Khách hàng</th>
+                <th>Dịch vụ / Gói liệu trình</th>
+                <th>Chuyên viên</th>
+                <th>Tiến độ gói</th>
+                <th>Thao tác lễ tân</th>
+              </tr>
+            </thead>
+            <tbody id="spa-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    (function () {
+      const TREATMENTS = [
+        { id: "hydrafacial", name: "Chăm sóc da chuyên sâu Aqua Peel", price: 590000, mins: "60 phút", desc: "Làm sạch sâu lỗ chân lông, cấp ẩm HA tinh khiết." },
+        { id: "duongsinh", name: "Gội đầu dưỡng sinh Thảo dược", price: 290000, mins: "50 phút", desc: "Massage cổ vai gáy giảm căng thẳng, ủ thảo mộc ấm." },
+        { id: "laser", name: "Trẻ hóa da ánh sáng sinh học", price: 850000, mins: "45 phút", desc: "Đều màu da, mờ thâm sau mụn không nghỉ dưỡng." },
+        { id: "combo5", name: "Gói Liệu trình Phục hồi 5 buổi", price: 2450000, mins: "5 buổi · Tiết kiệm 20%", desc: "Kèm soi da định kỳ và nhắc tái lịch tự động mỗi 14 ngày." }
+      ];
+      const STAFF = [
+        { id: "anh", name: "KTV Ngọc Ánh", role: "Chuyên chăm sóc da · 6 năm" },
+        { id: "tran", name: "KTV Bảo Trân", role: "Dưỡng sinh & Massage · 5 năm" },
+        { id: "thu", name: "KTV Minh Thư", role: "Chuyên viên Công nghệ cao" }
+      ];
+      const SLOTS = ["09:00", "10:30", "13:30", "15:00", "16:30", "18:00"];
+      const fmt = (n) => new Intl.NumberFormat("vi-VN").format(n) + "đ";
+
+      const state = {
+        treatmentId: TREATMENTS[0].id,
+        staffId: STAFF[0].id,
+        slot: "10:30",
+        bookings: [
+          { id: "SPA-201", time: "09:00", name: "Chị Nguyễn Hoài Phương", phone: "0905 331 820", service: "Gói Liệu trình Phục hồi 5 buổi", staff: "KTV Ngọc Ánh", used: 3, total: 5 },
+          { id: "SPA-202", time: "10:30", name: "Chị Trần Mỹ Linh", phone: "0914 990 124", service: "Trẻ hóa da ánh sáng sinh học", staff: "KTV Minh Thư", used: 2, total: 4 },
+          { id: "SPA-203", time: "15:00", name: "Chị Lê Quỳnh Anh", phone: "0982 771 540", service: "Gội đầu dưỡng sinh Thảo dược", staff: "KTV Bảo Trân", used: 1, total: 1 }
+        ]
+      };
+
+      function toast(msg) {
+        const el = document.getElementById("toast");
+        el.textContent = msg;
+        el.classList.add("show");
+        setTimeout(() => el.classList.remove("show"), 3200);
+      }
+
+      function renderBooking() {
+        document.getElementById("spa-menu").innerHTML = TREATMENTS.map(
+          (t) => `
+          <button type="button" class="menu-item ${t.id === state.treatmentId ? "active" : ""}" data-tid="${t.id}">
+            <div class="menu-top"><strong>${t.name}</strong><span class="menu-price">${fmt(t.price)}</span></div>
+            <span class="menu-meta">${t.desc}</span>
+            <span class="menu-meta">Thời lượng: ${t.mins}</span>
+          </button>`
+        ).join("");
+        document.querySelectorAll("[data-tid]").forEach((b) =>
+          b.addEventListener("click", () => { state.treatmentId = b.dataset.tid; renderBooking(); })
+        );
+
+        document.getElementById("spa-staff").innerHTML = STAFF.map(
+          (s) => `<button type="button" class="staff-btn ${s.id === state.staffId ? "active" : ""}" data-sid="${s.id}"><strong>${s.name}</strong><span>${s.role}</span></button>`
+        ).join("");
+        document.querySelectorAll("[data-sid]").forEach((b) =>
+          b.addEventListener("click", () => { state.staffId = b.dataset.sid; renderBooking(); })
+        );
+
+        document.getElementById("spa-slots").innerHTML = SLOTS.map(
+          (sl) => `<button type="button" class="slot ${sl === state.slot ? "active" : ""}" data-sl="${sl}">${sl}</button>`
+        ).join("");
+        document.querySelectorAll("[data-sl]").forEach((b) =>
+          b.addEventListener("click", () => { state.slot = b.dataset.sl; renderBooking(); })
+        );
+
+        const tr = TREATMENTS.find((x) => x.id === state.treatmentId);
+        const st = STAFF.find((x) => x.id === state.staffId);
+        document.getElementById("s-service").textContent = tr.name;
+        document.getElementById("s-staff").textContent = st.name;
+        document.getElementById("s-time").textContent = state.slot + " · Hôm nay";
+        document.getElementById("s-price").textContent = fmt(tr.price);
+      }
+
+      function renderCRM() {
+        document.getElementById("spa-tbody").innerHTML = state.bookings
+          .map((b) => {
+            const pct = Math.min(100, Math.round((b.used / b.total) * 100));
+            return `
+            <tr>
+              <td><strong>${b.time}</strong><div style="font-size:12px;color:var(--muted)">${b.id}</div></td>
+              <td><strong>${b.name}</strong><div style="font-size:12px;color:var(--muted)">${b.phone}</div></td>
+              <td>${b.service}</td>
+              <td>${b.staff}</td>
+              <td>
+                <strong>Buổi ${b.used}/${b.total}</strong>
+                <div class="progress-bar"><i style="width:${pct}%"></i></div>
+              </td>
+              <td>
+                ${b.used < b.total ? `<button class="mini-btn" data-use="${b.id}">Check-in &amp; Trừ 1 buổi</button>` : `<span class="pill free">Hoàn thành gói</span>`}
+              </td>
+            </tr>`;
+          })
+          .join("");
+
+        document.querySelectorAll("[data-use]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const item = state.bookings.find((x) => x.id === btn.dataset.use);
+            if (!item || item.used >= item.total) return;
+            item.used += 1;
+            renderCRM();
+            toast(`Đã trừ buổi ${item.used}/${item.total} cho ${item.name} — tự động gửi tin Zalo cảm ơn.`);
+          });
+        });
+      }
+
+      document.getElementById("spa-form").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const tr = TREATMENTS.find((x) => x.id === state.treatmentId);
+        const st = STAFF.find((x) => x.id === state.staffId);
+        const name = document.getElementById("c-name").value.trim();
+        const phone = document.getElementById("c-phone").value.trim();
+        const totalSessions = tr.id === "combo5" ? 5 : 1;
+        const id = `SPA-${201 + state.bookings.length}`;
+        state.bookings.unshift({ id, time: state.slot, name, phone, service: tr.name, staff: st.name, used: 0, total: totalSessions });
+        e.target.reset();
+        renderCRM();
+        toast(`Đặt lịch thành công (${id}) — đã giữ phòng riêng & gửi xác nhận Zalo!`);
+      });
+
+      document.querySelectorAll(".tab-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll(".tab-btn").forEach((b) => b.classList.toggle("active", b === btn));
+          document.querySelectorAll(".panel").forEach((p) => p.classList.toggle("active", p.id === `panel-${btn.dataset.tab}`));
+        });
+      });
+
+      renderBooking();
+      renderCRM();
+    })();
+  </script>
+</body>
+</html>

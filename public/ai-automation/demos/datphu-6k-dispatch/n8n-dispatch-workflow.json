@@ -1,0 +1,190 @@
+{
+  "name": "Dat Phu 6K - Booking & Dispatch Webhook",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "datphu-dispatch",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "id": "node-webhook-in",
+      "name": "Webhook Dat Phu 6K",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [240, 300]
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": { "caseSensitive": true, "leftValue": "", "typeValidation": "strict" },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.body.event }}",
+                    "rightValue": "order.created",
+                    "operator": { "type": "string", "operation": "equals" }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Don Moi"
+            },
+            {
+              "conditions": {
+                "options": { "caseSensitive": true, "leftValue": "", "typeValidation": "strict" },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.body.event }}",
+                    "rightValue": "order.worker_assigned",
+                    "operator": { "type": "string", "operation": "equals" }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Giao Tho"
+            },
+            {
+              "conditions": {
+                "options": { "caseSensitive": true, "leftValue": "", "typeValidation": "strict" },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.body.event }}",
+                    "rightValue": "order.status_updated",
+                    "operator": { "type": "string", "operation": "equals" }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Cap Nhat Trang Thai"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "node-switch-event",
+      "name": "Phan Loai Su Kien",
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2,
+      "position": [480, 300]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "msg-created",
+              "name": "notifyMessage",
+              "value": "={{ 'DON MOI ' + $json.body.order.id + '\\nKhach: ' + $json.body.customer.name + ' (' + $json.body.customer.phone + ')\\nDich vu: ' + $json.body.order.tradeCategory + '\\nDia chi: ' + $json.body.customer.address + ', ' + $json.body.customer.district + '\\nTam tinh: ' + $json.body.order.totalAmountVnd + ' VND' }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "node-format-new",
+      "name": "Soan Tin Don Moi",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [740, 160]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "msg-assigned",
+              "name": "notifyMessage",
+              "value": "={{ 'GIAO THO DON ' + $json.body.order.id + '\\nTho phu trach: ' + ($json.body.assignedWorker ? $json.body.assignedWorker.name + ' (' + $json.body.assignedWorker.phone + ')' : 'Chua chon') + '\\nKhach: ' + $json.body.customer.name + ' - ' + $json.body.customer.address + ', ' + $json.body.customer.district }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "node-format-assigned",
+      "name": "Soan Tin Giao Tho",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [740, 300]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "msg-status",
+              "name": "notifyMessage",
+              "value": "={{ 'CAP NHAT DON ' + $json.body.order.id + ': ' + $json.body.order.statusLabel + '\\nKhach: ' + $json.body.customer.name }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "node-format-status",
+      "name": "Soan Tin Trang Thai",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [740, 440]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ { \"ok\": true, \"receivedEvent\": $('Webhook Dat Phu 6K').item.json.body.event, \"orderId\": $('Webhook Dat Phu 6K').item.json.body.order.id, \"message\": $json.notifyMessage } }}",
+        "options": {
+          "responseHeaders": {
+            "entries": [
+              {
+                "name": "Access-Control-Allow-Origin",
+                "value": "*"
+              }
+            ]
+          }
+        }
+      },
+      "id": "node-respond",
+      "name": "Tra Ket Qua Ve Web App",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [1020, 300]
+    }
+  ],
+  "connections": {
+    "Webhook Dat Phu 6K": {
+      "main": [
+        [{ "node": "Phan Loai Su Kien", "type": "main", "index": 0 }]
+      ]
+    },
+    "Phan Loai Su Kien": {
+      "main": [
+        [{ "node": "Soan Tin Don Moi", "type": "main", "index": 0 }],
+        [{ "node": "Soan Tin Giao Tho", "type": "main", "index": 0 }],
+        [{ "node": "Soan Tin Trang Thai", "type": "main", "index": 0 }]
+      ]
+    },
+    "Soan Tin Don Moi": {
+      "main": [
+        [{ "node": "Tra Ket Qua Ve Web App", "type": "main", "index": 0 }]
+      ]
+    },
+    "Soan Tin Giao Tho": {
+      "main": [
+        [{ "node": "Tra Ket Qua Ve Web App", "type": "main", "index": 0 }]
+      ]
+    },
+    "Soan Tin Trang Thai": {
+      "main": [
+        [{ "node": "Tra Ket Qua Ve Web App", "type": "main", "index": 0 }]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  }
+}

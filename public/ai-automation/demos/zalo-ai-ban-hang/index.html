@@ -1,0 +1,740 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Trợ lý AI Bán hàng Zalo Khép kín — Check tồn · Chốt đơn · Viettel Post</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230068FF'/%3E%3Ctext x='16' y='21' font-family='Arial' font-weight='bold' font-size='14' fill='white' text-anchor='middle'%3EZ%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --zalo: #0068FF;
+      --zalo-dark: #0050C8;
+      --zalo-soft: #EAF3FF;
+      --navy: #10243E;
+      --bg: #F2F5FA;
+      --surface: #FFFFFF;
+      --border: #D9E2EF;
+      --ink: #132238;
+      --muted: #58697F;
+      --green: #127B4B;
+      --green-soft: #E5F6EE;
+      --red: #C93B2B;
+      --red-soft: #FDEEEC;
+      --amber: #B8650A;
+      --amber-soft: #FEF4E6;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Be Vietnam Pro", system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+    button, input { font-family: inherit; font-size: 14px; }
+    button { cursor: pointer; }
+    .container { width: min(1320px, calc(100% - 32px)); margin-inline: auto; }
+
+    /* Topbar */
+    .topbar {
+      position: sticky; top: 0; z-index: 30;
+      background: #ffffff; border-bottom: 1px solid var(--border);
+    }
+    .topbar-inner {
+      min-height: 66px; display: flex; align-items: center; justify-content: space-between;
+      gap: 14px; padding-block: 10px; flex-wrap: wrap;
+    }
+    .brand { display: flex; align-items: center; gap: 11px; }
+    .brand-icon {
+      width: 40px; height: 40px; border-radius: 10px;
+      background: var(--zalo); color: #ffffff;
+      display: grid; place-items: center; font-weight: 800; font-size: 16px;
+    }
+    .brand strong { display: block; font-size: 15.5px; color: var(--navy); }
+    .brand span { font-size: 12px; color: var(--muted); }
+    .loop-badges { display: flex; gap: 8px; flex-wrap: wrap; }
+    .loop-step {
+      font-size: 12px; font-weight: 700; padding: 5px 11px; border-radius: 999px;
+      background: var(--bg); border: 1px solid var(--border); color: var(--muted);
+      transition: all 220ms ease;
+    }
+    .loop-step.active { background: var(--green-soft); border-color: #9EDBBF; color: var(--green); }
+    .top-links { display: flex; gap: 8px; align-items: center; }
+    .btn-link {
+      text-decoration: none; font-size: 12.5px; font-weight: 700;
+      color: var(--navy); background: #EDF2F8; padding: 7px 12px; border-radius: 8px; border: 0;
+    }
+
+    main { padding-block: 20px 44px; }
+
+    /* Main 2-column Split */
+    .split {
+      display: grid;
+      grid-template-columns: 430px minmax(0, 1fr);
+      gap: 20px;
+      align-items: start;
+    }
+
+    /* Left: Zalo OA Chat Phone Simulator */
+    .zalo-phone {
+      background: #ffffff;
+      border: 1.5px solid var(--border);
+      border-radius: 18px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      height: 760px;
+      box-shadow: 0 12px 32px rgba(16, 36, 62, 0.08);
+      position: sticky;
+      top: 84px;
+    }
+    .zalo-head {
+      background: var(--zalo); color: #ffffff; padding: 14px 16px;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .zalo-oa { display: flex; align-items: center; gap: 10px; }
+    .oa-av {
+      width: 38px; height: 38px; border-radius: 50%; background: #ffffff; color: var(--zalo);
+      font-weight: 800; display: grid; place-items: center; font-size: 14px;
+    }
+    .zalo-oa strong { display: block; font-size: 14.5px; }
+    .zalo-oa span { font-size: 11.5px; color: #D4E6FF; }
+    .oa-badge {
+      background: rgba(255,255,255,0.2); font-size: 11px; font-weight: 700;
+      padding: 4px 9px; border-radius: 999px;
+    }
+
+    .chat-body {
+      flex: 1;
+      background: #E8EEF5;
+      padding: 14px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .msg {
+      max-width: 88%; padding: 10px 13px; border-radius: 14px; font-size: 13.5px;
+      line-height: 1.45; box-shadow: 0 1px 2px rgba(0,0,0,0.06);
+    }
+    .msg.bot {
+      align-self: flex-start; background: #ffffff; color: var(--ink);
+      border-bottom-left-radius: 4px;
+    }
+    .msg.user {
+      align-self: flex-end; background: #D8E9FF; color: var(--navy);
+      border-bottom-right-radius: 4px;
+    }
+    .msg.zns {
+      align-self: flex-start; background: #ffffff; border: 1.5px solid var(--zalo);
+      border-radius: 12px; width: 92%; max-width: 92%;
+    }
+    .zns-tag {
+      font-size: 11px; font-weight: 800; color: var(--zalo); text-transform: uppercase;
+      margin-bottom: 5px; display: block;
+    }
+    .msg-time {
+      display: block; font-size: 10.5px; color: var(--muted); margin-top: 4px; text-align: right;
+    }
+
+    .quick-prompts {
+      padding: 8px 12px; background: #F7F9FC; border-top: 1px solid var(--border);
+      display: flex; flex-wrap: wrap; gap: 6px;
+    }
+    .qp-btn {
+      border: 1px solid #C8D8EE; background: #ffffff; color: var(--zalo-dark);
+      font-size: 11.5px; font-weight: 600; padding: 5px 9px; border-radius: 999px;
+    }
+    .qp-btn:hover { background: var(--zalo-soft); border-color: var(--zalo); }
+
+    .chat-input-bar {
+      display: flex; gap: 8px; padding: 10px 12px; background: #ffffff;
+      border-top: 1px solid var(--border);
+    }
+    .chat-input-bar input {
+      flex: 1; border: 1.5px solid var(--border); border-radius: 999px; padding: 9px 14px;
+    }
+    .chat-input-bar input:focus { outline: none; border-color: var(--zalo); }
+    .send-btn {
+      border: 0; background: var(--zalo); color: #ffffff; font-weight: 700;
+      padding: 0 18px; border-radius: 999px;
+    }
+    .send-btn:hover { background: var(--zalo-dark); }
+
+    /* Right: Live Inventory + Orders + n8n Trace */
+    .right-col { display: flex; flex-direction: column; gap: 16px; }
+    .kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+    .kpi {
+      background: #ffffff; border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px;
+    }
+    .kpi span { display: block; font-size: 12px; color: var(--muted); }
+    .kpi strong { font-size: 21px; font-weight: 800; color: var(--navy); }
+    .kpi.green strong { color: var(--green); }
+    .kpi.warn strong { color: var(--amber); }
+
+    .card {
+      background: #ffffff; border: 1px solid var(--border); border-radius: 14px; padding: 18px;
+    }
+    .card-head {
+      display: flex; justify-content: space-between; align-items: center; gap: 12px;
+      margin-bottom: 14px; flex-wrap: wrap;
+    }
+    .card-head h2 { font-size: 16px; font-weight: 800; color: var(--navy); }
+    .card-head span { font-size: 12px; color: var(--muted); }
+
+    .tbl-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; min-width: 620px; }
+    th {
+      text-align: left; font-size: 11.5px; text-transform: uppercase; color: var(--muted);
+      background: #F4F7FB; padding: 10px 12px; border-bottom: 1px solid var(--border);
+    }
+    td { padding: 11px 12px; border-bottom: 1px solid #EDF1F7; font-size: 13px; vertical-align: middle; }
+    tr.flash { background: #E7F7EF !important; transition: background 600ms ease; }
+
+    .pill {
+      display: inline-block; font-size: 11.5px; font-weight: 700;
+      padding: 3px 9px; border-radius: 999px;
+    }
+    .pill.ok { background: var(--green-soft); color: var(--green); }
+    .pill.low { background: var(--amber-soft); color: var(--amber); }
+    .pill.out { background: var(--red-soft); color: var(--red); }
+    .pill.ship { background: var(--zalo-soft); color: var(--zalo-dark); }
+
+    .mini {
+      border: 1px solid var(--border); background: #ffffff; border-radius: 6px;
+      padding: 5px 9px; font-size: 11.5px; font-weight: 700; color: var(--navy);
+    }
+    .mini.blue { background: var(--zalo); border-color: var(--zalo); color: #ffffff; }
+    .mini.green { background: var(--green-soft); border-color: #A7DEC2; color: var(--green); }
+    .mini.red { color: var(--red); border-color: #F0C2BC; background: var(--red-soft); }
+
+    .log-box {
+      background: #0F1C2E; color: #D7E8FF; border-radius: 12px; padding: 14px;
+      font-family: Consolas, ui-monospace, monospace; font-size: 12px; line-height: 1.5;
+      max-height: 170px; overflow-y: auto; white-space: pre-wrap;
+    }
+
+    .dl-row { display: flex; gap: 8px; flex-wrap: wrap; }
+    .btn-outline {
+      border: 1.5px solid var(--zalo); background: var(--zalo-soft); color: var(--zalo-dark);
+      font-weight: 700; font-size: 12.5px; padding: 7px 12px; border-radius: 8px;
+    }
+
+    @media (max-width: 1024px) {
+      .split { grid-template-columns: 1fr; }
+      .zalo-phone { position: static; height: 600px; }
+      .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <div class="brand-icon">ZA</div>
+        <div>
+          <strong>Trợ lý AI Bán hàng Zalo Khép kín — Đất Phú Store</strong>
+          <span>Check tồn kho PostgreSQL · Xác nhận đơn tự động · Tạo vận đơn Viettel Post</span>
+        </div>
+      </div>
+      <div class="loop-badges">
+        <span class="loop-step" id="st-check">1. Check tồn DB</span>
+        <span class="loop-step" id="st-confirm">2. Chốt &amp; Trừ kho</span>
+        <span class="loop-step" id="st-ship">3. Vận đơn VTP</span>
+        <span class="loop-step" id="st-zns">4. Gửi Zalo ZNS</span>
+      </div>
+      <div class="top-links">
+        <a class="btn-link" href="../index.html">← Bộ Web Mẫu</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="split">
+      <!-- LEFT: LIVE ZALO OA CHAT -->
+      <section class="zalo-phone" aria-label="Mô phỏng Chat Zalo OA">
+        <div class="zalo-head">
+          <div class="zalo-oa">
+            <div class="oa-av">ĐP</div>
+            <div>
+              <strong>Đất Phú Store OA ✓</strong>
+              <span>Trợ lý AI Bán hàng 24/7 · Trả lời tức thì</span>
+            </div>
+          </div>
+          <span class="oa-badge">Zalo OA Live</span>
+        </div>
+
+        <div class="chat-body" id="chat-body"></div>
+
+        <div class="quick-prompts">
+          <button type="button" class="qp-btn" data-q="Lấy 2 máy bơm Panasonic 200W về P.7 Tuy Hòa">1. Hỏi mua 2 Máy bơm</button>
+          <button type="button" class="qp-btn" data-q="Ok chốt đơn, SĐT 0914 552 889, giao COD nhé">2. Chốt đơn ngay</button>
+          <button type="button" class="qp-btn" data-q="Lấy 5 đèn NLMT 300W có đủ hàng không?">3. Test vượt tồn kho</button>
+          <button type="button" class="qp-btn" data-q="Kiểm tra tình trạng đơn hàng giúp anh">4. Tra vận đơn</button>
+        </div>
+
+        <form class="chat-input-bar" id="chat-form">
+          <input type="text" id="chat-input" placeholder="Nhắn thử như khách mua trên Zalo..." autocomplete="off" />
+          <button type="submit" class="send-btn">Gửi</button>
+        </form>
+      </section>
+
+      <!-- RIGHT: LIVE INVENTORY, ORDERS & N8N TRACE -->
+      <section class="right-col">
+        <div class="kpi-grid">
+          <div class="kpi"><span>Đơn tự động hôm nay</span><strong id="k-orders">0</strong></div>
+          <div class="kpi warn"><span>SKU sắp hết / hết</span><strong id="k-low">0</strong></div>
+          <div class="kpi"><span>Đang giao Viettel Post</span><strong id="k-ship">0</strong></div>
+          <div class="kpi green"><span>Doanh thu chốt sổ 2027</span><strong id="k-rev">0đ</strong></div>
+        </div>
+
+        <!-- Inventory Table -->
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h2>Kho hàng thực tế (Supabase PostgreSQL — Trừ kho nguyên tử)</h2>
+              <span>Khi khách chốt đơn bên khung Zalo, số tồn kho bên dưới lập tức trừ trực tiếp (không bán âm kho).</span>
+            </div>
+          </div>
+          <div class="tbl-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Mã SKU</th>
+                  <th>Sản phẩm</th>
+                  <th>Đơn giá (chưa VAT 10%)</th>
+                  <th>Tồn kho khả dụng</th>
+                  <th>Trạng thái</th>
+                  <th>Nhập nhanh</th>
+                </tr>
+              </thead>
+              <tbody id="inv-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Orders & Viettel Post Shipping Table -->
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h2>Đơn hàng &amp; Chu trình Giao hàng Viettel Post</h2>
+              <span>Bấm chuyển trạng thái giao hàng hoặc bấm "Hoàn hàng" để xem AI tự động cộng trả tồn kho &amp; báo Zalo.</span>
+            </div>
+          </div>
+          <div class="tbl-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Mã đơn &amp; Vận đơn VTP</th>
+                  <th>Khách &amp; Địa chỉ</th>
+                  <th>Mặt hàng</th>
+                  <th>Tổng thanh toán</th>
+                  <th>Trạng thái ship</th>
+                  <th>Mô phỏng Webhook VTP</th>
+                </tr>
+              </thead>
+              <tbody id="ord-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- n8n Closed-Loop Trace & Downloads -->
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h2>Nhật ký luồng tự động n8n + Tài nguyên triển khai thật</h2>
+              <span>Ghi lại từng bước Check tồn → Trừ kho PostgreSQL → API Viettel Post → Gửi Zalo ZNS.</span>
+            </div>
+            <div class="dl-row">
+              <button type="button" class="btn-outline" id="dl-sql">Tải SQL Kho Supabase</button>
+              <button type="button" class="btn-outline" id="dl-n8n">Tải n8n Workflow JSON</button>
+            </div>
+          </div>
+          <div class="log-box" id="n8n-log">Đang chờ tin nhắn khách hàng từ Zalo OA Webhook...</div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      const fmt = (n) => new Intl.NumberFormat("vi-VN").format(Math.round(n)) + "đ";
+      const nowTime = () => new Date().toLocaleTimeString("vi-VN", { hour: "2-digit", minute: "2-digit" });
+
+      const state = {
+        products: [
+          { sku: "MB-PANA200", name: "Máy bơm tăng áp Panasonic 200W", keywords: ["máy bơm", "bom", "panasonic"], price: 1450000, stock: 12 },
+          { sku: "DN-NLMT300", name: "Đèn năng lượng mặt trời 300W IP67", keywords: ["300w", "đèn nlmt 300", "den 300"], price: 890000, stock: 2 },
+          { sku: "DN-NLMT200", name: "Đèn năng lượng mặt trời 200W", keywords: ["200w", "đèn nlmt", "den nlmt", "đèn"], price: 620000, stock: 14 },
+          { sku: "CAM-IMOU4K", name: "Camera Wi-Fi Imou Cruiser 4MP", keywords: ["camera", "imou"], price: 980000, stock: 7 },
+          { sku: "LOC-KAROFI", name: "Bộ 3 lõi lọc thô Karofi chính hãng", keywords: ["lọc", "loc", "karofi"], price: 320000, stock: 0 }
+        ],
+        orders: [
+          {
+            id: "DH-2027-301",
+            waybill: "VTP7827018842",
+            customer: "Anh Nguyễn Minh Hải",
+            phone: "0905 221 904",
+            address: "P.5, TP. Tuy Hòa",
+            sku: "CAM-IMOU4K",
+            itemName: "Camera Wi-Fi Imou Cruiser 4MP",
+            qty: 1,
+            total: 1078000,
+            status: "shipping" // pending_pickup | shipping | delivered | returned
+          },
+          {
+            id: "DH-2027-302",
+            waybill: "VTP7827018899",
+            customer: "Chị Lê Thu Hương",
+            phone: "0935 771 320",
+            address: "TX. Đông Hòa, Phú Yên",
+            sku: "DN-NLMT200",
+            itemName: "Đèn năng lượng mặt trời 200W",
+            qty: 2,
+            total: 1364000,
+            status: "delivered"
+          }
+        ],
+        pendingDraft: null,
+        logs: [],
+        flashSku: ""
+      };
+
+      function logEvent(step, payload) {
+        const line = `[${nowTime()}] ${step} → ${JSON.stringify(payload)}`;
+        state.logs.unshift(line);
+        if (state.logs.length > 15) state.logs.pop();
+        document.getElementById("n8n-log").textContent = state.logs.join("\n");
+      }
+
+      function highlightSteps(ids) {
+        ["st-check", "st-confirm", "st-ship", "st-zns"].forEach((id) => {
+          document.getElementById(id).classList.toggle("active", ids.includes(id));
+        });
+      }
+
+      function appendMsg(role, html) {
+        const body = document.getElementById("chat-body");
+        const div = document.createElement("div");
+        div.className = "msg " + role;
+        div.innerHTML = `${html}<span class="msg-time">${nowTime()}</span>`;
+        body.appendChild(div);
+        body.scrollTop = body.scrollHeight;
+      }
+
+      function renderInventory() {
+        const tbody = document.getElementById("inv-tbody");
+        tbody.innerHTML = state.products
+          .map((p) => {
+            const st =
+              p.stock === 0
+                ? `<span class="pill out">Hết hàng</span>`
+                : p.stock <= 3
+                ? `<span class="pill low">Sắp hết (${p.stock})</span>`
+                : `<span class="pill ok">Còn hàng</span>`;
+            const flashCls = state.flashSku === p.sku ? "flash" : "";
+            return `
+            <tr class="${flashCls}">
+              <td><strong>${p.sku}</strong></td>
+              <td>${p.name}</td>
+              <td>${fmt(p.price)}</td>
+              <td><strong style="font-size:15px;color:${p.stock === 0 ? "var(--red)" : "var(--navy)"}">${p.stock}</strong></td>
+              <td>${st}</td>
+              <td><button type="button" class="mini" data-restock="${p.sku}">+5 nhập kho</button></td>
+            </tr>`;
+          })
+          .join("");
+
+        tbody.querySelectorAll("[data-restock]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const prod = state.products.find((x) => x.sku === btn.dataset.restock);
+            if (!prod) return;
+            prod.stock += 5;
+            state.flashSku = prod.sku;
+            logEvent("inventory.restocked", { sku: prod.sku, added: 5, newStock: prod.stock });
+            renderAll();
+          });
+        });
+      }
+
+      function renderOrders() {
+        const tbody = document.getElementById("ord-tbody");
+        const statusMap = {
+          pending_pickup: { label: "Chờ VTP lấy hàng", cls: "low" },
+          shipping: { label: "Đang giao (VTP)", cls: "ship" },
+          delivered: { label: "Giao thành công", cls: "ok" },
+          returned: { label: "Hoàn hàng (Đã hoàn kho)", cls: "out" }
+        };
+
+        tbody.innerHTML = state.orders
+          .map((o) => {
+            const st = statusMap[o.status];
+            let acts = "";
+            if (o.status === "pending_pickup") {
+              acts = `
+                <button class="mini blue" data-ship="${o.id}" data-to="shipping">VTP đã lấy hàng</button>
+                <button class="mini red" data-ship="${o.id}" data-to="returned">Hủy / Hoàn kho</button>
+              `;
+            } else if (o.status === "shipping") {
+              acts = `
+                <button class="mini green" data-ship="${o.id}" data-to="delivered">Giao thành công</button>
+                <button class="mini red" data-ship="${o.id}" data-to="returned">Hoàn hàng (+tồn)</button>
+              `;
+            } else {
+              acts = `<span style="font-size:12px;color:var(--muted)">Khép chu trình</span>`;
+            }
+
+            return `
+            <tr>
+              <td><strong>${o.id}</strong><div style="font-size:11.5px;color:var(--zalo-dark);font-weight:700">${o.waybill}</div></td>
+              <td><strong>${o.customer}</strong><div style="font-size:11.5px;color:var(--muted)">${o.phone} · ${o.address}</div></td>
+              <td>${o.itemName} <strong>×${o.qty}</strong></td>
+              <td><strong>${fmt(o.total)}</strong></td>
+              <td><span class="pill ${st.cls}">${st.label}</span></td>
+              <td style="display:flex;gap:6px;flex-wrap:wrap;">${acts}</td>
+            </tr>`;
+          })
+          .join("");
+
+        tbody.querySelectorAll("[data-ship]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const ord = state.orders.find((x) => x.id === btn.dataset.ship);
+            if (!ord) return;
+            const next = btn.dataset.to;
+            ord.status = next;
+
+            if (next === "shipping") {
+              highlightSteps(["st-ship", "st-zns"]);
+              logEvent("vtp.webhook.shipping", { orderId: ord.id, waybill: ord.waybill });
+              appendMsg(
+                "zns",
+                `<span class="zns-tag">Zalo ZNS · Cập nhật vận đơn tự động</span>
+                 Đơn <strong>${ord.id}</strong> (${ord.itemName} ×${ord.qty}) đã được <strong>Viettel Post</strong> lấy hàng (Mã: <strong>${ord.waybill}</strong>). Bưu tá sẽ liên hệ giao trong 24h tới ạ!`
+              );
+            } else if (next === "delivered") {
+              highlightSteps(["st-check", "st-confirm", "st-ship", "st-zns"]);
+              logEvent("vtp.webhook.delivered", { orderId: ord.id, revenueBooked: ord.total });
+              appendMsg(
+                "zns",
+                `<span class="zns-tag">Zalo ZNS · Giao hàng thành công</span>
+                 Cảm ơn anh/chị đã nhận đơn <strong>${ord.id}</strong> (${fmt(ord.total)}). Đất Phú đã kích hoạt bảo hành điện tử theo SĐT <strong>${ord.phone}</strong>!`
+              );
+            } else if (next === "returned") {
+              const prod = state.products.find((p) => p.sku === ord.sku);
+              if (prod) {
+                prod.stock += ord.qty;
+                state.flashSku = prod.sku;
+              }
+              highlightSteps(["st-check", "st-zns"]);
+              logEvent("vtp.webhook.returned_auto_restock", {
+                orderId: ord.id,
+                sku: ord.sku,
+                restockedQty: ord.qty,
+                newStock: prod ? prod.stock : null
+              });
+              appendMsg(
+                "bot",
+                `🔄 Hệ thống vừa nhận báo hủy/hoàn đơn <strong>${ord.id}</strong> từ Viettel Post → đã tự động <strong>cộng hoàn +${ord.qty} sản phẩm</strong> về kho PostgreSQL và báo quản lý kiểm tra.`
+              );
+            }
+            renderAll();
+          });
+        });
+      }
+
+      function renderKPIs() {
+        const lowCount = state.products.filter((p) => p.stock <= 3).length;
+        const shipCount = state.orders.filter((o) => o.status === "shipping" || o.status === "pending_pickup").length;
+        const rev = state.orders.filter((o) => o.status !== "returned").reduce((s, o) => s + o.total, 0);
+
+        document.getElementById("k-orders").textContent = String(state.orders.length);
+        document.getElementById("k-low").textContent = String(lowCount);
+        document.getElementById("k-ship").textContent = String(shipCount);
+        document.getElementById("k-rev").textContent = fmt(rev);
+      }
+
+      function renderAll() {
+        renderInventory();
+        renderOrders();
+        renderKPIs();
+      }
+
+      function handleCustomerMessage(rawText) {
+        const text = rawText.trim();
+        if (!text) return;
+        appendMsg("user", text);
+        const lower = text.toLowerCase();
+
+        // Case 1: Tracking query
+        if (lower.includes("kiểm tra") || lower.includes("tra vận") || lower.includes("tình trạng")) {
+          const latest = state.orders[0];
+          highlightSteps(["st-ship", "st-zns"]);
+          logEvent("ai.lookup_order", { orderId: latest.id, waybill: latest.waybill, status: latest.status });
+          setTimeout(() => {
+            appendMsg(
+              "bot",
+              `Dạ đơn gần nhất của anh là <strong>${latest.id}</strong> (${latest.itemName} ×${latest.qty}):<br/>• Mã Viettel Post: <strong>${latest.waybill}</strong><br/>• Tổng tiền: <strong>${fmt(latest.total)}</strong><br/>• Trạng thái hiện tại: <strong>${
+                latest.status === "delivered"
+                  ? "Đã giao thành công"
+                  : latest.status === "shipping"
+                  ? "Đang giao hàng"
+                  : latest.status === "returned"
+                  ? "Đã hủy / hoàn kho"
+                  : "Kho đang đóng gói chờ bưu tá Viettel Post lấy hàng"
+              }</strong>.`
+            );
+          }, 350);
+          return;
+        }
+
+        // Case 2: Confirm pending draft -> Atomic deduct + Viettel Post waybill + Zalo ZNS
+        if ((lower.includes("chốt") || lower.includes("ok") || lower.includes("đồng ý")) && state.pendingDraft) {
+          const draft = state.pendingDraft;
+          const prod = state.products.find((p) => p.sku === draft.sku);
+          const phoneMatch = text.match(/0\d[\d\s]{7,10}/);
+          const phone = phoneMatch ? phoneMatch[0].trim() : "0914 552 889";
+
+          if (!prod || prod.stock < draft.qty) {
+            appendMsg("bot", `Dạ rất tiếc kho vừa có khách khác chốt trước nên chỉ còn <strong>${prod ? prod.stock : 0}</strong> sản phẩm. Anh chọn lại số lượng giúp em nhé!`);
+            return;
+          }
+
+          // Atomic stock deduction
+          prod.stock -= draft.qty;
+          state.flashSku = prod.sku;
+          const orderId = `DH-2027-${301 + state.orders.length}`;
+          const waybill = `VTP78270${Math.floor(10000 + Math.random() * 89999)}`;
+          const totalWithVat = Math.round(prod.price * draft.qty * 1.1);
+
+          const newOrder = {
+            id: orderId,
+            waybill,
+            customer: "Khách Zalo OA",
+            phone,
+            address: draft.address || "P.7, TP. Tuy Hòa",
+            sku: prod.sku,
+            itemName: prod.name,
+            qty: draft.qty,
+            total: totalWithVat,
+            status: "pending_pickup"
+          };
+          state.orders.unshift(newOrder);
+          state.pendingDraft = null;
+
+          highlightSteps(["st-check", "st-confirm", "st-ship", "st-zns"]);
+          logEvent("supabase.confirm_order_atomic", {
+            orderId,
+            sku: prod.sku,
+            deducted: draft.qty,
+            remainingStock: prod.stock
+          });
+          logEvent("viettelpost.create_waybill", {
+            orderId,
+            waybill,
+            codAmount: totalWithVat,
+            receiverPhone: phone
+          });
+          renderAll();
+
+          setTimeout(() => {
+            appendMsg(
+              "zns",
+              `<span class="zns-tag">✓ Zalo ZNS · Xác nhận đơn &amp; Mã vận đơn tự động</span>
+               Cảm ơn anh/chị đã đặt hàng tại <strong>Đất Phú Store</strong>!<br/>
+               • Mã đơn: <strong>${orderId}</strong><br/>
+               • Sản phẩm: ${prod.name} <strong>×${draft.qty}</strong><br/>
+               • Tổng thanh toán (gồm VAT 10%): <strong>${fmt(totalWithVat)}</strong><br/>
+               • Mã vận đơn Viettel Post: <strong>${waybill}</strong><br/>
+               Kho đã tự động nhận lệnh đóng gói &amp; chờ bưu tá lấy hàng trong hôm nay ạ!`
+            );
+          }, 420);
+          return;
+        }
+
+        // Case 3: Product inquiry -> Real-time stock check
+        const qtyMatch = lower.match(/\b(\d+)\b/);
+        const qty = qtyMatch ? Math.max(1, parseInt(qtyMatch[1], 10)) : 1;
+        const matchedProd =
+          state.products.find((p) => p.keywords.some((k) => lower.includes(k))) || state.products[0];
+
+        highlightSteps(["st-check"]);
+        logEvent("supabase.check_stock", {
+          sku: matchedProd.sku,
+          requestedQty: qty,
+          availableStock: matchedProd.stock
+        });
+
+        setTimeout(() => {
+          if (matchedProd.stock === 0) {
+            appendMsg(
+              "bot",
+              `Dạ <strong>${matchedProd.name}</strong> hiện kho vừa báo <strong>tạm hết hàng (0)</strong> ạ. Anh/chị để lại SĐT em báo ngay khi hàng về hoặc chọn mẫu khác đang sẵn kho nhé!`
+            );
+            return;
+          }
+          if (matchedProd.stock < qty) {
+            const alt = state.products.find((p) => p.sku !== matchedProd.sku && p.stock >= qty);
+            state.pendingDraft = { sku: matchedProd.sku, qty: matchedProd.stock, address: "P.7, TP. Tuy Hòa" };
+            appendMsg(
+              "bot",
+              `⚠️ Em vừa check kho thực tế: <strong>${matchedProd.name}</strong> hiện chỉ còn <strong>${matchedProd.stock} sản phẩm</strong> (không đủ ${qty} cái anh hỏi).<br/>` +
+                (alt
+                  ? `Anh có thể lấy trước <strong>${matchedProd.stock} cái</strong> hoặc đổi sang <strong>${alt.name}</strong> (đang còn <strong>${alt.stock} cái</strong>, giá ${fmt(alt.price)}) ạ!`
+                  : `Anh có muốn chốt trước <strong>${matchedProd.stock} cái</strong> không ạ?`)
+            );
+            return;
+          }
+
+          const subtotal = matchedProd.price * qty;
+          const totalVat = Math.round(subtotal * 1.1);
+          const addr = lower.includes("tuy hòa") ? "P.7, TP. Tuy Hòa" : "TP. Tuy Hòa, Phú Yên";
+          state.pendingDraft = { sku: matchedProd.sku, qty, address: addr };
+
+          appendMsg(
+            "bot",
+            `Dạ em vừa kiểm tra kho thực tế: <strong>${matchedProd.name}</strong> đang còn sẵn <strong>${matchedProd.stock} sản phẩm</strong> ạ!<br/>
+             • Số lượng: <strong>${qty}</strong> × ${fmt(matchedProd.price)}<br/>
+             • Tổng thanh toán (đã gồm VAT 10%): <strong>${fmt(totalVat)}</strong><br/>
+             • Giao về: ${addr} (Viettel Post miễn phí nội thành).<br/>
+             Anh nhắn <strong>"Ok chốt đơn + SĐT"</strong> để em giữ kho và lên vận đơn giao ngay nhé!`
+          );
+        }, 380);
+      }
+
+      document.getElementById("chat-form").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const inp = document.getElementById("chat-input");
+        handleCustomerMessage(inp.value);
+        inp.value = "";
+      });
+
+      document.querySelectorAll(".qp-btn").forEach((btn) => {
+        btn.addEventListener("click", () => handleCustomerMessage(btn.dataset.q));
+      });
+
+      async function dlFile(file) {
+        try {
+          const r = await fetch("./" + file);
+          const txt = await r.text();
+          const a = document.createElement("a");
+          a.href = URL.createObjectURL(new Blob([txt], { type: "text/plain;charset=utf-8" }));
+          a.download = file;
+          a.click();
+        } catch (_) {}
+      }
+      document.getElementById("dl-sql").addEventListener("click", () => dlFile("supabase-zalo-sales-schema.sql"));
+      document.getElementById("dl-n8n").addEventListener("click", () => dlFile("n8n-zalo-closed-loop-workflow.json"));
+
+      // Initial greeting
+      appendMsg(
+        "bot",
+        `Chào anh/chị đến với <strong>Đất Phú Store OA</strong>! Em là Trợ lý AI bán hàng tự động 24/7 — anh/chị cứ nhắn tên sản phẩm cần mua, em sẽ <strong>check tồn kho thật</strong>, <strong>chốt đơn</strong> và <strong>lên mã vận đơn Viettel Post</strong> ngay trong vài giây ạ.`
+      );
+      renderAll();
+    })();
+  </script>
+</body>
+</html>

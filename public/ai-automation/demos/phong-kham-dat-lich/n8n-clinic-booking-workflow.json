@@ -1,0 +1,162 @@
+{
+  "name": "Phong Kham An Tam - Dat Lich & Nhac Hen Tu Dong",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "phong-kham-dat-lich",
+        "responseMode": "onReceived",
+        "options": {}
+      },
+      "id": "webhook-clinic-trigger",
+      "name": "Webhook Nhan Lich Kham",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [240, 300]
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "string": [
+                  {
+                    "value1": "={{ $json.body.event }}",
+                    "operation": "equals",
+                    "value2": "appointment.created"
+                  }
+                ]
+              },
+              "renameOutput": true,
+              "outputKey": "Lich Moi"
+            },
+            {
+              "conditions": {
+                "string": [
+                  {
+                    "value1": "={{ $json.body.event }}",
+                    "operation": "equals",
+                    "value2": "appointment.confirmed"
+                  }
+                ]
+              },
+              "renameOutput": true,
+              "outputKey": "Da Xac Nhan"
+            }
+          ]
+        }
+      },
+      "id": "switch-event-type",
+      "name": "Phan Loai Su Kien",
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3,
+      "position": [480, 300]
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "THAY_BANG_GOOGLE_SHEET_ID"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "name",
+          "value": "LichKham"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "MaHen": "={{ $json.body.appointment.id }}",
+            "NgayKham": "={{ $json.body.appointment.date }}",
+            "GioKham": "={{ $json.body.appointment.time }}",
+            "BenhNhan": "={{ $json.body.appointment.patientName }}",
+            "SoDienThoai": "={{ $json.body.appointment.phone }}",
+            "ChuyenKhoa": "={{ $json.body.appointment.serviceName }}",
+            "BacSi": "={{ $json.body.appointment.doctorName }}",
+            "PhongKham": "={{ $json.body.appointment.room }}",
+            "PhiKham": "={{ $json.body.appointment.fee }}",
+            "TrangThai": "={{ $json.body.appointment.status }}"
+          }
+        }
+      },
+      "id": "sheets-save-booking",
+      "name": "Luu Ho So Vao Google Sheets",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [760, 220]
+    },
+    {
+      "parameters": {
+        "chatId": "THAY_BANG_TELEGRAM_CHAT_ID_LE_TAN",
+        "text": "=🩺 LỊCH KHÁM MỚI: {{ $json.body.appointment.id }}\n• Bệnh nhân: {{ $json.body.appointment.patientName }} ({{ $json.body.appointment.phone }})\n• Chuyên khoa: {{ $json.body.appointment.serviceName }}\n• Bác sĩ: {{ $json.body.appointment.doctorName }} — {{ $json.body.appointment.room }}\n• Giờ hẹn: {{ $json.body.appointment.time }} ngày {{ $json.body.appointment.date }}\n• Ghi chú: {{ $json.body.appointment.note || 'Không có' }}"
+      },
+      "id": "telegram-notify-reception",
+      "name": "Bao Nhom Le Tan (Telegram)",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [1020, 220]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://business.openapi.zalo.me/message/template",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"phone\": \"{{ $json.body.appointment.phone }}\",\n  \"template_id\": \"THAY_ZNS_TEMPLATE_ID\",\n  \"template_data\": {\n    \"booking_code\": \"{{ $json.body.appointment.id }}\",\n    \"patient_name\": \"{{ $json.body.appointment.patientName }}\",\n    \"doctor_name\": \"{{ $json.body.appointment.doctorName }}\",\n    \"visit_time\": \"{{ $json.body.appointment.time }} {{ $json.body.appointment.date }}\",\n    \"room\": \"{{ $json.body.appointment.room }}\"\n  }\n}"
+      },
+      "id": "zalo-zns-confirm",
+      "name": "Gui Nhac Hen Zalo ZNS Cho Khach",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [760, 400]
+    }
+  ],
+  "connections": {
+    "Webhook Nhan Lich Kham": {
+      "main": [
+        [
+          {
+            "node": "Phan Loai Su Kien",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Phan Loai Su Kien": {
+      "main": [
+        [
+          {
+            "node": "Luu Ho So Vao Google Sheets",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Gui Nhac Hen Zalo ZNS Cho Khach",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Luu Ho So Vao Google Sheets": {
+      "main": [
+        [
+          {
+            "node": "Bao Nhom Le Tan (Telegram)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  }
+}

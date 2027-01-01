@@ -1,0 +1,405 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hưng Phát Auto Care — Đặt lịch Bảo dưỡng &amp; Theo dõi Khoang cầu nâng</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23181C22'/%3E%3Crect x='6' y='13' width='20' height='6' rx='2' fill='%23D9531E'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --steel: #181C22;
+      --steel-2: #242A33;
+      --orange: #D9531E;
+      --orange-soft: #FDF0EA;
+      --bg: #F3F5F7;
+      --surface: #FFFFFF;
+      --border: #D8DFE6;
+      --ink: #181C22;
+      --muted: #586370;
+      --green: #16794B;
+      --green-soft: #E6F5EE;
+      --blue: #1D5A8A;
+      --blue-soft: #E9F3FB;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Be Vietnam Pro", system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+    button, input, select { font-family: inherit; font-size: 14px; }
+    button { cursor: pointer; }
+    .container { width: min(1260px, calc(100% - 32px)); margin-inline: auto; }
+
+    .topbar {
+      position: sticky; top: 0; z-index: 30;
+      background: var(--steel); color: #ffffff;
+    }
+    .topbar-inner {
+      min-height: 68px; display: flex; align-items: center; justify-content: space-between;
+      gap: 16px; padding-block: 10px; flex-wrap: wrap;
+    }
+    .brand { display: flex; align-items: center; gap: 11px; }
+    .brand-badge {
+      width: 38px; height: 38px; border-radius: 8px;
+      background: var(--orange); color: #ffffff;
+      display: grid; place-items: center; font-weight: 800; font-size: 15px;
+    }
+    .brand-name { font-weight: 800; font-size: 16px; letter-spacing: 0.01em; }
+    .brand-sub { font-size: 11.5px; color: #AAB4C0; }
+    .tabs {
+      display: inline-flex; background: var(--steel-2); padding: 4px; border-radius: 9px; gap: 4px;
+    }
+    .tab-btn {
+      border: 0; background: transparent; color: #C2CCD8;
+      padding: 8px 14px; border-radius: 6px; font-weight: 600; font-size: 13px;
+    }
+    .tab-btn.active { background: var(--orange); color: #ffffff; }
+    .back-link {
+      text-decoration: none; font-size: 13px; font-weight: 600; color: #E2E8F0;
+      border: 1px solid rgba(255,255,255,0.2); padding: 6px 12px; border-radius: 7px;
+    }
+
+    main { padding-block: 26px 52px; }
+    .panel { display: none; }
+    .panel.active { display: block; }
+
+    .hero { margin-bottom: 20px; }
+    .eyebrow { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--orange); margin-bottom: 4px; }
+    h1 { font-size: clamp(22px, 2.8vw, 31px); font-weight: 800; letter-spacing: -0.02em; }
+    .lead { font-size: 14.5px; color: var(--muted); margin-top: 5px; }
+
+    .auto-grid { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 22px; align-items: start; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 14px; padding: 20px; margin-bottom: 16px;
+    }
+    .card h2 { font-size: 16px; font-weight: 800; margin-bottom: 14px; }
+
+    .pkg-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 11px; }
+    .pkg-btn {
+      text-align: left; border: 1.5px solid var(--border); background: #ffffff;
+      border-radius: 10px; padding: 14px; display: flex; flex-direction: column; gap: 5px;
+    }
+    .pkg-btn:hover { border-color: var(--orange); }
+    .pkg-btn.active { border-color: var(--orange); background: var(--orange-soft); }
+    .pkg-top { display: flex; justify-content: space-between; gap: 8px; }
+    .pkg-top strong { font-size: 14px; }
+    .pkg-price { font-weight: 800; color: var(--orange); font-size: 13.5px; }
+    .pkg-sub { font-size: 12px; color: var(--muted); }
+
+    .form-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-bottom: 12px; }
+    .field { display: flex; flex-direction: column; gap: 5px; }
+    .field label { font-size: 12.5px; font-weight: 700; }
+    .field input, .field select {
+      border: 1.5px solid var(--border); border-radius: 8px; padding: 10px 11px; background: #ffffff;
+    }
+    .field input:focus, .field select:focus { outline: none; border-color: var(--orange); }
+    .plate-input { font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; }
+
+    .btn-orange {
+      width: 100%; border: 0; background: var(--orange); color: #ffffff;
+      font-weight: 700; padding: 12px; border-radius: 8px; font-size: 14.5px;
+    }
+    .btn-orange:hover { background: #BE4516; }
+
+    .plate-preview {
+      background: #F8FAFC; border: 2px solid var(--steel); border-radius: 8px;
+      padding: 10px 14px; text-align: center; font-weight: 800; font-size: 20px;
+      letter-spacing: 0.08em; margin-bottom: 14px; color: var(--steel);
+    }
+    .sum-line {
+      display: flex; justify-content: space-between; font-size: 13.5px;
+      padding-block: 7px; border-bottom: 1px solid #EDF0F3;
+    }
+    .sum-line span { color: var(--muted); }
+    .sum-total {
+      display: flex; justify-content: space-between; align-items: baseline; padding-top: 12px;
+    }
+    .sum-total strong { font-size: 22px; color: var(--orange); }
+
+    /* Workshop Bays Board */
+    .bays-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+    .bay-card {
+      background: #ffffff; border: 1.5px solid var(--border); border-radius: 14px;
+      padding: 18px; display: flex; flex-direction: column; gap: 12px;
+    }
+    .bay-head { display: flex; justify-content: space-between; align-items: center; }
+    .bay-name { font-size: 13px; font-weight: 800; text-transform: uppercase; color: var(--muted); }
+    .plate-tag {
+      background: var(--steel); color: #ffffff; font-weight: 800; font-size: 14px;
+      padding: 4px 10px; border-radius: 6px; letter-spacing: 0.05em;
+    }
+    .bay-car { font-size: 16px; font-weight: 800; }
+    .bay-sub { font-size: 13px; color: var(--muted); }
+
+    .steps-bar { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+    .step-pill {
+      text-align: center; font-size: 11px; font-weight: 700; padding: 6px 4px;
+      border-radius: 6px; background: #EDF0F3; color: #7C8794;
+    }
+    .step-pill.done { background: var(--green-soft); color: var(--green); }
+    .step-pill.now { background: var(--orange); color: #ffffff; }
+
+    .bay-foot {
+      display: flex; justify-content: space-between; align-items: center; gap: 10px;
+      padding-top: 10px; border-top: 1px solid var(--border);
+    }
+    .btn-step {
+      border: 0; background: var(--steel); color: #ffffff; padding: 8px 13px;
+      border-radius: 7px; font-size: 12.5px; font-weight: 700;
+    }
+    .btn-step:hover { background: var(--orange); }
+    .done-badge {
+      background: var(--green-soft); color: var(--green); font-size: 12px; font-weight: 700;
+      padding: 5px 10px; border-radius: 999px;
+    }
+
+    .toast {
+      position: fixed; right: 20px; bottom: 20px; background: var(--steel); color: #ffffff;
+      padding: 11px 16px; border-radius: 8px; font-size: 13px; font-weight: 600;
+      opacity: 0; transform: translateY(10px); pointer-events: none; transition: all 200ms ease; z-index: 50;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 940px) {
+      .auto-grid, .bays-grid, .pkg-grid, .form-2 { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <div class="brand-badge">HP</div>
+        <div>
+          <div class="brand-name">Hưng Phát Auto Care</div>
+          <div class="brand-sub">Bảo dưỡng Ô tô · Detailing · Theo dõi Cầu nâng trực tiếp</div>
+        </div>
+      </div>
+      <div class="tabs">
+        <button class="tab-btn active" data-tab="book">Đặt lịch vào xưởng</button>
+        <button class="tab-btn" data-tab="bays">Bảng Khoang cầu nâng (Live)</button>
+      </div>
+      <a class="back-link" href="../index.html">← Bộ Web Mẫu</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="panel active" id="panel-book">
+      <div class="hero">
+        <div class="eyebrow">Đặt lịch bảo dưỡng không phải chờ cầu nâng</div>
+        <h1>Đặt lịch theo Biển số xe &amp; Gói bảo dưỡng công khai</h1>
+        <p class="lead">Tự động lưu lịch sử ODO từng xe và cài lịch nhắc thay nhớt chu kỳ 5.000km qua Zalo tự động bằng n8n.</p>
+      </div>
+
+      <div class="auto-grid">
+        <div>
+          <div class="card">
+            <h2>1. Chọn hạng mục dịch vụ</h2>
+            <div class="pkg-grid" id="pkg-grid"></div>
+          </div>
+
+          <form class="card" id="auto-form">
+            <h2>2. Thông tin xe &amp; Chủ xe</h2>
+            <div class="form-2">
+              <div class="field">
+                <label for="plate">Biển số xe *</label>
+                <input type="text" id="plate" class="plate-input" placeholder="78A-128.68" required />
+              </div>
+              <div class="field">
+                <label for="model">Hãng &amp; Dòng xe *</label>
+                <input type="text" id="model" placeholder="Toyota Corolla Cross 2024" required />
+              </div>
+              <div class="field">
+                <label for="odo">Số km hiện tại (ODO)</label>
+                <input type="number" id="odo" placeholder="35000" />
+              </div>
+              <div class="field">
+                <label for="bay-time">Khung giờ vào xưởng</label>
+                <select id="bay-time">
+                  <option>08:30 · Hôm nay</option>
+                  <option>10:00 · Hôm nay</option>
+                  <option>14:00 · Hôm nay</option>
+                  <option>15:30 · Hôm nay</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="owner-name">Tên chủ xe *</label>
+                <input type="text" id="owner-name" placeholder="Anh Nguyễn Hoàng Long" required />
+              </div>
+              <div class="field">
+                <label for="owner-phone">Số điện thoại (Zalo báo nhận xe) *</label>
+                <input type="tel" id="owner-phone" placeholder="0914 330 789" required />
+              </div>
+            </div>
+            <button type="submit" class="btn-orange">Xác nhận giữ cầu nâng &amp; Tạo phiếu tiếp nhận</button>
+          </form>
+        </div>
+
+        <aside class="card">
+          <h2>Phiếu dự kiến vào xưởng</h2>
+          <div class="plate-preview" id="plate-preview">78A-128.68</div>
+          <div class="sum-line"><span>Hạng mục</span><strong id="a-pkg">—</strong></div>
+          <div class="sum-line"><span>Thời gian dự kiến</span><strong id="a-dur">—</strong></div>
+          <div class="sum-line"><span>Nhắc kỳ kế tiếp</span><strong>+5.000 km (Zalo n8n)</strong></div>
+          <div class="sum-total"><span>Chi phí dự kiến</span><strong id="a-price">0đ</strong></div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="panel" id="panel-bays">
+      <div class="hero">
+        <div class="eyebrow">Điều phối xưởng trực quan theo từng khoang</div>
+        <h1>Tiến độ 4 Khoang cầu nâng &amp; Tự động báo khách nhận xe</h1>
+        <p class="lead">Cố vấn dịch vụ bấm chuyển trạng thái từng xe — ngay khi sang bước "Sẵn sàng giao xe", n8n tự gửi tin Zalo kèm hóa đơn dự kiến cho chủ xe.</p>
+      </div>
+
+      <div class="bays-grid" id="bays-grid"></div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    (function () {
+      const PACKAGES = [
+        { id: "bd5k", name: "Bảo dưỡng cấp 5.000km (Nhớt + Lọc)", price: 1150000, dur: "45 phút", desc: "Thay nhớt tổng hợp toàn phần, kiểm tra phanh, gầm, ắc quy & áp suất lốp." },
+        { id: "detail", name: "Rửa xe Detailing + Vệ sinh nội thất", price: 650000, dur: "90 phút", desc: "Tẩy ố kính, dưỡng nhựa nhám, hút bụi & khử mùi điều hòa." },
+        { id: "align", name: "Cân bằng động & Chỉnh thước lái 3D", price: 550000, dur: "40 phút", desc: "Xử lý rung vô lăng, đảo 4 lốp chuẩn thông số hãng." },
+        { id: "ac", name: "Vệ sinh dàn lạnh nội soi & Bổ sung gas", price: 980000, dur: "60 phút", desc: "Không cần tháo taplo, diệt khuẩn khử mùi ẩm mốc khoang lái." }
+      ];
+      const STEPS = ["Tiếp nhận", "Đang làm", "Rửa & KT", "Giao xe"];
+      const fmt = (n) => new Intl.NumberFormat("vi-VN").format(n) + "đ";
+
+      const state = {
+        pkgId: PACKAGES[0].id,
+        jobs: [
+          { id: "RO-501", bay: "Cầu nâng 1 · Bảo dưỡng", plate: "78A-128.68", model: "Mazda CX-5 2.0", owner: "Anh Minh Tuấn", phone: "0914 221 890", pkg: "Bảo dưỡng cấp 5.000km (Nhớt + Lọc)", odo: "35.200 km", step: 1 },
+          { id: "RO-502", bay: "Cầu nâng 2 · Gầm & Lốp", plate: "78A-089.45", model: "Ford Ranger Wildtrak", owner: "Anh Quốc Khánh", phone: "0905 712 443", pkg: "Cân bằng động & Chỉnh thước lái 3D", odo: "52.800 km", step: 2 },
+          { id: "RO-503", bay: "Khoang Detailing", plate: "51K-492.10", model: "VinFast VF 8 Plus", owner: "Chị Hải Yến", phone: "0988 504 221", pkg: "Rửa xe Detailing + Vệ sinh nội thất", odo: "18.400 km", step: 3 },
+          { id: "RO-504", bay: "Khoang Điện – Máy lạnh", plate: "78A-204.19", model: "Toyota Veloz Cross", owner: "Anh Văn Dũng", phone: "0935 119 670", pkg: "Vệ sinh dàn lạnh nội soi & Bổ sung gas", odo: "41.000 km", step: 0 }
+        ]
+      };
+
+      function toast(msg) {
+        const el = document.getElementById("toast");
+        el.textContent = msg;
+        el.classList.add("show");
+        setTimeout(() => el.classList.remove("show"), 3200);
+      }
+
+      function renderPackages() {
+        document.getElementById("pkg-grid").innerHTML = PACKAGES.map(
+          (p) => `
+          <button type="button" class="pkg-btn ${p.id === state.pkgId ? "active" : ""}" data-pid="${p.id}">
+            <div class="pkg-top"><strong>${p.name}</strong><span class="pkg-price">${fmt(p.price)}</span></div>
+            <span class="pkg-sub">${p.desc}</span>
+            <span class="pkg-sub">Thời gian: ${p.dur}</span>
+          </button>`
+        ).join("");
+        document.querySelectorAll("[data-pid]").forEach((b) =>
+          b.addEventListener("click", () => { state.pkgId = b.dataset.pid; renderPackages(); })
+        );
+
+        const cur = PACKAGES.find((x) => x.id === state.pkgId);
+        document.getElementById("a-pkg").textContent = cur.name;
+        document.getElementById("a-dur").textContent = cur.dur;
+        document.getElementById("a-price").textContent = fmt(cur.price);
+      }
+
+      function renderBays() {
+        document.getElementById("bays-grid").innerHTML = state.jobs
+          .map((j) => {
+            const stepsHtml = STEPS.map((st, idx) => {
+              const cls = idx < j.step ? "done" : idx === j.step ? "now" : "";
+              return `<div class="step-pill ${cls}">${st}</div>`;
+            }).join("");
+            const action =
+              j.step < 3
+                ? `<button type="button" class="btn-step" data-next="${j.id}">Chuyển sang: ${STEPS[j.step + 1]} →</button>`
+                : `<span class="done-badge">✓ Đã báo Zalo mời khách nhận xe</span>`;
+
+            return `
+            <article class="bay-card">
+              <div class="bay-head">
+                <span class="bay-name">${j.bay} · ${j.id}</span>
+                <span class="plate-tag">${j.plate}</span>
+              </div>
+              <div>
+                <div class="bay-car">${j.model}</div>
+                <div class="bay-sub">${j.pkg}</div>
+                <div class="bay-sub">Chủ xe: ${j.owner} (${j.phone}) · ODO ${j.odo}</div>
+              </div>
+              <div class="steps-bar">${stepsHtml}</div>
+              <div class="bay-foot">
+                <span style="font-size:12px;color:var(--muted)">Trạng thái: <strong>${STEPS[j.step]}</strong></span>
+                ${action}
+              </div>
+            </article>`;
+          })
+          .join("");
+
+        document.querySelectorAll("[data-next]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const job = state.jobs.find((x) => x.id === btn.dataset.next);
+            if (!job || job.step >= 3) return;
+            job.step += 1;
+            renderBays();
+            toast(
+              job.step === 3
+                ? `Xe ${job.plate} đã hoàn tất — tự động gửi tin Zalo mời ${job.owner} nhận xe & hẹn thay nhớt kỳ sau!`
+                : `Đã chuyển xe ${job.plate} sang bước "${STEPS[job.step]}"`
+            );
+          });
+        });
+      }
+
+      document.getElementById("plate").addEventListener("input", (e) => {
+        document.getElementById("plate-preview").textContent = (e.target.value || "78A-128.68").toUpperCase();
+      });
+
+      document.getElementById("auto-form").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const pkg = PACKAGES.find((x) => x.id === state.pkgId);
+        const plate = document.getElementById("plate").value.trim().toUpperCase();
+        const model = document.getElementById("model").value.trim();
+        const odoRaw = document.getElementById("odo").value.trim();
+        const owner = document.getElementById("owner-name").value.trim();
+        const phone = document.getElementById("owner-phone").value.trim();
+        const id = `RO-${501 + state.jobs.length}`;
+
+        state.jobs.unshift({
+          id,
+          bay: "Cầu nâng mới · Đã giữ chỗ",
+          plate,
+          model,
+          owner,
+          phone,
+          pkg: pkg.name,
+          odo: odoRaw ? `${Number(odoRaw).toLocaleString("vi-VN")} km` : "Chưa ghi",
+          step: 0
+        });
+        e.target.reset();
+        renderBays();
+        toast(`Đã tạo phiếu tiếp nhận ${id} cho xe ${plate} — chuyển sang tab Khoang cầu nâng để theo dõi!`);
+      });
+
+      document.querySelectorAll(".tab-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll(".tab-btn").forEach((b) => b.classList.toggle("active", b === btn));
+          document.querySelectorAll(".panel").forEach((p) => p.classList.toggle("active", p.id === `panel-${btn.dataset.tab}`));
+        });
+      });
+
+      renderPackages();
+      renderBays();
+    })();
+  </script>
+</body>
+</html>
